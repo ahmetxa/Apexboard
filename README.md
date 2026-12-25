@@ -379,9 +379,9 @@ currently incompatible and degrades cleanly without crashing. **Off by default.*
 ## Spacebar Trackpad
 
 Turns on a mode Gboard ships finished and switched off, which its own settings call **Trackpad**.
-Swipe on the space bar and keep your finger down: the keyboard becomes a pad, and moving your finger
-moves the cursor in any direction, between lines as well as along them, with a magnifier over the
-text.
+Hold the space bar, or swipe on it and keep your finger down: the keyboard becomes a pad, and moving
+your finger moves the cursor in any direction, between lines as well as along them, with a magnifier
+over the text. Lift your finger and the keys come back.
 
 It takes the place of the space bar's left-and-right glide and obeys the same switch, so **Glide
 cursor control** in Gboard's **Glide typing** settings has to be on, as it is by default. A second
@@ -393,8 +393,13 @@ A quick flick on the space bar moves the cursor one step instead. Apexboard's ow
 there too, so a flick that runs off the space bar may be read as one of those. The backspace key keeps
 Gboard's word delete; the part of this mode that would take over swipes there is held off.
 
-Everything it needs is in the app: no download, account or server. That was checked in Gboard's code,
-**not on a device**, so treat it as a preview. **Off by default.**
+**It opens in an empty field too**, though there is nothing there for the cursor to move through.
+Gboard's own version ignores the space bar until there is text, without a word about why, which
+looks exactly like a feature that is not there. The same change makes it work in apps that never
+tell the keyboard what is on screen, such as terminals: swipe left or right on the space bar there
+and the app gets arrow keys.
+
+Everything it needs is in the app: no download, account or server. **Off by default.**
 
 ## Compact Remove Suggestion Popup
 

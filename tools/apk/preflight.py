@@ -114,6 +114,7 @@ BINDINGS = {
     'fragment_host': 'Lbon;',             # declares the C( TypedArray resource-id helper
     'fragment_args': 'Lcgn;',             # e(Bundle)V, the argument sink for the hosted screen
     'emoji_picker_options_builder': 'Logj;',  # builder passed supported-emoji filter in Browse E()
+    'state_names': 'Lqge;',               # a() registers every keyboard state by name and bit
 }
 
 EXPECTED = {
@@ -580,13 +581,14 @@ def declared_field(ins, flag):
     return None
 
 
-def field_readers(dl, fields):
-    """{field: {method, ...}} for every `sget-object` outside a `<clinit>`, in one pass.
+def referrers(dl, targets):
+    """{target: {method, ...}} for every `sget-object` or invoke outside a `<clinit>`, in one pass.
 
     A forced flag nothing reads still rewrites its declaration, so it applies cleanly and passes the
     gate's `emits` lane while changing nothing. Naming the reader is the only check that can tell.
+    The same goes for a method a patch answers for: who asks is what says how far the answer reaches.
     """
-    readers = {field: set() for field in fields}
+    found = {target: set() for target in targets}
     for d in dl:
         for _cname, _af, cd in d.classes():
             for m, _maf, co in d.class_methods(cd):
@@ -596,9 +598,9 @@ def field_readers(dl, fields):
                 if code is None:
                     continue
                 for _pc, op, _mn, target in d.walk(code):
-                    if op == 0x62 and target in readers:  # sget-object
-                        readers[target].add(m)
-    return readers
+                    if target in found and (op == 0x62 or op in dexlib.INVOKE):  # 0x62: sget-object
+                        found[target].add(m)
+    return found
 
 
 def class_interfaces(dl, name):
@@ -969,13 +971,13 @@ def live_free(ins, register_count, at_pc, switch_targets=None, exception_targets
 
 # The floor for the check count. Not the exact number: adding a pin should not require editing
 # two places. It exists to catch a *collapse*, which is what an empty dex-derived list causes.
-MINIMUM_CHECKS = 610  # 623 on 18.8.4, five of them skips.
+MINIMUM_CHECKS = 615  # 630 on 18.8.4, five of them skips.
 
 # And the floor when an APK is supplied too, which is how the gate runs it. Two numbers because the
 # resource pins only exist in that mode: a single floor either has to sit below the dex-only count,
 # which leaves twenty-odd resource pins free to vanish unnoticed, or above it, which breaks the
 # dex-only run. The whole point of a floor is that it sits just under the real number.
-MINIMUM_CHECKS_WITH_APK = 645  # 659 on 18.8.4.
+MINIMUM_CHECKS_WITH_APK = 650  # 667 on 18.8.4.
 
 
 class Report:
@@ -3932,9 +3934,35 @@ def run(dl, apk=None):
                 if check(f'{label}: {flag} is stored in a field', field is not None):
                     local_fields[flag] = field
 
-    readers = field_readers(dl, local_fields.values())
+    # The one thing the Trackpad patch does besides its flag: answer "no" when Gboard asks whether
+    # the editor is empty, so the pad opens there too. Found the way the patch finds it.
+    editor_empty = ''
+    _c, states = body(dl, f"{B['state_names']}->a()Ljava/lang/Object;")
+    at = next((i for i, (_pc, n_, a_) in enumerate(states or [])
+               if n_.startswith('const-string') and string_of(a_) == 'EDITOR_EMPTY'), None)
+    if check('trackpad: the state table names EDITOR_EMPTY', at is not None, B['state_names']):
+        bit = literal_of(states[at + 1][2])
+        owner = states[at + 2][2].rsplit(', ', 1)[-1].split('->')[0]
+        d, _sup, cd = find_class(dl, owner)
+        tests = []
+        for m, maf, co in d.class_methods(cd) if d else ():
+            if m.endswith('(J)Z') and maf & 0x8:
+                t_ins = ddis.disasm(d, d.code(co))
+                if ([literal_of(a_) for _pc, n_, a_ in t_ins if n_.startswith('const-wide')] == [bit]
+                        and not any(n_.startswith('invoke') for _pc, n_, _a in t_ins)):
+                    tests.append(m)
+        if check('trackpad: one predicate tests that bit alone', len(tests) == 1,
+                 f'{hex(bit or 0)} on {owner}: {tests}'):
+            editor_empty = tests[0]
+
+    readers = referrers(dl, [*local_fields.values(), editor_empty])
     for flag, field in sorted(local_fields.items()):
         check(f'local flags: {flag} is read outside its declaration', bool(readers[field]), field)
+    askers = readers[editor_empty]
+    check('trackpad: only its own trigger asks whether the editor is empty',
+          askers and all(any((a_ or '').endswith(f':{TRACKPAD_TRIGGER}')
+                             for _pc, _n, a_ in body(dl, m)[1]) for m in askers),
+          str(sorted(askers)))
 
     def readers_of(flag):
         return readers.get(local_fields.get(flag), set())
