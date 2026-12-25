@@ -7,11 +7,11 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * Runtime registry of Phenotype flag names locked by Flexboard patches.
  *
- * <p>Patched flag defaults only rewrite the {@code DEFAULT} layer in {@code Lodo;}. When Gboard's
+ * <p>Patched flag defaults only rewrite the {@code DEFAULT} layer in {@code Lomp;}. When Gboard's
  * Phenotype client syncs or {@code FlagPersistModuleProvider} reloads {@code flag_value}, higher
  * priority layers override {@code DEFAULT} unless those writes are refused for locked flags.
  *
- * <p>Populated from {@code Lodo;-><clinit>()V} and checked at the top of {@code Lodo;->q(...)Z} so
+ * <p>Populated from {@code Lomp;-><clinit>()V} and checked at the top of {@code Lomp;->q(...)Z} so
  * every non-{@code DEFAULT} write to a locked flag returns {@code false}.
  */
 public final class LockedFlags {

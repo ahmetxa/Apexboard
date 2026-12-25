@@ -29,26 +29,26 @@ import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
  * ```
  * const-string   v0, "enable_grammar_checker"
  * const/4        v1, 0x0                      <- the default; 0x0 becomes 0x1
- * invoke-static  {v0, v1}, Lodl;->a(Ljava/lang/String;Z)Lodi;
+ * invoke-static  {v0, v1}, Lomm;->a(Ljava/lang/String;Z)Lomj;
  * ```
  *
- * Some boolean flags use `Lodl;->m(Ljava/lang/String;Z)Lodi;`, which always hardcodes default
- * `false` inside `Lodl;->m` and passes its boolean parameter as `allowOverride` (`Lodo` vs
- * `Lodf`). Long flags use `Lodl;->c(Ljava/lang/String;J)Lodi;` and string flags use
- * `Lodl;->e(Ljava/lang/String;Ljava/lang/String;)Lodi;`.
+ * Some boolean flags use `Lomm;->m(Ljava/lang/String;Z)Lomj;`, which always hardcodes default
+ * `false` inside `Lomm;->m` and passes its boolean parameter as `allowOverride` (`Lomp` vs
+ * `Lomg`). Long flags use `Lomm;->c(Ljava/lang/String;J)Lomj;` and string flags use
+ * `Lomm;->e(Ljava/lang/String;Ljava/lang/String;)Lomj;`.
  *
  * The name is a string, so R8 cannot move it, and it is the only durable anchor here. But the
- * default register is *reused* down the whole method — six flags in `Lika;` all pass `v1`, and
- * long/string `<clinit>`s hoist constants across sibling flags as well — so "find a constant near
+ * default register is *reused* down the whole method — one holder can pass the same `v1` for six
+ * flags, and long/string `<clinit>`s hoist constants as well — so "find a constant near
  * the name" is not enough. A flag may inherit a constant written before its name, or a later flag
  * may reuse the constant this flag writes. The helpers check both directions; a shared value is
  * refused unless explicitly listed in `isolating`, which inserts an override scoped to that one
  * flag's factory call.
  */
-private const val BOOLEAN_FLAG_FACTORY = "Lodl;->a(Ljava/lang/String;Z)Lodi;"
-private const val BOOLEAN_FLAG_RELEASE_OFF_FACTORY = "Lodl;->m(Ljava/lang/String;Z)Lodi;"
-private const val LONG_FLAG_FACTORY = "Lodl;->c(Ljava/lang/String;J)Lodi;"
-private const val STRING_FLAG_FACTORY = "Lodl;->e(Ljava/lang/String;Ljava/lang/String;)Lodi;"
+private const val BOOLEAN_FLAG_FACTORY = "Lomm;->a(Ljava/lang/String;Z)Lomj;"
+private const val BOOLEAN_FLAG_RELEASE_OFF_FACTORY = "Lomm;->m(Ljava/lang/String;Z)Lomj;"
+private const val LONG_FLAG_FACTORY = "Lomm;->c(Ljava/lang/String;J)Lomj;"
+private const val STRING_FLAG_FACTORY = "Lomm;->e(Ljava/lang/String;Ljava/lang/String;)Lomj;"
 
 /** How far after the name the factory call may sit before this stops looking like the triple. */
 private const val FACTORY_WINDOW = 5
@@ -74,7 +74,7 @@ internal fun BytecodePatchContext.forceFlagsOn(
 
 /**
  * Forces the named boolean Phenotype [flags] to their requested boolean values (`true` or `false`),
- * supporting both `Lodl;->a(Ljava/lang/String;Z)Lodi;` and `Lodl;->m(Ljava/lang/String;Z)Lodi;`,
+ * supporting both `Lomm;->a(Ljava/lang/String;Z)Lomj;` and `Lomm;->m(Ljava/lang/String;Z)Lomj;`,
  * and registers all touched flags in [lockPhenotypeFlags].
  */
 internal fun BytecodePatchContext.forceBooleanFlags(
@@ -95,7 +95,7 @@ internal fun BytecodePatchContext.forceBooleanFlags(
 }
 
 /**
- * Forces the named `long` Phenotype [flags] (`Lodl;->c(Ljava/lang/String;J)Lodi;`) to their
+ * Forces the named `long` Phenotype [flags] (`Lomm;->c(Ljava/lang/String;J)Lomj;`) to their
  * requested values, with shared-register detection / [isolating] overrides and [lockPhenotypeFlags]
  * registration.
  */
@@ -116,7 +116,7 @@ internal fun BytecodePatchContext.forceLongFlags(
 }
 
 /**
- * Forces the named `String` Phenotype [flags] (`Lodl;->e(Ljava/lang/String;Ljava/lang/String;)Lodi;`)
+ * Forces the named `String` Phenotype [flags] (`Lomm;->e(Ljava/lang/String;Ljava/lang/String;)Lomj;`)
  * to their requested values, with shared-register detection / [isolating] overrides and
  * [lockPhenotypeFlags] registration.
  */
@@ -203,7 +203,7 @@ private fun <T> BytecodePatchContext.forceTypedFlags(
 }
 
 /**
- * Index of the boolean-flag factory call (`Lodl;->a` or `Lodl;->m`) this flag name feeds, or
+ * Index of the boolean-flag factory call (`Lomm;->a` or `Lomm;->m`) this flag name feeds, or
  * `null` when it feeds none.
  */
 internal fun booleanFlagCallIndex(body: List<Instruction>, nameIndex: Int): Int? {
@@ -224,7 +224,7 @@ internal fun booleanFlagCallIndex(body: List<Instruction>, nameIndex: Int): Int?
 }
 
 /**
- * Index of the long-flag factory call (`Lodl;->c`) this flag name feeds, or `null` when it
+ * Index of the long-flag factory call (`Lomm;->c`) this flag name feeds, or `null` when it
  * feeds none.
  */
 internal fun longFlagCallIndex(body: List<Instruction>, nameIndex: Int): Int? {
@@ -245,10 +245,10 @@ internal fun longFlagCallIndex(body: List<Instruction>, nameIndex: Int): Int? {
 }
 
 /**
- * Index of the string-flag factory call (`Lodl;->e`) this flag name feeds, or `null` when it
+ * Index of the string-flag factory call (`Lomm;->e`) this flag name feeds, or `null` when it
  * feeds none. Unlike boolean/long declarations, the flag's own default `const-string` may sit
  * between [nameIndex] and the factory call, so scanning stops on [nameRegister] overwrite or
- * another `Lodl;->` factory call rather than on every string literal.
+ * another `Lomm;->` factory call rather than on every string literal.
  */
 internal fun stringFlagCallIndex(body: List<Instruction>, nameIndex: Int): Int? {
     val nameRegister = (body.getOrNull(nameIndex) as? OneRegisterInstruction)?.registerA
@@ -262,7 +262,7 @@ internal fun stringFlagCallIndex(body: List<Instruction>, nameIndex: Int): Int? 
             return index
         }
         if (nameRegister in insn.destinationRegistersOrEmpty()) return null
-        if (insn.methodDescriptorOrNull()?.startsWith("Lodl;->") == true) return null
+        if (insn.methodDescriptorOrNull()?.startsWith("Lomm;->") == true) return null
     }
     return null
 }

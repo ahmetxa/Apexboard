@@ -10,14 +10,14 @@ import com.android.tools.smali.dexlib2.AccessFlags
  *
  * Two settings patches need an early preference Context, and the opt-in crash reporter installs
  * its recorder at the same point. `LatinApp.applyPreferenceValues` is reached from
- * `Lmsp;->onCreate()V` before any keyboard is built.
+ * `Lnfo;->onCreate()V` before any keyboard is built.
  *
  * ## Why a `Context` and not the store
  *
  * The method's parameter is Gboard's own preference store, and reaching for it is the obvious move.
  * It is also the wrong one. Writing a preference through that store means resolving a setter on an
  * obfuscated class, and reading one means picking the right method from same-signature siblings —
- * `Lqpn;` has two `(String, I)I` getters, one of which parses the value as text, and its id-keyed
+ * `Lqzo;` has two `(String, I)I` getters, one of which parses the value as text, and its id-keyed
  * `contains` has a sibling that answers "is it currently true?" instead of "has it ever been set?".
  * Each of those is a silently-wrong failure waiting for a letter to move.
  *
@@ -41,7 +41,7 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * liveness proof, and the three callers cannot interact whatever order they apply in.
  */
 fun applyPreferenceValuesFingerprint() = Fingerprint(
-    definingClass = "Lmxa;",
+    definingClass = "Lnfo;",
     name = "d",
     parameters = listOf(PREFERENCE_STORE_TYPE),
     returnType = "V",
@@ -76,9 +76,9 @@ internal fun MutableMethod.callAtAppStart(descriptor: String) {
 }
 
 private const val APPLY_PREFERENCES =
-    "Lmxa;->d(Lqpn;)V"
+    "Lnfo;->d(Lqzo;)V"
 
-internal const val PREFERENCE_STORE_TYPE = "Lqpn;"
+internal const val PREFERENCE_STORE_TYPE = "Lqzo;"
 
 private const val APPLY_PREFERENCES_REGISTER_COUNT = 2
 

@@ -33,15 +33,15 @@ import dev.jz6.flexboard.patches.shared.rewriteStringFlagDefault
 import dev.jz6.flexboard.patches.shared.stringFlagCallIndex
 import dev.jz6.flexboard.patches.shared.stringOrNull
 
-private val BOOL_A = ImmutableMethodReference("Lodl;", "a", listOf("Ljava/lang/String;", "Z"), "Lodi;")
-private val BOOL_M = ImmutableMethodReference("Lodl;", "m", listOf("Ljava/lang/String;", "Z"), "Lodi;")
-private val LONG_C = ImmutableMethodReference("Lodl;", "c", listOf("Ljava/lang/String;", "J"), "Lodi;")
-private val STR_E = ImmutableMethodReference("Lodl;", "e", listOf("Ljava/lang/String;", "Ljava/lang/String;"), "Lodi;")
+private val BOOL_A = ImmutableMethodReference("Lomm;", "a", listOf("Ljava/lang/String;", "Z"), "Lomj;")
+private val BOOL_M = ImmutableMethodReference("Lomm;", "m", listOf("Ljava/lang/String;", "Z"), "Lomj;")
+private val LONG_C = ImmutableMethodReference("Lomm;", "c", listOf("Ljava/lang/String;", "J"), "Lomj;")
+private val STR_E = ImmutableMethodReference("Lomm;", "e", listOf("Ljava/lang/String;", "Ljava/lang/String;"), "Lomj;")
 
-private const val BOOL_A_DESC = "Lodl;->a(Ljava/lang/String;Z)Lodi;"
-private const val BOOL_M_DESC = "Lodl;->m(Ljava/lang/String;Z)Lodi;"
-private const val LONG_C_DESC = "Lodl;->c(Ljava/lang/String;J)Lodi;"
-private const val STR_E_DESC = "Lodl;->e(Ljava/lang/String;Ljava/lang/String;)Lodi;"
+private const val BOOL_A_DESC = "Lomm;->a(Ljava/lang/String;Z)Lomj;"
+private const val BOOL_M_DESC = "Lomm;->m(Ljava/lang/String;Z)Lomj;"
+private const val LONG_C_DESC = "Lomm;->c(Ljava/lang/String;J)Lomj;"
+private const val STR_E_DESC = "Lomm;->e(Ljava/lang/String;Ljava/lang/String;)Lomj;"
 
 private fun constStr(reg: Int, value: String): Instruction =
     ImmutableInstruction21c(Opcode.CONST_STRING, reg, ImmutableStringReference(value))
@@ -96,14 +96,14 @@ internal fun phenotypeFlagsTests() {
 
 private fun typedCallIndexTests() {
     val boolA = listOf(constStr(0, "b_a"), const4(1, 0), invoke2(BOOL_A, 0, 1))
-    equal("booleanFlagCallIndex resolves Lodl;->a", "2", booleanFlagCallIndex(boolA, 0).toString())
+    equal("booleanFlagCallIndex resolves Lomm;->a", "2", booleanFlagCallIndex(boolA, 0).toString())
 
     val boolM = listOf(constStr(0, "b_m"), const4(1, 1), invoke2(BOOL_M, 0, 1))
-    equal("booleanFlagCallIndex resolves Lodl;->m", "2", booleanFlagCallIndex(boolM, 0).toString())
+    equal("booleanFlagCallIndex resolves Lomm;->m", "2", booleanFlagCallIndex(boolM, 0).toString())
 
     val longDecl = listOf(constStr(0, "l_c"), constWide16(1, 1), invokeLong(0, 1))
-    equal("longFlagCallIndex resolves Lodl;->c", "2", longFlagCallIndex(longDecl, 0).toString())
-    equal("booleanFlagCallIndex rejects Lodl;->c", "null", booleanFlagCallIndex(longDecl, 0).toString())
+    equal("longFlagCallIndex resolves Lomm;->c", "2", longFlagCallIndex(longDecl, 0).toString())
+    equal("booleanFlagCallIndex rejects Lomm;->c", "null", booleanFlagCallIndex(longDecl, 0).toString())
 
     val nonConsecutiveLong = listOf(
         constStr(0, "bad_l"),
@@ -113,50 +113,50 @@ private fun typedCallIndexTests() {
     equal("longFlagCallIndex rejects non-consecutive wide pair", "null", longFlagCallIndex(nonConsecutiveLong, 0).toString())
 
     val strDecl = listOf(constStr(0, "s_e"), constStr(1, ""), invoke2(STR_E, 0, 1))
-    equal("stringFlagCallIndex resolves Lodl;->e across default const-string", "2", stringFlagCallIndex(strDecl, 0).toString())
-    equal("booleanFlagCallIndex rejects Lodl;->e", "null", booleanFlagCallIndex(strDecl, 0).toString())
+    equal("stringFlagCallIndex resolves Lomm;->e across default const-string", "2", stringFlagCallIndex(strDecl, 0).toString())
+    equal("booleanFlagCallIndex rejects Lomm;->e", "null", booleanFlagCallIndex(strDecl, 0).toString())
 
     val strOverwrittenName = listOf(constStr(0, "s_other"), constStr(0, "next_flag"), constStr(1, ""), invoke2(STR_E, 0, 1))
     equal("stringFlagCallIndex stops if nameRegister is overwritten", "null", stringFlagCallIndex(strOverwrittenName, 0).toString())
     equal("stringFlagCallIndex still resolves the later flag", "3", stringFlagCallIndex(strOverwrittenName, 1).toString())
 
     val strOtherFactory = listOf(constStr(0, "s_wrong"), const4(1, 0), invoke2(BOOL_A, 0, 1), invoke2(STR_E, 0, 1))
-    equal("stringFlagCallIndex stops at another Lodl;-> call", "null", stringFlagCallIndex(strOtherFactory, 0).toString())
+    equal("stringFlagCallIndex stops at another Lomm;-> call", "null", stringFlagCallIndex(strOtherFactory, 0).toString())
 }
 
 private fun booleanRewriterTests() {
-    // Lodl;->a private false -> true
+    // Lomm;->a private false -> true
     run {
         val m = clinitMethod(3, listOf(constStr(0, "f1"), const4(1, 0), invoke2(BOOL_A, 0, 1), moveResultObj(0), returnVoid()))
         val body = m.instructions.toList()
-        accepts("Lodl;->a private false -> true") {
+        accepts("Lomm;->a private false -> true") {
             m.rewriteBooleanFlagDefault("f1", 0, body, target = true, isolating = false)
         }
         val out = m.instructions.toList()
-        equal("Lodl;->a false -> true writes 1", "1", (out[1] as WideLiteralInstruction).wideLiteral.toString())
+        equal("Lomm;->a false -> true writes 1", "1", (out[1] as WideLiteralInstruction).wideLiteral.toString())
     }
 
-    // Lodl;->a private true -> false
+    // Lomm;->a private true -> false
     run {
         val m = clinitMethod(3, listOf(constStr(0, "f2"), const4(1, 1), invoke2(BOOL_A, 0, 1), moveResultObj(0), returnVoid()))
         val body = m.instructions.toList()
-        accepts("Lodl;->a private true -> false") {
+        accepts("Lomm;->a private true -> false") {
             m.rewriteBooleanFlagDefault("f2", 0, body, target = false, isolating = false)
         }
         val out = m.instructions.toList()
-        equal("Lodl;->a true -> false writes 0", "0", (out[1] as WideLiteralInstruction).wideLiteral.toString())
+        equal("Lomm;->a true -> false writes 0", "0", (out[1] as WideLiteralInstruction).wideLiteral.toString())
     }
 
     // No-op rejections
     run {
         val m = clinitMethod(3, listOf(constStr(0, "f_on"), const4(1, 1), invoke2(BOOL_A, 0, 1), returnVoid()))
         val body = m.instructions.toList()
-        rejects("Lodl;->a true -> true rejected", "already defaults") {
+        rejects("Lomm;->a true -> true rejected", "already defaults") {
             m.rewriteBooleanFlagDefault("f_on", 0, body, target = true, isolating = false)
         }
         val m0 = clinitMethod(3, listOf(constStr(0, "f_off"), const4(1, 0), invoke2(BOOL_A, 0, 1), returnVoid()))
         val body0 = m0.instructions.toList()
-        rejects("Lodl;->a false -> false rejected", "already defaults") {
+        rejects("Lomm;->a false -> false rejected", "already defaults") {
             m0.rewriteBooleanFlagDefault("f_off", 0, body0, target = false, isolating = false)
         }
     }
@@ -209,34 +209,34 @@ private fun booleanRewriterTests() {
         }
     }
 
-    // Lodl;->m with allowOverride = 1: forcing true rewrites factory to Lodl;->a and keeps v1 = 1
+    // Lomm;->m with allowOverride = 1: forcing true rewrites factory to Lomm;->a and keeps v1 = 1
     run {
         val m = clinitMethod(3, listOf(constStr(0, "wt_v2"), const4(1, 1), invoke2(BOOL_M, 0, 1), moveResultObj(0), returnVoid()))
-        accepts("Lodl;->m(1) -> true rewrites to Lodl;->a") {
+        accepts("Lomm;->m(1) -> true rewrites to Lomm;->a") {
             m.rewriteBooleanFlagDefault("wt_v2", 0, m.instructions.toList(), target = true, isolating = false)
         }
         val out = m.instructions.toList()
-        equal("Lodl;->m invoke became Lodl;->a", "true", out[2].callsMethod(BOOL_A_DESC).toString())
-        equal("Lodl;->m(1) keeps register literal 1", "1", (out[1] as WideLiteralInstruction).wideLiteral.toString())
+        equal("Lomm;->m invoke became Lomm;->a", "true", out[2].callsMethod(BOOL_A_DESC).toString())
+        equal("Lomm;->m(1) keeps register literal 1", "1", (out[1] as WideLiteralInstruction).wideLiteral.toString())
 
         val mIso = clinitMethod(3, listOf(constStr(0, "wt_v2"), const4(1, 1), invoke2(BOOL_M, 0, 1), returnVoid()))
-        rejects("Lodl;->m(1) rejects isolating=true", "isolating") {
+        rejects("Lomm;->m(1) rejects isolating=true", "isolating") {
             mIso.rewriteBooleanFlagDefault("wt_v2", 0, mIso.instructions.toList(), target = true, isolating = true)
         }
-        rejects("Lodl;->m forcing false rejected", "already defaults to false") {
+        rejects("Lomm;->m forcing false rejected", "already defaults to false") {
             mIso.rewriteBooleanFlagDefault("wt_v2", 0, mIso.instructions.toList(), target = false, isolating = false)
         }
     }
 
-    // Lodl;->m with allowOverride = 0: private and shared
+    // Lomm;->m with allowOverride = 0: private and shared
     run {
         val mPriv = clinitMethod(3, listOf(constStr(0, "muse"), const4(1, 0), invoke2(BOOL_M, 0, 1), returnVoid()))
-        accepts("Lodl;->m(0) private -> true rewrites factory and literal") {
+        accepts("Lomm;->m(0) private -> true rewrites factory and literal") {
             mPriv.rewriteBooleanFlagDefault("muse", 0, mPriv.instructions.toList(), target = true, isolating = false)
         }
         val outPriv = mPriv.instructions.toList()
-        equal("Lodl;->m(0) literal becomes 1", "1", (outPriv[1] as WideLiteralInstruction).wideLiteral.toString())
-        equal("Lodl;->m(0) invoke becomes Lodl;->a", "true", outPriv[2].callsMethod(BOOL_A_DESC).toString())
+        equal("Lomm;->m(0) literal becomes 1", "1", (outPriv[1] as WideLiteralInstruction).wideLiteral.toString())
+        equal("Lomm;->m(0) invoke becomes Lomm;->a", "true", outPriv[2].callsMethod(BOOL_A_DESC).toString())
 
         val sharedM = listOf(
             constStr(0, "muse_s"),
@@ -248,26 +248,26 @@ private fun booleanRewriterTests() {
             returnVoid(),
         )
         val mSharedRej = clinitMethod(3, sharedM)
-        rejects("Lodl;->m(0) shared rejected without isolating", "isolating") {
+        rejects("Lomm;->m(0) shared rejected without isolating", "isolating") {
             mSharedRej.rewriteBooleanFlagDefault("muse_s", 0, mSharedRej.instructions.toList(), target = true, isolating = false)
         }
         val mSharedOk = clinitMethod(3, sharedM)
-        accepts("Lodl;->m(0) shared isolated rewrites call and restores v1=0") {
+        accepts("Lomm;->m(0) shared isolated rewrites call and restores v1=0") {
             mSharedOk.rewriteBooleanFlagDefault("muse_s", 0, mSharedOk.instructions.toList(), target = true, isolating = true)
         }
         val outShared = mSharedOk.instructions.toList()
-        equal("Lodl;->m(0) isolated override is 1", "1", (outShared[2] as WideLiteralInstruction).wideLiteral.toString())
-        equal("Lodl;->m(0) isolated call became Lodl;->a", "true", outShared[3].callsMethod(BOOL_A_DESC).toString())
-        equal("Lodl;->m(0) isolated restores 0", "0", (outShared[5] as WideLiteralInstruction).wideLiteral.toString())
+        equal("Lomm;->m(0) isolated override is 1", "1", (outShared[2] as WideLiteralInstruction).wideLiteral.toString())
+        equal("Lomm;->m(0) isolated call became Lomm;->a", "true", outShared[3].callsMethod(BOOL_A_DESC).toString())
+        equal("Lomm;->m(0) isolated restores 0", "0", (outShared[5] as WideLiteralInstruction).wideLiteral.toString())
 
-        // Range invoke for Lodl;->m(1)
+        // Range invoke for Lomm;->m(1)
         val mRange = clinitMethod(3, listOf(constStr(0, "wt_range"), const4(1, 1), invoke2Range(BOOL_M, 0), returnVoid()))
-        accepts("Lodl;->m(1) range invoke rewrites to Lodl;->a/range") {
+        accepts("Lomm;->m(1) range invoke rewrites to Lomm;->a/range") {
             mRange.rewriteBooleanFlagDefault("wt_range", 0, mRange.instructions.toList(), target = true, isolating = false)
         }
         val outRange = mRange.instructions.toList()
         equal("range invoke opcode preserved", "INVOKE_STATIC_RANGE", outRange[2].opcodeName())
-        equal("range invoke target is Lodl;->a", "true", outRange[2].callsMethod(BOOL_A_DESC).toString())
+        equal("range invoke target is Lomm;->a", "true", outRange[2].callsMethod(BOOL_A_DESC).toString())
     }
 
     // Control flow & wrong factory rejected
@@ -367,7 +367,7 @@ private fun longRewriterTests() {
         val out = m.instructions.toList()
         equal("long $flag opcode is $expectedOp", expectedOp, out[1].opcodeName())
         equal("long $flag literal equals $target", target.toString(), (out[1] as WideLiteralInstruction).wideLiteral.toString())
-        equal("long $flag keeps Lodl;->c", "true", out[2].callsMethod(LONG_C_DESC).toString())
+        equal("long $flag keeps Lomm;->c", "true", out[2].callsMethod(LONG_C_DESC).toString())
     }
 
     // No-op rejection

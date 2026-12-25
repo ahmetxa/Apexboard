@@ -8,8 +8,8 @@ import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.util.smali.ExternalLabel
 import com.android.tools.smali.dexlib2.AccessFlags
 
-private const val FLAG_IMPL_CLASS = "Lodo;"
-private const val FLAG_LAYER_CLASS = "Loet;"
+private const val FLAG_IMPL_CLASS = "Lomp;"
+private const val FLAG_LAYER_CLASS = "Lonr;"
 private const val FLAG_NAME_FIELD = "$FLAG_IMPL_CLASS->a:Ljava/lang/String;"
 private const val FLAG_LAZY_XML_FIELD = "$FLAG_IMPL_CLASS->k:Z"
 private const val FLAG_DEFAULT_LAYER_FIELD = "$FLAG_LAYER_CLASS->a:$FLAG_LAYER_CLASS"
@@ -83,8 +83,8 @@ private fun flagImplSetDefaultFingerprint() = Fingerprint(
 /**
  * Emits runtime flag locks for every flag registered via [lockPhenotypeFlags].
  *
- * Flexboard's flag patches rewrite the compiled `DEFAULT` (`Loet;->a`) values. When Play Services
- * delivers baseline Phenotype values (`Loet;->c`) or `FlagPersistModuleProvider` reloads
+ * Flexboard's flag patches rewrite the compiled `DEFAULT` (`Lonr;->a`) values. When Play Services
+ * delivers baseline Phenotype values (`Lonr;->c`) or `FlagPersistModuleProvider` reloads
  * `flag_value` on startup, every non-`DEFAULT` layer write enters `$FLAG_IMPL_CLASS->q`. Refusing
  * writes for locked flags there keeps every higher layer out while leaving unlocked flags intact.
  */

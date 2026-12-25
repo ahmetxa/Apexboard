@@ -20,9 +20,9 @@ from support import stream  # noqa: E402
 
 import preflight as P  # noqa: E402
 
-FACTORY = "Lodl;->a(Ljava/lang/String;Z)Lodi;"
-LONG_FACTORY = "Lodl;->c(Ljava/lang/String;J)Lodi;"
-STRING_FACTORY = "Lodl;->e(Ljava/lang/String;Ljava/lang/String;)Lodi;"
+FACTORY = "Lomm;->a(Ljava/lang/String;Z)Lomj;"
+LONG_FACTORY = "Lomm;->c(Ljava/lang/String;J)Lomj;"
+STRING_FACTORY = "Lomm;->e(Ljava/lang/String;Ljava/lang/String;)Lomj;"
 
 
 def declare(flag, register, const=None, field="a"):
@@ -33,7 +33,7 @@ def declare(flag, register, const=None, field="a"):
     rows += [
         ("invoke-static", "{v0, v%d}, %s" % (register, FACTORY)),
         ("move-result-object", "v0"),
-        ("sput-object", f"v0, Lholder;->{field}:Lodi;"),
+        ("sput-object", f"v0, Lholder;->{field}:Lomj;"),
     ]
     return rows
 
@@ -46,7 +46,7 @@ def declare_string(flag, register, const=None, field="a"):
     rows += [
         ("invoke-static", "{v0, v%d}, %s" % (register, STRING_FACTORY)),
         ("move-result-object", "v0"),
-        ("sput-object", f"v0, Lholder;->{field}:Lodi;"),
+        ("sput-object", f"v0, Lholder;->{field}:Lomj;"),
     ]
     return rows
 

@@ -16,21 +16,21 @@ import dev.jz6.flexboard.patches.shared.stringOrNull
 /**
  * Bypasses only Gboard's own cold-start signature check.
  *
- * `Lrzu;->a` computes the SHA-256 of the signing certificate of the package it is handed and
+ * `Lslm;->a` computes the SHA-256 of the signing certificate of the package it is handed and
  * compares it byte-for-byte against three baked-in digests. A re-signed build matches none of
  * them, so on an unpatched Flexboard the check returns false.
  *
  * There are exactly two callers of this signature check:
  *
- *  - `Lme;->run()` case 8, reached from `LatinApp;->e()` — `new Lmm(applicationContext, 8)`, the
- *    only construction site using that selector — on cold start, guarded by `isMainProcess`. Its
+ *  - `Lmi;->run()` case 8, posted by `Leuw;->e()` — `new Lmi(applicationContext, 8)`, the only
+ *    construction site using that selector — on cold start, guarded by `isMainProcess`. Its
  *    entire body is the check followed by `return-void`. On failure it throws
  *    `IllegalStateException("APK is signed by unrecognized certificates: …")`. On success it does
  *    nothing whatsoever, so a failing check skips no work, because there is none to skip.
  *  - `WebDebugBridgeContentProvider;->call`, which checks the *caller* of an exported developer
  *    debug provider. This must retain its original signature enforcement.
  *
- * No Flexboard subsystem references `Lrzu;` at all — not the preference store, the Phenotype flag
+ * No Flexboard subsystem references `Lslm;` at all — not the preference store, the Phenotype flag
  * suppliers, the access points bar, the scrub handlers, or the IME.
  *
  * **Tested without this patch on 2026-08-18: the keyboard still opens.** The throw lands on the
@@ -45,7 +45,7 @@ import dev.jz6.flexboard.patches.shared.stringOrNull
  *
  * ## The derivation
  *
- * We change only the result of the call in `Lme;->run()V` immediately before its branch to the
+ * We change only the result of the call in `Lmi;->run()V` immediately before its branch to the
  * self-check exception. The signature method is left untouched for the debug provider. The
  * adjacent `getPackageName`, call, move-result and if-nez, the exception message, and the frame
  * are all checked before emitting anything.
@@ -66,8 +66,8 @@ val bypassGboardSignaturePatch = bytecodePatch(
     }
 }
 
-private const val SIGNATURE_CHECK = "Lrzu;->a(Landroid/content/Context;Ljava/lang/String;)Z"
-private const val SELF_CHECK = "Lme;->run()V"
+private const val SIGNATURE_CHECK = "Lslm;->a(Landroid/content/Context;Ljava/lang/String;)Z"
+private const val SELF_CHECK = "Lmi;->run()V"
 private const val GET_PACKAGE_NAME = "Landroid/content/Context;->getPackageName()Ljava/lang/String;"
 private const val SELF_CHECK_ERROR = "APK is signed by unrecognized certificates: "
 private const val SELF_CHECK_REGISTERS = 15
