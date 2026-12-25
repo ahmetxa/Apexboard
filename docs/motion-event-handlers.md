@@ -447,6 +447,11 @@ for Latin, for two reasons.
                             preference_key="@0x7f140996" reverse_preference="false"/>
 ```
 
+That `<else>` branch is Gboard's Trackpad mode, which the opt-in Spacebar Trackpad patch turns on by
+forcing `free_cursor`. The condition is evaluated from its own declaration of the flag, so it follows
+the patched default only because of the flag lock; see
+[`phenotype-flags.md`](phenotype-flags.md).
+
 So the full handler list for Latin contains **no glide handler at all**. The only
 `preference_key="@0x7f14097b"` entry is the *Hindi* dynamic-keyboard handler.
 `AbstractGestureMotionEventHandler`, the Latin glide path, is attached by some other mechanism —
