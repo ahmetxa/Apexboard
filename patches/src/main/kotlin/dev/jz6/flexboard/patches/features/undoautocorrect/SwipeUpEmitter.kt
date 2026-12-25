@@ -29,24 +29,24 @@ private const val SCRUB_HANDLER =
     "Lcom/google/android/libraries/inputmethod/motioneventhandler/scrubmove/ScrubMotionEventHandler;"
 
 /** The handler's route to its manager, and the takeover the scrub uses for its own swipes. */
-private const val HANDLER_ROUTE_FIELD = "$SCRUB_HANDLER->p:Lqcq;"
-private const val TAKE_OVER = "Lqcq;->n()V"
+private const val HANDLER_ROUTE_FIELD = "$SCRUB_HANDLER->p:Lqmo;"
+private const val TAKE_OVER = "Lqmo;->n()V"
 
 /** How the scrub sends an IME event: the same route call it uses for its own word deletes. */
-private const val SEND_EVENT = "Lqcq;->o(Loak;)V"
+private const val SEND_EVENT = "Lqmo;->o(Lojl;)V"
 
 /**
  * The revert request, built the way Gboard's own revert code builds its undo event:
- * `Lnur.d(new Lpnu(code, null, null, 0x7fffffff))`. That gives a synthetic event (source 1), so the
+ * `Lojl.d(new Lqfb(code, null, null, 0x7fffffff))`. That gives a synthetic event (source 1), so the
  * input dispatcher neither rewrites its meta state nor treats it as a keystroke.
  */
-private const val KEY_DATA = "Lpva;"
-private const val KEY_DATA_CTOR = "$KEY_DATA-><init>(ILpuz;Ljava/lang/Object;I)V"
-private const val EVENT_FROM_KEY_DATA = "Loak;->d(Lpva;)Loak;"
+private const val KEY_DATA = "Lqfb;"
+private const val KEY_DATA_CTOR = "$KEY_DATA-><init>(ILqfa;Ljava/lang/Object;I)V"
+private const val EVENT_FROM_KEY_DATA = "Lojl;->d(Lqfb;)Lojl;"
 private const val EVENT_PRIORITY = 0x7fffffff
 
 /** Stamped like the scrub's own events, so the decoder request carries the swipe's time. */
-private const val EVENT_TIME_FIELD = "Loak;->j:J"
+private const val EVENT_TIME_FIELD = "Lojl;->j:J"
 private const val MOTION_EVENT_TIME = "Landroid/view/MotionEvent;->getEventTime()J"
 
 /**
@@ -55,12 +55,12 @@ private const val MOTION_EVENT_TIME = "Landroid/view/MotionEvent;->getEventTime(
  * Both are package-private in the unnamed package, and the emission runs as code of
  * `ScrubMotionEventHandler`, in another package. See [openRouteToTheScrub].
  */
-private const val ROUTE_IMPL = "Lpgf;"
-private const val ROUTE_MANAGER_FIELD = "Lpgf;->b:Lpgg;"
-private const val GESTURE_OWNER_FIELD = "Lpgg;->k:Lqcp;"
+private const val ROUTE_IMPL = "Lppg;"
+private const val ROUTE_MANAGER_FIELD = "Lppg;->b:Lpph;"
+private const val GESTURE_OWNER_FIELD = "Lpph;->k:Lqmn;"
 
 /** The scrub's own "is my pointer finished" test, at the end of every `g` call. */
-private const val SCRUB_POINTER_ENDED = "$SCRUB_HANDLER->t(Landroid/view/MotionEvent;)Z"
+private const val SCRUB_POINTER_ENDED = "$SCRUB_HANDLER->u(Landroid/view/MotionEvent;)Z"
 private const val SCRUB_FRAME_REGISTERS = 13
 
 private const val TRACE_BEGIN = "Landroid/os/Trace;->beginSection(Ljava/lang/String;)V"
@@ -74,13 +74,13 @@ private const val REPORT = "flexboard_swipe_up_report"
  *
  * Stage 2 (the takeover, reported as a typed 6 or x) is this code minus the request. dev.7 and
  * dev.9 crashed in the owner read-back after takeover, because the route implementation (`Lozi;` on
- * 18.0.3, `Lpgf;` on 18.6.3) and its field were not accessible from the scrub handler; the class
+ * 18.0.3, `Lppg;` on 18.8.4) and its field were not accessible from the scrub handler; the class
  * and field are widened before this code is emitted.
  *
  * Every event reaching `ScrubMotionEventHandler->g` is first offered to `SwipeUp.decide`:
  *
  *  - **pass**: stock `g`, untouched.
- *  - **claim**: call `Lqcq;->n()` — the takeover the scrub makes for its own swipes — then read back
+ *  - **claim**: call `Lqmo;->n()` — the takeover the scrub makes for its own swipes — then read back
  *    the gesture's owner and report whether it is this handler. If it is, send a
  *    [REVERT_AUTO_CORRECTION] event through the same route, then skip to the end of `g`.
  *  - **swallow**: the gesture is already ours; skip to the end of `g`.
@@ -93,11 +93,11 @@ private const val REPORT = "flexboard_swipe_up_report"
  * the decoder then reverts the last autocorrection or, with none to revert, nothing happens.
  *
  * Why skipped events jump to the end rather than returning: the end of `g` asks the scrub's own
- * `t(event)` and, when its pointer has finished, runs its `l()` reset, then closes the trace section
+ * `u(event)` and, when its pointer has finished, runs its `n()` reset, then closes the trace section
  * opened at the top. The emission is placed after `Trace.beginSection` so that pair stays balanced.
  *
  * Why the takeover cannot leave the keyboard stuck: the dispatcher clears the owner itself, in
- * `Lpgg;->o`, after every UP and CANCEL, whatever the handler did. Pinned in preflight.
+ * `Lpph;->o`, after every UP and CANCEL, whatever the handler did. Pinned in preflight.
  *
  * v0-v5 are the only registers written (v4-v5 hold the event time); preflight.live_free pins v0-v5
  * dead at the insertion point and jump target.

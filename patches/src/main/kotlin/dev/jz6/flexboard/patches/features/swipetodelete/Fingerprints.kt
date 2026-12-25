@@ -22,10 +22,10 @@ internal const val SCRUB_DELETE_MOTION_EVENT_HANDLER =
     "Lcom/google/android/libraries/inputmethod/motioneventhandler/scrubmove/ScrubDeleteMotionEventHandler;"
 
 /** The per-handler config. Gboard reads it this way itself, at offset 23 of `g()`. */
-internal const val CONFIG_FIELD = "$SCRUB_MOTION_EVENT_HANDLER->g:Lqcu;"
+internal const val CONFIG_FIELD = "$SCRUB_MOTION_EVENT_HANDLER->f:Lqms;"
 
 /** The keycode a drag must start on, and the sentinel the patches test for. */
-internal const val CONFIG_START_KEY_FIELD = "Lqcu;->a:I"
+internal const val CONFIG_START_KEY_FIELD = "Lqms;->a:I"
 
 /**
  * The Context the base handler stores, set by `AbstractMotionEventHandler.<init>` and read exactly
@@ -43,7 +43,7 @@ internal const val INTEGER_VALUE_OF = "Ljava/lang/Integer;->valueOf(I)Ljava/lang
  * resource-id-keyed set (`b(II)I`, `at(I)Z`), and the string forms are what let a patch read a
  * preference whose resource id will not exist until aapt2 recompiles.
  */
-internal const val PREFERENCE_STORE = "Lqpn;"
+internal const val PREFERENCE_STORE = "Lqzo;"
 
 /**
  * **Signature-unique** on the store: no other method takes a `Context` and returns the store. So a
@@ -135,18 +135,18 @@ fun scrubHandleMotionEventFingerprint() = Fingerprint(
 
 /**
  * `ScrubDeleteMotionEventHandler` declares exactly one method. Its whole contribution is building
- * the `Lqcu;` config it hands to the shared engine, the first argument of which is the keycode the
+ * the `Lqms;` config it hands to the shared engine, the first argument of which is the keycode the
  * drag must start on.
  */
 fun scrubDeleteConstructorFingerprint() = Fingerprint(
     definingClass = SCRUB_DELETE_MOTION_EVENT_HANDLER,
     name = "<init>",
-    parameters = listOf("Landroid/content/Context;", "Lqcq;"),
+    parameters = listOf("Landroid/content/Context;", "Lqmo;"),
     returnType = "V",
 )
 
 /**
- * The three-argument engine constructor. Reads the hold delay from `0x7f0c00ef` (200 ms) and
+ * The three-argument engine constructor. Reads the hold delay from `0x7f0c00de` (200 ms) and
  * forwards it to the four-argument form, so this is where that value can be substituted without
  * touching the activation path.
  *
@@ -156,7 +156,7 @@ fun scrubDeleteConstructorFingerprint() = Fingerprint(
 fun scrubEngineConstructorFingerprint() = Fingerprint(
     definingClass = SCRUB_MOTION_EVENT_HANDLER,
     name = "<init>",
-    parameters = listOf("Landroid/content/Context;", "Lqcq;", "Lqcu;"),
+    parameters = listOf("Landroid/content/Context;", "Lqmo;", "Lqms;"),
     returnType = "V",
 )
 
@@ -167,7 +167,7 @@ fun scrubEngineConstructorFingerprint() = Fingerprint(
  */
 fun scrubDispatchFingerprint() = Fingerprint(
     definingClass = SCRUB_MOTION_EVENT_HANDLER,
-    name = "q",
+    name = "p",
     parameters = listOf("Landroid/view/MotionEvent;", "Z"),
     returnType = "V",
 )

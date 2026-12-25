@@ -22,11 +22,11 @@ import dev.jz6.flexboard.patches.shared.validateScratchRegisters
 /**
  * Asserted rather than adapted to. Every register below is read off the anchor instructions, but
  * the *scratch* choice rests on knowing what the rest of the handler and the epilogue do with
- * v1–v3, which is a property of this build. Failing loudly beats guessing in a 34-register method.
+ * v1–v3, which is a property of this build. Failing loudly beats guessing in a 40-register method.
  */
-private const val HANDLE_EVENT_REGISTER_COUNT = 36
+private const val HANDLE_EVENT_REGISTER_COUNT = 40
 
-/** How far back from the sole `Loto;->a(I)` call the handler's own prologue can be. */
+/** How far back from the sole `Lpcp;->a(I)` call the handler's own prologue can be. */
 private const val ANCHOR_SEARCH_WINDOW = 12
 
 private const val NOT_RIGHTWARD_LABEL = "flexboard_not_rightward"
@@ -35,13 +35,13 @@ private const val UNDO_DONE_LABEL = "flexboard_undo_done"
 /**
  * Registers the emitted block borrows (`slot`, `value`, `falseFlag`).
  *
- * Derived from CFG liveness (`preflight.live_free`) on `LatinIme->p(Loak;)Z` (18.6.3, 36
- * registers): at the `if-nez` insertion point (`pc 2649`), live registers are `{0, 1, 2, 3, 8, 9,
- * 12, 13}` (`v2` holds `Lfxy;`, read at `pc 3059`; `v3` is the suppression flag); at the handled
- * exit (`pc 3087`), only `{9, 12, 13}` are live. `v4`, `v5`, and `v6` are dead at both sites and
- * fit within the 4-bit nibble range (`< 16`) required by `35c` `invoke-virtual` calls.
+ * Derived from CFG liveness (`preflight.live_free`) on `LatinIme->p(Lojl;)Z` (18.8.4, 40
+ * registers): at the `if-nez` insertion point (`pc 2553`), live registers are `{0, 1, 2, 3, 4, 10,
+ * 11, 13, 14}` (`v3` holds the scrub state, `v4` is the suppression flag); at the handled exit
+ * (`pc 2989`), only `{1, 13, 14}` are live. `v5`, `v6`, and `v7` are dead at both sites and fit
+ * within the 4-bit nibble range (`< 16`) required by `35c` `invoke-virtual` calls.
  */
-private val SCRATCH_REGISTERS = listOf(4, 5, 6)
+private val SCRATCH_REGISTERS = listOf(5, 6, 7)
 
 /*
  * `flexboard_undo_enabled` used to live here, as a switch on Flexboard's settings screen.
@@ -210,8 +210,8 @@ internal fun MutableMethod.undoOnRightwardScrub() {
     // The handler's prologue, found by its shape rather than by the field's name:
     //
     //     move-result   vCount            <- the signed word count
-    //     iget-object   vState, vThis, ?  <- LatinIme->R:Loto;
-    //     iget-boolean  vFlag, vState, ?  <- Loto;->b:Z (suppression flag)
+    //     iget-object   vState, vThis, ?  <- LatinIme->R:Lpcp;
+    //     iget-boolean  vFlag, vState, ?  <- Lpcp;->b:Z (suppression flag)
     //     if-nez        vFlag, :handled
     val flagCandidates =
         (takeTextIndex - 1 downTo maxOf(2, takeTextIndex - ANCHOR_SEARCH_WINDOW))

@@ -117,14 +117,14 @@ private const val ENGINE_CONSTRUCTOR_REGISTER_COUNT = 10
 /** `this` plus the three constructor arguments. */
 private const val ENGINE_CONSTRUCTOR_PARAMETER_WORDS = 4
 
-/** `this`, Context, Lqcq;, Lqcu;, and the wide delay — six registers. */
+/** `this`, Context, Lqmo;, Lqms;, and the wide delay — six registers. */
 private const val ENGINE_CONSTRUCTOR_ARGUMENT_REGISTERS = 6
 
 private const val FOUR_ARGUMENT_ENGINE_CONSTRUCTOR =
-    "$SCRUB_MOTION_EVENT_HANDLER-><init>(Landroid/content/Context;Lqcq;Lqcu;J)V"
+    "$SCRUB_MOTION_EVENT_HANDLER-><init>(Landroid/content/Context;Lqmo;Lqms;J)V"
 
 private const val THREE_ARGUMENT_ENGINE_CONSTRUCTOR =
-    "$SCRUB_MOTION_EVENT_HANDLER-><init>(Landroid/content/Context;Lqcq;Lqcu;)V"
+    "$SCRUB_MOTION_EVENT_HANDLER-><init>(Landroid/content/Context;Lqmo;Lqms;)V"
 
 private const val STOCK_HOLD_LABEL = "flexboard_stock_hold"
 
@@ -137,7 +137,7 @@ private const val STOCK_HOLD_LABEL = "flexboard_stock_hold"
  *  7: invoke-virtual {v0, v1}, Resources;->getInteger(I)I
  * 11: int-to-long v5, v0
  * 12: move-object v1, v7 … v4, v10
- * 16: invoke-direct/range {v1 .. v6}, ScrubMotionEventHandler-><init>(…Lqcu;J)V
+ * 16: invoke-direct/range {v1 .. v6}, ScrubMotionEventHandler-><init>(…Lqms;J)V
  * ```
  *
  * Replacing the forwarded value means `Lpvr;->b:J` uses 0 for an unset preference, but keeps a
@@ -277,9 +277,9 @@ private fun MutableMethod.capWordCount(
     }
 
     // Named rather than picked lowest-first, because the low registers are not free. Gboard 18's
-    // `Lpva;-><init>` takes a fourth, int argument, and the two registers feeding it are both live
-    // across this whole region: v4 holds the null `Lpuz;` and v1 the int, and they are read at
-    // offsets 161 and 182. Staging a string key or a count in either would put the wrong type into
+    // `Lqfb;-><init>` takes a fourth, int argument, and the two registers feeding it are both live
+    // across this whole region: v4 holds the null `Lqfa;` and v1 the int, and they are read at
+    // offsets 151 and 172. Staging a string key or a count in either would put the wrong type into
     // that constructor.
     //
     // These three are dead from both insertion points onward — v5 and v7 are the -1 constant and
@@ -344,9 +344,9 @@ private fun MutableMethod.capWordCount(
 }
 
 /**
- * store, key, limit — dead at both clamp sites in `q()`. Deliberately *not* the lowest free
- * registers: v4 carries the null `Lpuz;` and v1 the trailing int that the dispatch path passes to
- * `Lpva;-><init>`.
+ * store, key, limit — dead at both clamp sites in `p()`. Deliberately *not* the lowest free
+ * registers: v4 carries the null `Lqfa;` and v1 the trailing int that the dispatch path passes to
+ * `Lqfb;-><init>`.
  */
 private val CLAMP_SCRATCH_REGISTERS = listOf(5, 7, 9)
 

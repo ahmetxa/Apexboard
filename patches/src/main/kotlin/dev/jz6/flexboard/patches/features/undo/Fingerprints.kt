@@ -15,11 +15,11 @@ internal const val LATIN_IME = "Lcom/google/android/apps/inputmethod/libs/latin5
 internal const val ABSTRACT_IME = "Lcom/google/android/libraries/inputmethod/ime/AbstractIme;"
 
 /*
- * The suppression flag — set while scrub delete is suppressed (`Loto;->b:Z`) — is deliberately
- * **not** a constant here. The stock `SCRUB_DELETE_FINISH` handler reads it off `LatinIme->R:Loto;`
+ * The suppression flag — set while scrub delete is suppressed (`Lpcp;->b:Z`) — is deliberately
+ * **not** a constant here. The stock `SCRUB_DELETE_FINISH` handler reads it off `LatinIme->R:Lpcp;`
  * and, when true, treats the event as handled and does nothing, which is the branch this patch
  * reuses to return without naming a target instruction. `undoOnRightwardScrub` finds that read by
- * the 4-instruction prologue before `Loto;->a(I)` — `move-result` / `iget-object` / `iget-boolean`
+ * the 4-instruction prologue before `Lpcp;->a(I)` — `move-result` / `iget-object` / `iget-boolean`
  * / `if-nez` — and derives the fields from whatever is there.
  */
 
@@ -29,12 +29,12 @@ internal const val ABSTRACT_IME = "Lcom/google/android/libraries/inputmethod/ime
 /**
  * Gboard's undo slot: one deleted `CharSequence` and nothing more.
  *
- * The scrub delete already writes it. `SCRUB_DELETE_FINISH` calls `Loto;->a(I)`, which performs the
+ * The scrub delete already writes it. `SCRUB_DELETE_FINISH` calls `Lpcp;->a(I)`, which performs the
  * deletion and returns the removed text, and the handler stores that text here. So the text a swipe
  * removed is sitting in this slot by the time the finger lifts, with no help from Flexboard.
  *
- * **Nothing about it is pinned here**, and the absence is the point. On 18.6.3 the slot is `Loso;`,
- * the field is `LatinIme->d`, and the three methods are `d()Z`, `a()Lj$/util/Optional;` and `c()V`
+ * **Nothing about it is pinned here**, and the absence is the point. On 18.8.4 the slot is `Lrri;`,
+ * the field is `LatinIme->y`, and the three methods are `c()Z`, `a()Lj$/util/Optional;` and `b()V`
  * — so writing those letters down buys a name that can move onto the wrong member without anything
  * noticing. `resolveStockUndo` reads all of them out of the handler that performs Gboard's own
  * undo instead. These values are recorded in this comment only so the next person has something to
@@ -85,19 +85,16 @@ internal const val OPTIONAL_GET = "$OPTIONAL->get()Ljava/lang/Object;"
  * only through a `packed-switch` — and switch keys never appear in the instruction stream. See the
  * note in `tools/apk/README.md`.
  */
-internal const val SCRUB_STATE_TAKE_TEXT = "Loto;->a(I)Ljava/lang/CharSequence;"
+internal const val SCRUB_STATE_TAKE_TEXT = "Lpcp;->a(I)Ljava/lang/CharSequence;"
 
 /**
- * `LatinIme.handleEvent`. 1,544 instructions and 34 registers — by a distance the largest method
+ * `LatinIme.handleEvent`. 1,546 instructions and 40 registers — by a distance the largest method
  * this project injects into, which is why every register below is derived from the anchor rather
  * than assumed.
- *
- * Named `d` on 17.7.7 and `q` on 18. Nothing about the method changed but its name and register
- * allocation; the anchor region this patch keys off is instruction-for-instruction identical.
  */
 internal fun latinImeHandleEventFingerprint() = Fingerprint(
     definingClass = LATIN_IME,
     name = "p",
-    parameters = listOf("Loak;"),
+    parameters = listOf("Lojl;"),
     returnType = "Z",
 )

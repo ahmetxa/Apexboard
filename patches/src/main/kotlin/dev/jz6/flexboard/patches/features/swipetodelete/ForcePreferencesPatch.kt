@@ -13,7 +13,7 @@ import dev.jz6.flexboard.patches.shared.callAtAppStart
  *
  * ```xml
  * <motion_event_handler class=".motioneventhandler.scrubmove.ScrubDeleteMotionEventHandler"
- *                       preference_key="@0x7f140951" reverse_preference="false"/>
+ *                       preference_key="@0x7f140969" reverse_preference="false"/>
  * ```
  *
  * So with Gboard's "Delete swipe" turned off, the patch does nothing whatsoever and looks broken.
