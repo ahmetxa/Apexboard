@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-25T14:08:30",
-  "description": "## 2.6.0-dev.1\n\n- Target Gboard 18.8.4.1022711984-release-arm64-v8a in metadata and docs\n- List every opt-in patch once in the gate\n- Add five opt-in patches for small behaviours Gboard ships switched off\n- Add opt-in Spacebar Trackpad patch\n- Fix Suggested Settings and the glide typing switch, which wrote the wrong preferences since 2.5.3\n- Repin preflight to Gboard 18.8.4\n- Port the settings screen to Gboard 18.8.4\n- Port the Emoji Kitchen, Custom Sticker, Smart Dictation, Pixel Theme and Rambler patches to Gboard 18.8.4\n- Port the vibration and haptics patches to Gboard 18.8.4\n- Port the swipe, undo and autocorrect-revert patches to Gboard 18.8.4\n- Port the toolbar and hotkey patches to Gboard 18.8.4\n- Port the flag, signature and app-start hooks to Gboard 18.8.4",
-  "download_url": "https://github.com/ahmetxa/Apexboard/releases/download/v2.6.0-dev.1/patches-2.6.0-dev.1.mpp",
+  "created_at": "2026-12-25T15:47:10",
+  "description": "## 2.6.0-dev.2\n\n- Say how to see each of the small opt-in patches, now that all have been tried on a phone\n- Open Spacebar Trackpad in empty fields, where holding or swiping the space bar did nothing\n- Fix left swipes typing letters instead of deleting, and Suggested Settings doing nothing, since 2.5.3",
+  "download_url": "https://github.com/ahmetxa/Apexboard/releases/download/v2.6.0-dev.2/patches-2.6.0-dev.2.mpp",
   "signature_download_url": "",
-  "version": "2.6.0-dev.1"
+  "version": "2.6.0-dev.2"
 }

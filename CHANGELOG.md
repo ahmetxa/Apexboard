@@ -1,3 +1,9 @@
+# [2.6.0-dev.2](https://github.com/ahmetxa/Apexboard/compare/v2.6.0-dev.1...v2.6.0-dev.2) (2026-12-25)
+
+* **Gboard:** Say how to see each of the small opt-in patches, now that all have been tried on a phone
+* **Gboard:** Open Spacebar Trackpad in empty fields, where holding or swiping the space bar did nothing
+* **Gboard:** Fix left swipes typing letters instead of deleting, and Suggested Settings doing nothing, since 2.5.3
+
 # [2.6.0-dev.1](https://github.com/ahmetxa/Apexboard/compare/v2.6.0-dev.0...v2.6.0-dev.1) (2026-12-25)
 
 * **Gboard:** Target Gboard 18.8.4.1022711984-release-arm64-v8a in metadata and docs
