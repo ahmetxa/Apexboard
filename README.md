@@ -405,37 +405,42 @@ Everything it needs is in the app: no download, account or server. **Off by defa
 
 Long-pressing a suggestion shows a large round bin to drag it into. This swaps that for the compact
 popup Gboard has built to replace it, a small icon beside one line of text. What it does is the same.
-Not yet confirmed on a device. **Off by default.**
+
+It needs suggestions to long-press, and [Suggested Settings](#suggested-settings) turns those off.
+Turn **Word suggestions** back on under **Corrections & suggestions** to use the two together.
+**Off by default.**
 
 ## Revert Premature Long Press
 
 A long press is decided by a timer. When the phone is busy, the timer can run before Gboard has heard
 that you lifted your finger, and an ordinary tap types the key's long-press symbol. With this on,
 Gboard compares when the finger actually went down and up, and types the key you tapped if it was up
-in time. Not yet confirmed on a device. **Off by default.**
+in time. The rest of the time there is nothing to see, so do not expect to notice it. **Off by
+default.**
 
 ## Floating Keyboard Edge Resize
 
 Resizing the floating keyboard normally means opening a resize mode, dragging, and closing it. This
-keeps the edges draggable for as long as the keyboard floats, without drawing handles on them. The
-**Resize** toolbar button is hidden meanwhile, because there is no mode left for it to open. Not yet
-confirmed on a device. **Off by default.**
+keeps the edges draggable for as long as the keyboard floats. **No handles are drawn**, so it looks
+unchanged until you put a finger on the very edge and drag; a **Reset** button appears once you have.
+The **Resize** toolbar button is hidden meanwhile, because there is no mode left for it to open.
+**Off by default.**
 
 ## Plain Text Paste Chip
 
-After you copy text, Gboard offers it as a chip. This adds a second one beside it: the first now
-pastes through Android's clipboard, which keeps the formatting, and the second pastes the same text
-as plain text. The second appears only for the text you copied last, and not in password fields.
-Neither applies while the phone is locked.
+After you copy text, Gboard offers it as a chip above the keys. This adds a second one beside it,
+marked with a crossed-out **T**: the first now pastes through Android's clipboard, which keeps the
+formatting, and the second pastes the same text as plain text. The second appears only for the text
+you copied last, and not in password fields. Neither applies while the phone is locked.
 
 It turns on two of Gboard's flags, because the one named after the chip does nothing without the
-other. Not yet confirmed on a device. **Off by default.**
+other. **Off by default.**
 
 ## Physical Keyboard Paste Chip
 
 With a physical keyboard connected, Gboard leaves the text you just copied out of the suggestions it
-floats beside your typing. This lets it in. It has no effect on the on-screen keyboard. Not yet
-confirmed on a device. **Off by default.**
+floats beside your typing. This lets it in. It has no effect on the on-screen keyboard. **Off by
+default.**
 
 ## Enable Rambler
 

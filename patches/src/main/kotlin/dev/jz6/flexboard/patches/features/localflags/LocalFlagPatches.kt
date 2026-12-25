@@ -13,9 +13,9 @@ import dev.jz6.flexboard.patches.shared.forceFlagsOn
  * the 18.8.4 dex, and none of those paths asks for a model, a download, an allowlist, an account or
  * a server. Preflight pins that each still ships off and still has a reader.
  *
- * They are separate patches, not one bundle, because none has been watched working on a device yet.
- * The last time candidates shipped, one of seven stopped Gboard from starting, and being able to
- * tick them one at a time is what identified it. For the same reason all of them are off by default.
+ * All five have since been watched working on a phone; `docs/phenotype-flags.md` says how each was
+ * tried. They stay separate and off by default because each changes how something already works,
+ * and most of them show nothing until the one moment they are for.
  */
 
 /**
@@ -23,13 +23,17 @@ import dev.jz6.flexboard.patches.shared.forceFlagsOn
  * layout `0x7f0e0631` instead of `0x7f0e0630`. Both inflate `DragConfirmationPopupView`; the second
  * one sets `useV2Layout`, which is a 24dp icon beside one line of text rather than a 60–88dp round
  * bin below it.
+ *
+ * It has nothing to show while Suggested Settings keeps word suggestions off, so the description
+ * says so.
  */
 @Suppress("unused")
 val compactRemoveSuggestionPopupPatch = bytecodePatch(
     name = "Compact Remove Suggestion Popup",
     description = "Swaps the large round bin Gboard shows when you long-press a suggestion for its " +
         "newer compact popup, a small icon beside the text. Removing a suggestion works the same " +
-        "way. Not yet confirmed on a device. Off by default.",
+        "way. Needs Gboard's Word suggestions on, which Suggested Settings turns off. Off by " +
+        "default.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -54,7 +58,8 @@ val revertPrematureLongPressPatch = bytecodePatch(
     name = "Revert Premature Long Press",
     description = "When the keyboard lags, a key's long press can fire even though you lifted your " +
         "finger in time. This turns on Gboard's own check for that, which types the key you " +
-        "tapped instead of its long-press symbol. Not yet confirmed on a device. Off by default.",
+        "tapped instead of its long-press symbol. There is nothing to see the rest of the time. " +
+        "Off by default.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -80,8 +85,8 @@ val revertPrematureLongPressPatch = bytecodePatch(
 val floatingKeyboardEdgeResizePatch = bytecodePatch(
     name = "Floating Keyboard Edge Resize",
     description = "Lets you resize the floating keyboard by dragging its edges at any time, " +
-        "without opening Gboard's resize mode first. The Resize toolbar button is hidden while " +
-        "the keyboard floats. Not yet confirmed on a device. Off by default.",
+        "without opening Gboard's resize mode first. The edges carry no handles, and the Resize " +
+        "toolbar button is hidden while the keyboard floats. Off by default.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -116,7 +121,7 @@ val plainTextPasteChipPatch = bytecodePatch(
     name = "Plain Text Paste Chip",
     description = "Adds a second paste chip for text you just copied. The first pastes through the " +
         "system clipboard and keeps the formatting; the second pastes the same text as plain " +
-        "text. Not yet confirmed on a device. Off by default.",
+        "text. Off by default.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)
@@ -147,8 +152,8 @@ val plainTextPasteChipPatch = bytecodePatch(
 val physicalKeyboardPasteChipPatch = bytecodePatch(
     name = "Physical Keyboard Paste Chip",
     description = "Offers the text you just copied as a floating paste chip while you type on a " +
-        "physical keyboard; Gboard otherwise leaves it out there. Not yet confirmed on a device. " +
-        "Off by default.",
+        "physical keyboard; Gboard otherwise leaves it out there. Does nothing for the on-screen " +
+        "keyboard. Off by default.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_GBOARD)

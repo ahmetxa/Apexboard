@@ -324,18 +324,19 @@ All surviving patches remain **opt-in (`default = false`)** because each depends
 A scan of the two builds finds 1,643 flags on 18.6.3 and 1,774 on 18.8.4. The candidates below were
 followed from declaration to every reader in the 18.8.4 dex, and passed the rule above: nothing on the
 path asks for a model, a download, an allowlist, an account or a server. Each is its own opt-in patch.
-**None has been tested on a device.**
+All six were then tried on a Xiaomi 13 Ultra (Android 17, mounted over the Play Store build), and
+work. The Trackpad needed more than its flag.
 
-| Patch | Flag | What reads it |
-|---|---|---|
-| Spacebar Trackpad | `free_cursor` | Two module definitions, the space bar's layouts, and the settings row's visibility |
-| Compact Remove Suggestion Popup | `enable_remove_suggestion_v2` | `CandidateViewBuilder`, choosing between two popup layouts |
-| Revert Premature Long Press | `revert_premature_long_press` | The key-up handler |
-| Floating Keyboard Edge Resize | `enable_invisible_floating_resizing` | `FloatingModeController`, and the Resize button's visibility |
-| Plain Text Paste Chip | `enable_plain_text_chip_for_quick_paste` and `enable_system_clipboard_direct_paste_for_quick_paste` | `AutoPasteSuggestionHelper` |
-| Physical Keyboard Paste Chip | `enable_clipboard_pk_floating_chip` | The check for what may appear in the floating candidate view |
+| Patch | Flag | What reads it | How it was watched working |
+|---|---|---|---|
+| Spacebar Trackpad | `free_cursor` | Two module definitions, the space bar's layouts, and the settings row's visibility | Hold and swipe, at touch-panel level, in empty, single-line and multi-line fields and a view that reports no text |
+| Compact Remove Suggestion Popup | `enable_remove_suggestion_v2` | `CandidateViewBuilder`, choosing between two popup layouts | Long-press a suggestion |
+| Revert Premature Long Press | `revert_premature_long_press` | The key-up handler | Two key-ups delivered 450 ms after the press: stamped 450 ms it types the symbol, stamped 120 ms the letter |
+| Floating Keyboard Edge Resize | `enable_invisible_floating_resizing` | `FloatingModeController`, and the Resize button's visibility | Drag the floating keyboard's left edge in and back out |
+| Plain Text Paste Chip | `enable_plain_text_chip_for_quick_paste` and `enable_system_clipboard_direct_paste_for_quick_paste` | `AutoPasteSuggestionHelper` | Copy, then paste with each chip |
+| Physical Keyboard Paste Chip | `enable_clipboard_pk_floating_chip` | The check for what may appear in the floating candidate view | Type on a virtual USB keyboard made with `uinput` |
 
-Two of these show traps the earlier lists did not:
+Three of these show traps the earlier lists did not:
 
 - **A flag can be dead without a companion.** `enable_plain_text_chip_for_quick_paste` is read, but
   only behind a method that says no to every clip until the direct-paste flag is on. Forcing it alone
@@ -345,6 +346,11 @@ Two of these show traps the earlier lists did not:
 - **A flag can be declared twice.** The layouts and the settings screen declare `free_cursor` again
   from the string resource `free_cursor=false`. Stock Gboard throws when two declarations disagree, so
   this flag works only because `FlagLocking` settles it for the patched default.
+- **A feature can refuse in the one place people try it.** With the flag on and every reader live,
+  the Trackpad was reported as not working at all. It had been tried in an empty search box, where
+  Gboard's `EDITOR_EMPTY` state makes the trigger drop the swipe and swallow the long press. The code
+  says so plainly, in a method nobody had a reason to open. Try a new feature first the way a
+  newcomer would, not the way its code suggests.
 
 Traced and left alone, so nobody has to repeat it:
 
