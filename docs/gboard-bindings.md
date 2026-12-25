@@ -7,10 +7,64 @@ does not enforce it, so test the bindings on the actual APK before applying a di
 Kept as a document as well as in `Constants.kt` and the feature `Fingerprints.kt` files because the derivation is the expensive part
 and does not survive in code.
 
+## The 18.6.3 → 18.8.4 move
+
+The bundle now targets `18.8.4.1022711984-release-arm64-v8a`. **The sections below keep the earlier
+18.6.3, 18.0.3 and 17.7.7 tables** for reference. The live values are `BINDINGS` and `EXPECTED` in
+[`../tools/apk/preflight.py`](../tools/apk/README.md).
+
+| What it is | 18.6.3 | 18.8.4 |
+|---|---|---|
+| Preference store | `Lqpn;` | `Lqzo;` |
+| Scrub config | `Lqcu;` | `Lqms;` |
+| Keyboard delegate | `Lqcq;` | `Lqmo;` |
+| Event | `Loak;` | `Lojl;` |
+| Key/action data | `Lpva;` | `Lqfb;` |
+| …its second ctor arg / action selector | `Lpuz;` / `Lpuc;` | `Lqfa;` / `Lqec;` |
+| Scrub state | `Loto;` | `Lpcp;` |
+| Undo slot | `Loso;` | `Lrri;` |
+| Committable text | `Loqn;` | `Lozp;` |
+| Signature check | `Lrzu;` | `Lslm;` |
+| …its cold-start runner | `Lme;` | `Lmi;` |
+| Toolbar module / base / controller | `Lmpw;` / `Loaw;` / `Lmpq;` | `Lmyn;` / `Lojx;` / `Lmyh;` |
+| Toolbar order helper | `Lmpb;` | `Lmxs;` |
+| Flag factory / box | `Lodl;` / `Lodi;` | `Lomm;` / `Lomj;` |
+| Flag implementation / layer | `Lodo;` / `Loet;` | `Lomp;` / `Lonr;` |
+| Settings tree listener / manager | `Lceo;` / `Lcet;` | `Lcgs;` / `Lcgx;` |
+| Settings dialog args / theme helper | `Lcej;` / `Lbav;` | `Lcgn;` / `Lbon;` |
+| Swipe-up route / manager / owner | `Lpgf;` / `Lpgg;` / `Lqcp;` | `Lppg;` / `Lpph;` / `Lqmn;` |
+| Revert input state / builder / decoder / sub-handler | `Lfxy;` / `Lfyt;` / `Lfwo;` / `Lsas;` | `Lgco;` / `Lgdk;` / `Lgbc;` / `Lsmm;` |
+| Tenor content fetcher | `Lnkt;` | `Lntl;` |
+
+| Member | 18.6.3 | 18.8.4 |
+|---|---|---|
+| Event dispatcher | `LatinIme->p(Loak;)Z` (`36` regs) | `LatinIme->p(Lojl;)Z` (`40` regs) |
+| Undo slot field | `LatinIme->d:Loso;` | `LatinIme->y:Lrri;` |
+| Scrub dispatch / pointer-ended test | `q` / `t` | `p` / `u` |
+| Vibration mode selector | `Lpoi;->b(Context)I` | `Lpxq;->c(Context)I` |
+| Settings layout / click | `aA()I` / `ay` | `aD()I` / `aB` |
+| Toolbar start-input refresh | `fw` (`8` regs) | `fH` (`8` regs) |
+| Revert decode / apply | `Lfwo;->j` / `LatinIme->F(ZJZ)V` | `Lgbc;->j` / `LatinIme->E(ZJZ)V` |
+| Emoji Kitchen Browse display | `EmojiKitchenBrowseKeyboard->D` | `EmojiKitchenBrowseKeyboard->E` |
+
+Three things changed shape rather than name:
+
+- **The vibration mode selector lost its SDK test.** 18.8.4 moved it into `Lpxq;->d(Context)Z`, so
+  the shape check follows the call instead of looking for `SDK_INT` in the selector itself.
+- **The dispatcher's extra registers moved what is free.** The undo emitter's scratch set went from
+  v4–v6 to v5–v7, because the suppression flag now sits in v4.
+- **A class can keep its job and lose its name tag.** `Lntl;` carries no log tag, and was taken for
+  removed until its `emoji_kitchen_v5` collection string was compared across the two builds. Look for
+  what a class does before recording it as gone.
+
+**Resource ids move on every build too, and the extension holds ten of them.** The 18.6.3 port updated
+the pins in preflight and not the constants in `GboardSettings.java`, so every 18.6.3 build wrote those
+settings under the wrong keys: Suggested Settings did nothing and glide typing was never forced off.
+Preflight now compares the two.
+
 ## The 18.0.3 → 18.6.3 move
 
-The bundle now targets `18.6.3.1002251336-release-arm64-v8a`. **The historical sections below
-still keep the earlier 18.0.3 and 17.7.7 tables** for reference.
+That port targeted `18.6.3.1002251336-release-arm64-v8a`.
 
 | What it is | 18.0.3 | 18.6.3 |
 |---|---|---|

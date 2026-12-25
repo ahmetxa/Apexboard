@@ -4,13 +4,13 @@ Gboard patches for [Morphe](https://github.com/MorpheApp) — swipe gestures, an
 
 - **Swipe gestures:** Swipe left anywhere on the keyboard to delete the previous word, swipe right to undo, and swipe up to undo the last autocorrection.
 - **Expanded toolbar & hotkeys:** Raises the toolbar ceiling to 12 icons and adds one-tap **Select all**, **Copy**, and **Paste** buttons plus 8 configurable text hotkey slots (with a 24-icon picker and export/import).
-- **Unlocked features & Group B opt-ins:** Enables **grammar check**, **dismissable suggestion chips**, and **Google Rambler** voice dictation choice by default, alongside opt-in patches for **Offline Translate**, **Emoji Kitchen Browse**, **Custom Sticker Tab**, **Smart Dictation** (with S3 fallback and Speech Enhancement unlock), server-backed **Writing Tools** (Rewrite styles), and **Pixel Theme Bundle**.
+- **Unlocked features & opt-ins:** Enables **grammar check**, **dismissable suggestion chips**, and **Google Rambler** voice dictation choice by default, alongside opt-in patches for **Spacebar Trackpad**, **Offline Translate**, **Emoji Kitchen Browse**, **Custom Sticker Tab**, **Smart Dictation** (with S3 fallback and Speech Enhancement unlock), server-backed **Writing Tools** (Rewrite styles), **Pixel Theme Bundle**, and five small behaviours Gboard ships switched off, such as **Plain Text Paste Chip** and **Floating Keyboard Edge Resize**.
 - **Haptics, defaults & install options:** Unlocks modern haptic primitives and the in-app vibration strength slider everywhere, seeds sensible defaults, and installs side by side as `com.apex.google.android.inputmethod.latin` by default (or untick **Install as Gboard Clone** to keep `com.google.android.inputmethod.latin` for root mount / replacing stock Gboard).
 
 https://github.com/user-attachments/assets/d5935fc0-8527-466e-9bdc-1f4c60a52617
 
 This is a [Morphe](https://github.com/MorpheApp) patch bundle for Gboard
-`18.6.3.1002251336-release-arm64-v8a`
+`18.8.4.1022711984-release-arm64-v8a`
 
 ## Install
 
