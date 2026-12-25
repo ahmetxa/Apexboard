@@ -1992,6 +1992,21 @@ def run(dl, apk=None):
               receiver < PACKED_INVOKE_REGISTER_LIMIT,
               f'p0 is v{receiver}; the seed would need move-object/from16 first')
 
+    # The pins are a second copy of the ids the extension uses, so say that the two agree. Through
+    # the 18.6.3 line they did not: the pins were right, GboardSettings.java still held 18.0.3's ids,
+    # and every check here passed while not one of the ten settings was being written.
+    settings_src = os.path.join(os.path.dirname(__file__), '..', '..', 'extensions', 'extension',
+                                'src', 'main', 'java', 'dev', 'jz6', 'flexboard', 'extension',
+                                'prefs', 'GboardSettings.java')
+    with open(settings_src, encoding='utf-8') as source:
+        declared_ids = {int(rid, 16) for rid in re.findall(
+            r'static final int \w+ = (0x[0-9a-f]+);', source.read())}
+    pinned_ids = {rid for rid, _key in E['gboard_preference_keys']}
+    check('prefs: the extension reads exactly the pinned preference ids',
+          declared_ids == pinned_ids,
+          f'only in GboardSettings.java: {sorted(map(hex, declared_ids - pinned_ids))}, '
+          f'only pinned: {sorted(map(hex, pinned_ids - declared_ids))}')
+
     # All Gboard preference ids the extension still reads, including the old ratio for migration.
     if apk is None:
         check.skip('prefs: the preference ids still name the right settings',

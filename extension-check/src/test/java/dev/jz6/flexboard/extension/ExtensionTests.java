@@ -182,14 +182,14 @@ public final class ExtensionTests {
 
     private static FakeContext settingsContext() {
         return fresh()
-            .withResource(0x7f140a01, "pref_enable_flick_symbols")
-            .withResource(0x7f140ad3, "keyboard_slide_sensitivity_ratio")
-            .withResource(0x7f140a21, "enable_secondary_digits")
-            .withResource(0x7f1409c0, "block_offensive_words")
-            .withResource(0x7f140b6f, "show_suggestions")
-            .withResource(0x7f140b6e, "show_suggestion_strip")
-            .withResource(0x7f140a07, "pref_key_enable_grammar_checker")
-            .withResource(0x7f140a28, "enable_smart_reply");
+            .withResource(0x7f140942, "pref_enable_flick_symbols")
+            .withResource(0x7f1409fe, "keyboard_slide_sensitivity_ratio")
+            .withResource(0x7f14096b, "enable_secondary_digits")
+            .withResource(0x7f1408fc, "block_offensive_words")
+            .withResource(0x7f140a88, "show_suggestions")
+            .withResource(0x7f140a87, "show_suggestion_strip")
+            .withResource(0x7f140948, "pref_key_enable_grammar_checker")
+            .withResource(0x7f140972, "enable_smart_reply");
     }
 
     private static void suggestedSettingsLeaveUserChoicesAlone() {

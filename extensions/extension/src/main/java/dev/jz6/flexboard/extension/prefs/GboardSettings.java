@@ -11,7 +11,7 @@ import android.content.SharedPreferences;
  * bytecode, through the store's id-keyed setter.
  *
  * <p><b>None of that was necessary.</b> A Gboard preference key is a string resource's value —
- * `Lqpn;` resolves an id through `PreferenceKeyCache`, which is {@link Context#getString} behind a
+ * `Lqzo;` resolves an id through `PreferenceKeyCache`, which is {@link Context#getString} behind a
  * cache — and the file underneath is an ordinary {@link SharedPreferences}, the same one
  * {@link Preferences} already opens for Flexboard's own values. So the key comes from
  * {@code getString(id)} and the write is the framework's.
@@ -36,38 +36,38 @@ public final class GboardSettings {
      * `ScrubDeleteMotionEventHandler` only when it is true, so with Gboard's "Delete swipe" off the
      * patch does nothing at all and looks broken.
      */
-    private static final int ENABLE_SCRUB_DELETE = 0x7f140a1f;
+    private static final int ENABLE_SCRUB_DELETE = 0x7f140969;
 
     /**
      * `enable_gesture_input`, which is glide typing. A leftward drag across the letters is also a
      * glide input, so the two cannot both be live.
      */
-    private static final int ENABLE_GESTURE_INPUT = 0x7f140a05;
+    private static final int ENABLE_GESTURE_INPUT = 0x7f140946;
 
     /** `pref_enable_flick_symbols`. */
-    private static final int ENABLE_FLICK_SYMBOLS = 0x7f140a01;
+    private static final int ENABLE_FLICK_SYMBOLS = 0x7f140942;
 
     /** Only used to remove Flexboard's old, invalid 0.6 default once. Stored as a String. */
-    private static final int SLIDE_SENSITIVITY_RATIO = 0x7f140ad3;
+    private static final int SLIDE_SENSITIVITY_RATIO = 0x7f1409fe;
     private static final String SLIDE_SENSITIVITY_MIGRATED = "flexboard_slide_ratio_migrated";
 
     /** `enable_secondary_digits` — "Touch & hold keys for numbers". Un-greys the flick row. */
-    private static final int ENABLE_SECONDARY_DIGITS = 0x7f140a21;
+    private static final int ENABLE_SECONDARY_DIGITS = 0x7f14096b;
 
     /** `block_offensive_words` — off means "don't suggest offensive words". */
-    private static final int BLOCK_OFFENSIVE_WORDS = 0x7f1409c0;
+    private static final int BLOCK_OFFENSIVE_WORDS = 0x7f1408fc;
 
     /** `show_suggestions` — off means no word suggestions in the strip. */
-    private static final int SHOW_SUGGESTIONS = 0x7f140b6f;
+    private static final int SHOW_SUGGESTIONS = 0x7f140a88;
 
     /** `show_suggestion_strip` — the strip itself, which carries feature buttons. On by default. */
-    private static final int SHOW_SUGGESTION_STRIP = 0x7f140b6e;
+    private static final int SHOW_SUGGESTION_STRIP = 0x7f140a87;
 
     /** `pref_key_enable_grammar_checker` — underlines grammatical errors in blue. */
-    private static final int ENABLE_GRAMMAR_CHECKER = 0x7f140a07;
+    private static final int ENABLE_GRAMMAR_CHECKER = 0x7f140948;
 
     /** `enable_smart_reply` — shows reply suggestions in supported apps. */
-    private static final int ENABLE_SMART_REPLY = 0x7f140a28;
+    private static final int ENABLE_SMART_REPLY = 0x7f140972;
 
     private GboardSettings() {}
 
