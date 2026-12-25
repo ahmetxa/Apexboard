@@ -8,6 +8,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstructio
 import com.android.tools.smali.dexlib2.iface.instruction.SwitchPayload
 import dev.jz6.flexboard.patches.shared.Constants.COMPATIBILITY_GBOARD
 import dev.jz6.flexboard.patches.shared.basePatch
+import dev.jz6.flexboard.patches.shared.callsMethod
 import dev.jz6.flexboard.patches.shared.fieldDescriptor
 import dev.jz6.flexboard.patches.shared.opcodeName
 
@@ -20,7 +21,7 @@ import dev.jz6.flexboard.patches.shared.opcodeName
  * Intent Gboard probes for), Gboard keeps its own slider and the value flows to the vibrator.
  *
  * The split is driven by server-side Phenotype flags rolled per-device, not by a code defect, and
- * one method decides it: **`Lpoi;->b(Context)I`**. The settings fragment and the key-release
+ * one method decides it: **`Lpxq;->c(Context)I`**. The settings fragment and the key-release
  * dispatch both call it, its return picks which rows survive, and forcing it to **1** ("Gboard
  * owns vibration") is the whole patch.
  *
@@ -40,7 +41,7 @@ import dev.jz6.flexboard.patches.shared.opcodeName
  *
  * The anchor is a bare R8 letter and the build pin does not protect it — `Patcher` never reads
  * `compatiblePackages` — so the overwrite is gated on the *shape* of the method it is about to
- * destroy: if R8 recycles `Lpoi;` onto an unrelated class, the shape check fails the patch rather
+ * destroy: if R8 recycles `Lpxq;` onto an unrelated class, the shape check fails the patch rather
  * than silently blanking someone else's method. See `docs/vibration.md`.
  */
 @Suppress("unused")
@@ -57,39 +58,51 @@ val vibrationSliderPatch = bytecodePatch(
 
     execute {
         val mode = vibrationModeFingerprint().method
-        mode.assertModeSelectorShape()
-        mode.overwriteWithConstantReturn(1, "$VIBRATION_MODE_CLASS->b(Context)I")
+        val sdkGate = vibrationModeSdkGateFingerprint().method
+        mode.assertModeSelectorShape(sdkGate)
+        mode.overwriteWithConstantReturn(1, "$VIBRATION_MODE_CLASS->c(Context)I")
     }
 }
 
-/** `Landroid/os/Build$VERSION;->SDK_INT:I`, which the mode selector branches on. */
+/** `Landroid/os/Build$VERSION;->SDK_INT:I`, which the mode selector's SDK gate branches on. */
 private const val SDK_INT = "Landroid/os/Build\$VERSION;->SDK_INT:I"
 
-/**
- * The mode selector reads `SDK_INT` once, has at least three return sites, and loads its three
- * mode literals 1/2/3. These checks are a shape veto, not a full proof of every return path.
- */
-private fun MutableMethod.assertModeSelectorShape() {
-    val body = implementation?.instructions?.toList()
-        ?: error("$VIBRATION_MODE_CLASS->b(Context)I has no implementation")
+/** `Lpxq;->d(Context)Z`, extracted from the mode selector in 18.8.4 to hold the SDK_INT check. */
+private const val SDK_GATE = "$VIBRATION_MODE_CLASS->d(Landroid/content/Context;)Z"
 
-    val sdkReads = body.count { it.opcodeName().startsWith("SGET") && it.fieldDescriptor() == SDK_INT }
-    check(sdkReads == 1) {
-        "$VIBRATION_MODE_CLASS->b(Context)I reads SDK_INT $sdkReads times, expected 1 — this is " +
+/**
+ * The mode selector calls its SDK gate once (which reads `SDK_INT` once), has at least one return,
+ * and loads its three mode literals 1/2/3. These checks are a shape veto, not a full proof of every
+ * return path.
+ */
+private fun MutableMethod.assertModeSelectorShape(sdkGate: MutableMethod) {
+    val body = implementation?.instructions?.toList()
+        ?: error("$VIBRATION_MODE_CLASS->c(Context)I has no implementation")
+
+    val gateBody = sdkGate.implementation?.instructions?.toList()
+        ?: error("$SDK_GATE has no implementation")
+    val gateCalls = body.count { it.callsMethod(SDK_GATE) }
+    check(gateCalls == 1) {
+        "$VIBRATION_MODE_CLASS->c(Context)I calls $SDK_GATE $gateCalls times, expected 1 — this is " +
             "not the mode selector, so refusing to blank it"
     }
+    val sdkReads = gateBody.count { it.opcodeName().startsWith("SGET") && it.fieldDescriptor() == SDK_INT }
+    check(sdkReads == 1) {
+        "$SDK_GATE reads SDK_INT $sdkReads times, expected 1 — this is " +
+            "not the mode selector's SDK gate, so refusing to blank it"
+    }
 
-    // 18.6.3's R8 merges the mode returns into a single `return` reached by gotos, so the return
+    // R8 merges the mode returns into a single `return` reached by gotos, so the return
     // count says nothing about the modes; the three literal loads below are what identify them.
     val returns = body.count { it.opcodeName().startsWith("RETURN") }
     check(returns >= 1) {
-        "$VIBRATION_MODE_CLASS->b(Context)I has no return at all, so refusing to blank it"
+        "$VIBRATION_MODE_CLASS->c(Context)I has no return at all, so refusing to blank it"
     }
     val modes = body.filter { it.opcodeName() == "CONST_4" || it.opcodeName() == "CONST_16" }
         .mapNotNull { (it as? NarrowLiteralInstruction)?.narrowLiteral }
         .toSet()
     check((1..3).all { it in modes }) {
-        "$VIBRATION_MODE_CLASS->b(Context)I no longer loads the three expected mode values: $modes"
+        "$VIBRATION_MODE_CLASS->c(Context)I no longer loads the three expected mode values: $modes"
     }
 }
 

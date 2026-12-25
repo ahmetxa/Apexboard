@@ -20,16 +20,23 @@ import app.morphe.patcher.Fingerprint
  */
 
 /** The mode method: returns 1 (Gboard owns vibration), 2 (system owns it), or 3 (none). */
-internal const val VIBRATION_MODE_CLASS = "Lpoi;"
+internal const val VIBRATION_MODE_CLASS = "Lpxq;"
 
 /**
- * `Lpoi;->b(Landroid/content/Context;)I` — the settings fragment (`Lqod;->b`) and the provider's
- * own availability check (`Lpoj;->h()Z`) both call this. Its return decides which rows survive on
- * the preferences screen and which dispatch path the key-release effect takes.
+ * `Lpxq;->c(Landroid/content/Context;)I` — the provider's own availability check (`Lpxr;->h()Z`)
+ * calls this. Its return decides which rows survive on the preferences screen and which dispatch
+ * path the key-release effect takes.
  */
 internal fun vibrationModeFingerprint() = Fingerprint(
     definingClass = VIBRATION_MODE_CLASS,
-    name = "b",
+    name = "c",
     parameters = listOf("Landroid/content/Context;"),
     returnType = "I",
+)
+
+internal fun vibrationModeSdkGateFingerprint() = Fingerprint(
+    definingClass = VIBRATION_MODE_CLASS,
+    name = "d",
+    parameters = listOf("Landroid/content/Context;"),
+    returnType = "Z",
 )

@@ -20,7 +20,7 @@ import dev.jz6.flexboard.patches.shared.sole
 import dev.jz6.flexboard.patches.shared.stringOrNull
 
 private const val VIBRATION_EFFECT_MIN_SDK = "vibration_effect_min_sdk"
-private const val LONG_FLAG_FACTORY = "Lodl;->c(Ljava/lang/String;J)Lodi;"
+private const val LONG_FLAG_FACTORY = "Lomm;->c(Ljava/lang/String;J)Lomj;"
 
 /**
  * What Gboard ships: an API level no device will ever report, which is a disabled feature written
