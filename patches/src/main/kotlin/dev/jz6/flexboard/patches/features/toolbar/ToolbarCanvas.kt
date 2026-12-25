@@ -92,7 +92,7 @@ internal fun BytecodePatchContext.resolveControllerCanvas(): ControllerCanvas {
  * map via `Lays.put`; others are similar in either/or. Shape + call-target together is the pin.
  */
 private fun resolveControllerRegisterCall(controllerClass: ClassDef): String {
-    val lAysPut = "Lazo;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+    val lAysPut = "Lbar;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
     val candidates = controllerClass.methods.filter { method ->
         val params = method.parameterTypes.map(Any::toString)
         params.size == 2 &&

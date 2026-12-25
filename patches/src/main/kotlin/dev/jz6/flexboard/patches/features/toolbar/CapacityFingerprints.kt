@@ -13,10 +13,10 @@ internal const val ACCESS_POINTS_BAR =
 internal const val MAX_ACCESS_POINTS_FLAG = "config_max_access_points"
 
 /** The Phenotype flag factory the default is handed to. */
-internal const val FLAG_FACTORY = "Lodl;->d(Ljava/lang/String;JLjava/lang/String;)Lodi;"
+internal const val FLAG_FACTORY = "Lomm;->d(Ljava/lang/String;JLjava/lang/String;)Lomj;"
 
 /** Reading a flag's current value. One call in the constructor: the capacity. */
-internal const val FLAG_ACCESSOR = "Lodi;->g()Ljava/lang/Object;"
+internal const val FLAG_ACCESSOR = "Lomj;->g()Ljava/lang/Object;"
 
 /** Gboard's compiled-in default, meaning "unset". Asserted before it is overwritten. */
 internal const val STOCK_FLAG_DEFAULT = -1L

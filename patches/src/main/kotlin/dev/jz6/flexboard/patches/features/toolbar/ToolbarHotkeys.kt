@@ -225,16 +225,16 @@ private const val HOTKEY_SKIP_LABEL = "flexboard_hotkey_skip_"
  * re-registration is safe by construction: the register call re-`put`s the entry into the
  * registry map and the fold's dedupe set swallows the repeat.
  *
- * The hook is `Lmpw.fw(Loyq;LEditorInfo;ZLjava/util/Map;Loax;)Z` — the module's
+ * The hook is `Lmyn.fH(Lphr;LEditorInfo;ZLjava/util/Map;Lojy;)Z` — the module's
  * onStartInputView, public final on 18.0.3 — inserted ahead of its tail `return`. At that
  * point every local (v0..v7) is dead: only the return statement remains. The module's Context
- * comes from `Loaw;->ad()`, and the live bar controller is its Lmlh-typed field.
+ * comes from `Lojx;->af()`, and the live bar controller is its Lmyh-typed field.
  */
 internal fun BytecodePatchContext.emitHotkeyRefresh(builder: AccessPointBuilder) {
     // Same controller resolution as the constructor emission; the register call is shared.
     val canvas = resolveControllerCanvas()
 
-    // The start-input signature is the *module-wide* base API (Loaw) — dozens of modules
+    // The start-input signature is the *module-wide* base API (Lojx) — dozens of modules
     // declare it. What singles out the toolbar module is that it also OWNS the bar controller:
     // one field of the controller's type. Both conditions together identify it uniquely.
     val owning = methodsMatching { it.signatureMatchesToolbarStartInput() }
@@ -318,18 +318,18 @@ internal fun BytecodePatchContext.emitHotkeyRefresh(builder: AccessPointBuilder)
 private fun Method.signatureMatchesToolbarStartInput(): Boolean =
     returnType == "Z" &&
         parameterTypes.map(Any::toString) == listOf(
-            "Loyq;", "Landroid/view/inputmethod/EditorInfo;", "Z", "Ljava/util/Map;", "Loax;",
+            "Lphr;", "Landroid/view/inputmethod/EditorInfo;", "Z", "Ljava/util/Map;", "Lojy;",
         )
 
-private const val MODULE_CONTEXT = "Loaw;->ad()Landroid/content/Context;"
+private const val MODULE_CONTEXT = "Lojx;->af()Landroid/content/Context;"
 
 private const val HOTKEY_REFRESH_LABEL = "flexboard_hotkey_refresh_"
 
-/** `fn`'s register count on 18.0.3 — what the insertion assumes; pinned by preflight. */
+/** `fH`'s register count — what the insertion assumes; pinned by preflight. */
 private const val START_INPUT_REGISTER_COUNT = 8
 
 /**
- * Argument words of the start-input method, receiver included: `(Loyq;, EditorInfo, Z, Map, Loax;)`
+ * Argument words of the start-input method, receiver included: `(Lphr;, EditorInfo, Z, Map, Lojy;)`
  * is five parameters plus `this`. Subtracted from the register count to locate the parameter block,
  * which is what the scratch set has to stay clear of.
  */

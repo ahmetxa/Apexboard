@@ -71,9 +71,9 @@ internal data class BuilderProperty(
 // The seed
 // -------------------------------------------------------------------------------------------
 
-private const val SEED_ICON = 0x7f08052eL
-private const val SEED_LABEL = 0x7f14068eL
-private const val SEED_CONTENT_DESCRIPTION = 0x7f14110aL
+private const val SEED_ICON = 0x7f08052dL
+private const val SEED_LABEL = 0x7f14069cL
+private const val SEED_CONTENT_DESCRIPTION = 0x7f14115cL
 
 /** The generated builder's own names for the properties it refuses to build without. */
 private const val PROPERTY_ICON = " icon"
