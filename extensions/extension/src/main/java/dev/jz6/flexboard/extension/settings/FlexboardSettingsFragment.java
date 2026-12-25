@@ -44,7 +44,7 @@ import java.util.List;
  * <p>Everything after that is Gboard's — the app bar, the back stack, the RecyclerView, the row
  * layouts, its theme and Material You colours, and the preference store. A fragment-lifecycle
  * callback installs a {@code PreferenceDataStore} bridge onto every {@code PreferenceFragment}
- * port subclass, so the sliders write into {@code Lqpn;}'s device-protected store directly — the
+ * port subclass, so the sliders write into {@code Lqzo;}'s device-protected store directly — the
  * same store the swipe patches read mid-gesture. No storage-mirror code exists any more.
  *
  * <p>The screen itself is {@code res/xml/flexboard_settings.xml}, written by
@@ -107,7 +107,7 @@ public final class FlexboardSettingsFragment extends CommonPreferenceFragment {
      * it no-ops silently and the first-tap sync ({@code syncRowIconsOnce}) remains as backup.
      */
     @Override
-    public int aA() {
+    public int aD() {
         Context context = processContext();
         if (context == null) {
             return 0;
@@ -244,7 +244,7 @@ public final class FlexboardSettingsFragment extends CommonPreferenceFragment {
      * composite can't host at all, the failure surfaces in the row summary instead of a dialog.
      */
     @Override
-    public boolean ay(androidx.preference.Preference preference) {
+    public boolean aB(androidx.preference.Preference preference) {
         try {
             return dispatchRowClick(preference);
         } catch (Throwable oops) {
@@ -285,7 +285,7 @@ public final class FlexboardSettingsFragment extends CommonPreferenceFragment {
             openSource(preference);
             return true;
         }
-        return super.ay(preference);
+        return super.aB(preference);
     }
 
     /**
