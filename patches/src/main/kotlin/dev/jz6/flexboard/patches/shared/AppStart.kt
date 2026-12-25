@@ -9,8 +9,21 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * Handing a `Context` to the extension at Gboard's Application start.
  *
  * Two settings patches need an early preference Context, and the opt-in crash reporter installs
- * its recorder at the same point. `LatinApp.applyPreferenceValues` is reached from
- * `Lnfo;->onCreate()V` before any keyboard is built.
+ * its recorder at the same point. `LatinApp.applyPreferenceValues` is reached from the base
+ * application's `onCreate` before any keyboard is built.
+ *
+ * ## Two methods answer to that name, and one of them never runs
+ *
+ * The base application (`AppBase`, `Lnfo;` in 18.8.4) declares `applyPreferenceValues` and
+ * `LatinApp` (`Leuw;`) overrides it **without calling up**. Both are `d(Lqzo;)V`, and until 18.0.3
+ * the choice was easy, because `LatinApp` kept its real name. Once R8 took that away, the 18.6.3
+ * port put the hook on the base's copy and the 18.8.4 port carried it along. It applied, every pin
+ * passed, `verify` was clean, and from 2.5.3 on nothing hooked here ran: glide typing stayed on
+ * underneath Swipe Left to Delete, and Suggested Settings suggested nothing.
+ *
+ * So the method is found by the trace section it opens, which names the class R8 renamed, and
+ * [callAtAppStart] insists that it is `final`. An override nobody can override again is the one the
+ * application runs.
  *
  * ## Why a `Context` and not the store
  *
@@ -32,8 +45,8 @@ import com.android.tools.smali.dexlib2.AccessFlags
  *
  * ## The insertion
  *
- * `p0` is `this`, an `Application` and so a `Context`. With `registerCount` 13 and two parameter
- * words it lands in v11, inside the four-bit field a `35c` invoke encodes; emitting a `pN` an
+ * `p0` is `this`, an `Application` and so a `Context`. With `registerCount` 3 and two parameter
+ * words it lands in v1, inside the four-bit field a `35c` invoke encodes; emitting a `pN` an
  * invoke cannot address is what produced an unappliable bundle once before, which is why
  * [callAtAppStart] checks rather than assumes. See `docs/register-encoding.md`.
  *
@@ -41,10 +54,9 @@ import com.android.tools.smali.dexlib2.AccessFlags
  * liveness proof, and the three callers cannot interact whatever order they apply in.
  */
 fun applyPreferenceValuesFingerprint() = Fingerprint(
-    definingClass = "Lnfo;",
-    name = "d",
     parameters = listOf(PREFERENCE_STORE_TYPE),
     returnType = "V",
+    strings = listOf(APPLY_PREFERENCES),
 )
 
 /**
@@ -65,6 +77,10 @@ internal fun MutableMethod.callAtAppStart(descriptor: String) {
     check(!AccessFlags.STATIC.isSet(accessFlags)) {
         "$APPLY_PREFERENCES became static; p0 would be the store, not an Application Context"
     }
+    check(AccessFlags.FINAL.isSet(accessFlags)) {
+        "$APPLY_PREFERENCES (${toDescriptor()}) can be overridden, so a subclass may be what the " +
+            "application runs — a call spliced in here would apply cleanly and never happen"
+    }
 
     val receiver = registerCount - APPLY_PREFERENCES_PARAMETER_WORDS
     check(receiver < PACKED_INVOKE_REGISTER_LIMIT) {
@@ -75,12 +91,12 @@ internal fun MutableMethod.callAtAppStart(descriptor: String) {
     addInstructions(0, "invoke-static { p0 }, $descriptor")
 }
 
-private const val APPLY_PREFERENCES =
-    "Lnfo;->d(Lqzo;)V"
+/** The trace section Gboard opens on entry. `AppBase.applyPreferenceValues` is the overridden one. */
+private const val APPLY_PREFERENCES = "LatinApp.applyPreferenceValues"
 
 internal const val PREFERENCE_STORE_TYPE = "Lqzo;"
 
-private const val APPLY_PREFERENCES_REGISTER_COUNT = 2
+private const val APPLY_PREFERENCES_REGISTER_COUNT = 3
 
 /** `this` plus the store. */
 private const val APPLY_PREFERENCES_PARAMETER_WORDS = 2

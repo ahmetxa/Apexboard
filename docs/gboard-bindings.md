@@ -42,6 +42,8 @@ The bundle now targets `18.8.4.1022711984-release-arm64-v8a`. **The sections bel
 | Undo slot field | `LatinIme->d:Loso;` | `LatinIme->y:Lrri;` |
 | Scrub dispatch / pointer-ended test | `q` / `t` | `p` / `u` |
 | Vibration mode selector | `Lpoi;->b(Context)I` | `Lpxq;->c(Context)I` |
+| App start: `LatinApp.applyPreferenceValues` | `Lesf;->d(Lqpn;)V` (`3` regs) | `Leuw;->d(Lqzo;)V` (`3` regs) |
+| …the copy on `AppBase` it overrides | `Lmxa;->d(Lqpn;)V` (`2` regs) | `Lnfo;->d(Lqzo;)V` (`2` regs) |
 | Settings layout / click | `aA()I` / `ay` | `aD()I` / `aB` |
 | Toolbar start-input refresh | `fw` (`8` regs) | `fH` (`8` regs) |
 | Revert decode / apply | `Lfwo;->j` / `LatinIme->F(ZJZ)V` | `Lgbc;->j` / `LatinIme->E(ZJZ)V` |
@@ -57,10 +59,17 @@ Three things changed shape rather than name:
   removed until its `emoji_kitchen_v5` collection string was compared across the two builds. Look for
   what a class does before recording it as gone.
 
+**A method can be overridden by a class that lost its name.** On 18.0.3 the app-start hook sat on
+`LatinApp`, which kept its real name. R8 renamed that class in 18.6.3, and the port moved the hook to
+the `d` it could still recognise, which was `AppBase`'s. `LatinApp` overrides it and does not call up,
+so from 2.5.3 through 2.6.0-dev.1 nothing hooked there ran: Suggested Settings did nothing and glide
+typing was never forced off. Both methods open a trace section that names their class, and that is
+what the patch looks for now.
+
 **Resource ids move on every build too, and the extension holds ten of them.** The 18.6.3 port updated
-the pins in preflight and not the constants in `GboardSettings.java`, so every 18.6.3 build wrote those
-settings under the wrong keys: Suggested Settings did nothing and glide typing was never forced off.
-Preflight now compares the two.
+the pins in preflight and not the constants in `GboardSettings.java`. That would have written the same
+settings under the wrong keys, and the dead hook above it is why nobody saw it happen. Preflight now
+compares the two.
 
 ## The 18.0.3 → 18.6.3 move
 

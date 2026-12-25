@@ -21,10 +21,10 @@ import dev.jz6.flexboard.patches.shared.callAtAppStart
  * `enable_gesture_input` is glide typing. A leftward drag across the letters is also a glide
  * input, so the two cannot both be live.
  *
- * Both are written at application start, from `LatinApp.applyPreferenceValues` — reached from
- * `Llzd;->onCreate()V`, which `LatinApp` overrides. That is the earliest point that has the
- * preference store in hand, and crucially it is before any keyboard is built, so the scrub
- * preference is already true by the time handlers are attached.
+ * Both are written at application start, from `LatinApp.applyPreferenceValues`. That is the earliest
+ * point that has the preference store in hand, and crucially it is before any keyboard is built, so
+ * the scrub preference is already true by the time handlers are attached. `shared/AppStart.kt` has
+ * the story of the releases where this was hooked one class too high and never ran.
  *
  * Writing the setting rather than intercepting the read is deliberate. An earlier version of this
  * project hooked `Lqpn;->at(I)Z` and it failed on device: every consumer caches the value and the

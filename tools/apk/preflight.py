@@ -58,7 +58,10 @@ ABSTRACT_HANDLER = ('Lcom/google/android/libraries/inputmethod/motioneventhandle
 KEYBOARD_VIEW = 'Lcom/google/android/libraries/inputmethod/widgets/SoftKeyboardView;'
 LATIN_IME = 'Lcom/google/android/apps/inputmethod/libs/latin5/LatinIme;'
 ABSTRACT_IME = 'Lcom/google/android/libraries/inputmethod/ime/AbstractIme;'
-LATIN_APP = 'Lnfo;'
+# The manifest starts the app through this one. What it runs is resolved by walking up from here.
+APPLICATION = 'Lcom/google/android/apps/inputmethod/latin/HiltLatinApp;'
+TRACKPAD_TRIGGER = ('Lcom/google/android/libraries/inputmethod/freecursor/'
+                    'TriggerFreeCursorMotionEventHandler;')
 PIXEL_BUNDLE_RECEIVER = 'Lcom/google/android/libraries/inputmethod/pixelbundle/PixelBundleBroadcastReceiver;'
 ACCESS_POINTS_BAR = ('Lcom/google/android/libraries/inputmethod/accesspoint/widget/'
                      'AccessPointsBar;')
@@ -150,7 +153,8 @@ EXPECTED = {
     'scrub_g_registers': 13,
     'scrub_r_registers': 13,
     'engine_ctor_registers': 10,
-    'apply_preferences_registers': 2,
+    'apply_preferences_trace': 'LatinApp.applyPreferenceValues',
+    'apply_preferences_registers': 3,
     'apply_preferences_ins': 2,
     # Gboard preference ids and the keys they name. A key *is* the string resource's value --
     # `Lqzo;` resolves an id through PreferenceKeyCache, which is Resources.getString behind a
@@ -2018,10 +2022,20 @@ def run(dl, apk=None):
             check('buttons: v0 is dead at onCreate entry', 0 in free, f'free={free}')
 
     # ---- forced preferences, suggested defaults and the crash recorder share this hook
-    preference_hook = f'{LATIN_APP}->d({store})V'
-    c, _ = body(dl, preference_hook)
-    check('prefs: applyPreferenceValues exists', c is not None)
+    #
+    # Two classes in the application's chain declare it, and the lower one does not call the upper.
+    # From the 18.6.3 port on, the hook sat in the upper one, which therefore never ran, and every
+    # pin here passed: each described a method, and none asked whether the application reaches it.
+    chain = superclass_chain(dl, APPLICATION)
+    preference_hook = next((hook for hook in (f'{cls}->d({store})V' for cls in chain)
+                            if body(dl, hook)[0] is not None), '')
+    c, ins = body(dl, preference_hook)
+    check('prefs: the application runs an applyPreferenceValues', c is not None, str(chain))
+    check('prefs: the one it runs is the one the patch looks for',
+          any(n_.startswith('const-string') and string_of(a_) == E['apply_preferences_trace']
+              for _pc, n_, a_ in ins or []), preference_hook)
     maf = method_access_flags(dl, preference_hook)
+    check('prefs: nothing below can override it', maf is not None and maf & 0x10, f'access={maf}')
     check('prefs: p0 is the Application, not a static method argument',
           maf is not None and not maf & 0x8, f'access={maf}')
     check('prefs: its register count', c is not None
@@ -2064,7 +2078,13 @@ def run(dl, apk=None):
             import zipfile
 
             import arsc
-            table = arsc.load(zipfile.ZipFile(apk).read('resources.arsc'))
+            import axml
+            zf = zipfile.ZipFile(apk)
+            started = [at.get('name', '') for _d, tag, at in axml.parse(zf.read('AndroidManifest.xml'))
+                       if tag == 'application']
+            check('prefs: the manifest still starts that application',
+                  started == [APPLICATION[1:-1].replace('/', '.')], str(started))
+            table = arsc.load(zf.read('resources.arsc'))
             for rid, key in E['gboard_preference_keys']:
                 value = table.value(rid)
                 check(f'prefs: {hex(rid)} still names {key}', str(value) == key,

@@ -80,6 +80,12 @@ twice from this repo: once in `assertNotReadBeforeWritten`, once in `handoverFor
 the same file. The second reported every register as available and silently disabled the fix it was
 part of.
 
+**Ask whether the method you hook is the one that runs.** Every patched method exists, applies,
+verifies and shows up in a diff whether or not anything calls it. The 18.6.3 port moved the app-start
+hook onto a base-class method that a subclass overrides without calling up, and from `2.5.3` to
+`2.6.0-dev.1` two patches did nothing with every lane green. For a virtual method, walk up from the
+class that is actually instantiated, or insist that the one you found is `final`.
+
 **An emission runs with its host class's access rights.** Code written into
 `ScrubMotionEventHandler` is that class's code, so it may not touch a package-private class or member
 in another package, and most of Gboard's obfuscated classes are package-private in the unnamed

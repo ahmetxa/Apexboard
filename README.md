@@ -453,6 +453,12 @@ word suggestions. Each preference is written only when unset, so changes you mak
 The grammar check row also needs the [Hidden Features](#hidden-features) patch to be visible on a
 resigned build.
 
+**Coming from 2.5.3 through 2.6.0-dev.1, this may be the first time it takes effect.** Those builds
+carried the patch and never ran it, so word suggestions can disappear on the first start after
+updating. If you want them, turn **Word suggestions** back on under **Corrections & suggestions**;
+Apexboard will not touch it again. Glide typing goes off at the same moment, for the reason given
+under [Swipe left to delete](#swipe-left-to-delete).
+
 Gboard's own flick row depends on **Touch & hold keys for numbers**, which this patch enables so
 the flick setting can be changed. Earlier Flexboard builds also wrote a slide-sensitivity value of
 0.6, which isn't a choice on Gboard's slider and doesn't control swipe-up. This patch removes that
