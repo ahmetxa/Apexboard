@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-11T23:16:56",
-  "description": "## 2.6.0-dev.0\n\n- Rebrand to Apexboard, update clone package name, and refresh README",
-  "download_url": "https://github.com/ahmetxa/Apexboard/releases/download/v2.6.0-dev.0/patches-2.6.0-dev.0.mpp",
+  "created_at": "2026-12-25T14:08:30",
+  "description": "## 2.6.0-dev.1\n\n- Target Gboard 18.8.4.1022711984-release-arm64-v8a in metadata and docs\n- List every opt-in patch once in the gate\n- Add five opt-in patches for small behaviours Gboard ships switched off\n- Add opt-in Spacebar Trackpad patch\n- Fix Suggested Settings and the glide typing switch, which wrote the wrong preferences since 2.5.3\n- Repin preflight to Gboard 18.8.4\n- Port the settings screen to Gboard 18.8.4\n- Port the Emoji Kitchen, Custom Sticker, Smart Dictation, Pixel Theme and Rambler patches to Gboard 18.8.4\n- Port the vibration and haptics patches to Gboard 18.8.4\n- Port the swipe, undo and autocorrect-revert patches to Gboard 18.8.4\n- Port the toolbar and hotkey patches to Gboard 18.8.4\n- Port the flag, signature and app-start hooks to Gboard 18.8.4",
+  "download_url": "https://github.com/ahmetxa/Apexboard/releases/download/v2.6.0-dev.1/patches-2.6.0-dev.1.mpp",
   "signature_download_url": "",
-  "version": "2.6.0-dev.0"
+  "version": "2.6.0-dev.1"
 }

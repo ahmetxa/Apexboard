@@ -1,3 +1,18 @@
+# [2.6.0-dev.1](https://github.com/ahmetxa/Apexboard/compare/v2.6.0-dev.0...v2.6.0-dev.1) (2026-12-25)
+
+* **Gboard:** Target Gboard 18.8.4.1022711984-release-arm64-v8a in metadata and docs
+* **Gboard:** List every opt-in patch once in the gate
+* **Gboard:** Add five opt-in patches for small behaviours Gboard ships switched off
+* **Gboard:** Add opt-in Spacebar Trackpad patch
+* **Gboard:** Fix Suggested Settings and the glide typing switch, which wrote the wrong preferences since 2.5.3
+* **Gboard:** Repin preflight to Gboard 18.8.4
+* **Gboard:** Port the settings screen to Gboard 18.8.4
+* **Gboard:** Port the Emoji Kitchen, Custom Sticker, Smart Dictation, Pixel Theme and Rambler patches to Gboard 18.8.4
+* **Gboard:** Port the vibration and haptics patches to Gboard 18.8.4
+* **Gboard:** Port the swipe, undo and autocorrect-revert patches to Gboard 18.8.4
+* **Gboard:** Port the toolbar and hotkey patches to Gboard 18.8.4
+* **Gboard:** Port the flag, signature and app-start hooks to Gboard 18.8.4
+
 # [2.6.0-dev.0](https://github.com/ahmetxa/Apexboard/compare/v2.5.4-dev.2...v2.6.0-dev.0) (2026-12-11)
 
 * **Gboard:** Rebrand to Apexboard, update clone package name, and refresh README
