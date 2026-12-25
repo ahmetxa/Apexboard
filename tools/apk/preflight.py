@@ -525,8 +525,8 @@ def declared_string_flag_sets(source):
     return calls[0] if len(calls) == 1 else (None, None)
 
 
-def find_string_holder(dl, needle):
-    """The class whose `<clinit>` loads [needle] as a string literal, or None.
+def string_holders(dl, needle):
+    """(class, instructions) for every `<clinit>` that loads [needle] as a string literal.
 
     Flags are declared in R8-generated holder classes whose names move between builds, so they are
     located by the one thing that does not move -- the flag name itself.
@@ -543,10 +543,58 @@ def find_string_holder(dl, needle):
                 if code is None:
                     continue
                 ins = ddis.disasm(d, code)
-                for _pc, n_, a_ in ins:
-                    if n_.startswith('const-string') and f"'{needle}'" in (a_ or ''):
-                        return cname
+                if any(n_.startswith('const-string') and f"'{needle}'" in (a_ or '')
+                       for _pc, n_, a_ in ins):
+                    yield cname, ins
+
+
+def find_string_holder(dl, needle):
+    """The first class whose `<clinit>` loads [needle] as a string literal, or None."""
+    return next((cname for cname, _ins in string_holders(dl, needle)), None)
+
+
+def flag_declaration(dl, flag):
+    """The `<clinit>` that *declares* a boolean flag, or None.
+
+    Not simply the first one holding the string: `free_cursor` is also a keyboard type's name, and
+    a class that only lists keyboard types comes first.
+    """
+    return next((ins for _cname, ins in string_holders(dl, flag) if flag_layout(ins, flag)), None)
+
+
+def declared_field(ins, flag):
+    """The static field a boolean flag's declaration is stored in, or None."""
+    idx = next((i for i, (_pc, n_, a_) in enumerate(ins)
+                if n_.startswith('const-string') and string_of(a_) == flag), None)
+    if idx is None:
+        return None
+    for _pc, n_, a_ in ins[idx + 1:]:
+        if n_.startswith('const-string'):
+            return None  # the next declaration; never borrow its field
+        if n_ == 'sput-object':
+            return a_.rsplit(', ', 1)[-1]
     return None
+
+
+def field_readers(dl, fields):
+    """{field: {method, ...}} for every `sget-object` outside a `<clinit>`, in one pass.
+
+    A forced flag nothing reads still rewrites its declaration, so it applies cleanly and passes the
+    gate's `emits` lane while changing nothing. Naming the reader is the only check that can tell.
+    """
+    readers = {field: set() for field in fields}
+    for d in dl:
+        for _cname, _af, cd in d.classes():
+            for m, _maf, co in d.class_methods(cd):
+                if not co or m.endswith('-><clinit>()V'):
+                    continue
+                code = d.code(co)
+                if code is None:
+                    continue
+                for _pc, op, _mn, target in d.walk(code):
+                    if op == 0x62 and target in readers:  # sget-object
+                        readers[target].add(m)
+    return readers
 
 
 def class_interfaces(dl, name):
@@ -917,13 +965,13 @@ def live_free(ins, register_count, at_pc, switch_targets=None, exception_targets
 
 # The floor for the check count. Not the exact number: adding a pin should not require editing
 # two places. It exists to catch a *collapse*, which is what an empty dex-derived list causes.
-MINIMUM_CHECKS = 291  # 31 orphaned pins removed and six current-shape guards added.
+MINIMUM_CHECKS = 610  # 623 on 18.8.4, five of them skips.
 
 # And the floor when an APK is supplied too, which is how the gate runs it. Two numbers because the
 # resource pins only exist in that mode: a single floor either has to sit below the dex-only count,
 # which leaves twenty-odd resource pins free to vanish unnoticed, or above it, which breaks the
 # dex-only run. The whole point of a floor is that it sits just under the real number.
-MINIMUM_CHECKS_WITH_APK = 325  # Leave room for new pins without allowing a collapsed check set.
+MINIMUM_CHECKS_WITH_APK = 645  # 659 on 18.8.4.
 
 
 class Report:
@@ -3824,6 +3872,114 @@ def run(dl, apk=None):
         if check(f'flag lock: stock-true flag {flag} is locatable', layout is not None, str(owner)):
             check(f'flag lock: {flag} still ships enabled in DEFAULT',
                   layout['effective'] == 1, f"effective={layout['effective']}")
+
+    # ---- spacebar trackpad and the local flag patches
+    #
+    # These patches are nothing but forced flags, so the pins ask what decides whether forcing one
+    # does anything: is it off, does the isolating set match the constants the dex shares, and does
+    # code outside the declaration read it.
+    features = os.path.join(repo, 'patches/src/main/kotlin/dev/jz6/flexboard/patches/features')
+    local_fields = {}
+    for label, relative, expected_calls in (
+        ('trackpad', 'trackpad/SpacebarTrackpadPatch.kt', 1),
+        ('local flags', 'localflags/LocalFlagPatches.kt', 5),
+    ):
+        path = os.path.join(features, relative)
+        calls = []
+        if os.path.exists(path):
+            with open(path, encoding='utf-8') as source:
+                calls = declared_flag_calls(source.read())
+        check(f'{label}: every patch declares its flags readably', len(calls) == expected_calls,
+              f'{len(calls)} forceFlagsOn calls, expected {expected_calls}')
+        for forced, isolated in calls:
+            check(f'{label}: nothing is isolated that is not forced ({", ".join(sorted(forced))})',
+                  isolated <= forced, str(isolated - forced))
+            for flag in sorted(forced):
+                hins = flag_declaration(dl, flag)
+                if not check(f'{label}: {flag} is locatable in the dex', hins is not None):
+                    continue
+                layout = flag_layout(hins, flag)
+                check(f'{label}: {flag} is actually off, so forcing it means something',
+                      layout['effective'] == 0, f"effective={layout['effective']}")
+                check(f'{label}: {flag} isolation matches what its constant sharing requires',
+                      layout['isolate'] == (flag in isolated),
+                      f"dex says isolate={layout['isolate']}, patch says {flag in isolated}")
+                jumps = [m for _pc, m, _a in hins
+                         if m.startswith(('if-', 'goto', 'packed-switch', 'sparse-switch'))]
+                check(f'{label}: {flag} sits in straight-line code',
+                      not jumps, str(sorted(set(jumps))))
+                field = declared_field(hins, flag)
+                if check(f'{label}: {flag} is stored in a field', field is not None):
+                    local_fields[flag] = field
+
+    readers = field_readers(dl, local_fields.values())
+    for flag, field in sorted(local_fields.items()):
+        check(f'local flags: {flag} is read outside its declaration', bool(readers[field]), field)
+
+    def readers_of(flag):
+        return readers.get(local_fields.get(flag), set())
+
+    check('trackpad: the keyboard extension is registered behind free_cursor',
+          any(m.endswith('->getModuleDef(Landroid/content/Context;)Lqky;')
+              for m in readers_of('free_cursor')), str(sorted(readers_of('free_cursor'))))
+
+    # Why Plain Text Paste Chip forces two flags: the method that adds the chip asks a second one,
+    # and that answers no to every clip until the direct-paste flag is on.
+    chip = readers_of('enable_plain_text_chip_for_quick_paste')
+    direct = readers_of('enable_system_clipboard_direct_paste_for_quick_paste')
+    if check('local flags: one method adds the plain text chip and one gates it',
+             len(chip) == 1 and len(direct) == 1, f'{sorted(chip)} / {sorted(direct)}'):
+        gate = next(iter(direct))
+        _c, chip_ins = body(dl, next(iter(chip)))
+        check('local flags: the plain text chip still needs the direct-paste flag',
+              any(n_.startswith('invoke') and (a_ or '').endswith(gate)
+                  for _pc, n_, a_ in chip_ins or []), gate)
+
+    if apk is not None:
+        import zipfile
+        import arsc
+        import axml
+        zf = zipfile.ZipFile(apk)
+        table = arsc.load(zf.read('resources.arsc'))
+        # The second declaration of each flag. LockedFlags matches on the name, so these are what
+        # says the lock and the layouts are talking about the same flag, and that it ships off.
+        strings = {v for rid in table.names if (rid >> 16) == 0x7f14 for v in table.values(rid)
+                   if isinstance(v, str)}
+        for declaration in ('free_cursor=false', 'free_cursor_del_swipe_delete=false'):
+            check(f'trackpad: the layouts re-declare {declaration}', declaration in strings)
+
+        def cls(attrs):
+            return attrs.get('class', '').rsplit('.', 1)[-1]
+
+        swaps = gated_row = v2_popup = 0
+        for name in zf.namelist():
+            if not (name.startswith('res/') and name.endswith('.xml')):
+                continue
+            raw = zf.read(name)
+            if b'FreeCursor' in raw:
+                rows = list(axml.parse(raw))
+                for first, scrub, other, trackpad in zip(rows, rows[1:], rows[2:], rows[3:]):
+                    swaps += (first[1:] == ('if', {'free_cursor': 'false'}) and
+                              cls(scrub[2]) == 'ScrubMoveMotionEventHandler' and
+                              other[:2] == (first[0], 'else') and
+                              cls(trackpad[2]) == 'TriggerFreeCursorMotionEventHandler')
+            elif b'hide_if_flag_is_false' in raw:
+                rows = list(axml.parse(raw))
+                for row, extra in zip(rows, rows[1:]):
+                    key, value = row[2].get('key', ''), extra[2].get('value', '')
+                    gated_row += (extra[2].get('name') == 'hide_if_flag_is_false' and
+                                  key.startswith('@0x') and value.startswith('@0x') and
+                                  table.value(int(key[1:], 16)) ==
+                                  'enable_free_cursor_by_long_press_space' and
+                                  table.value(int(value[1:], 16)) == 'free_cursor=false')
+            elif b'DragConfirmationPopupView' in raw:
+                v2_popup += any(attrs.get('useV2Layout') == 'true'
+                                for _depth, _tag, attrs in axml.parse(raw))
+        check('trackpad: a layout swaps the space bar handler on free_cursor', swaps >= 1, str(swaps))
+        check('trackpad: the long-press row is hidden behind free_cursor', gated_row == 1,
+              str(gated_row))
+        check('local flags: the v2 remove-suggestion layout is in the APK', v2_popup == 1,
+              str(v2_popup))
 
     failed = check.finish()
     print('resolved handler Context field: ', handler_ctx)

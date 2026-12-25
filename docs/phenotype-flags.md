@@ -272,7 +272,8 @@ whether or not anyone asked.
 
 ## Mechanism: rewriting defaults versus hooking the read
 
-Two ways to change what a flag reads as.
+Two ways to change what a flag reads as. The class letters in this section are 18.6.3's;
+[`gboard-bindings.md`](gboard-bindings.md) maps them to 18.8.4.
 
 **Rewriting the compiled default** — what Flexboard does. `forceBooleanFlags` (`forceFlagsOn`, covering both `Lodl;->a` and `Lodl;->m`), `forceLongFlags`, and `forceStringFlags` in `PhenotypeFlags.kt` find the `const-*` + factory sequence in a `<clinit>` and rewrite the default, using `isolating` when a register is hoisted or shared with later reads. Zero runtime cost, nothing to maintain at execution time, and verifiable at patch time. A third limit turned out not to be theoretical at all: even on a resigned build, Gboard's `PhenotypeModule` (`Lqlf` / `Lqla`) can still receive baseline configurations from Play Services into `Loet;->c` (`PHENOTYPE`, priority 1), and `FlagPersistModuleProvider$Module` (`Loei`) persists them to `flag_value` `SharedPreferences` across restarts — overriding the patched `DEFAULT` (`Loet;->a`, priority 0) values once synced.
 
@@ -317,6 +318,44 @@ All surviving patches remain **opt-in (`default = false`)** because each depends
 | **Phase 5B — NGA Modeless SmartEdit** | **NO-GO** (not shipped) | `Lomz;`, `Lsbr;->j` | Without `Lhql;` (Writing Tools/AICore `Lhqj;`), `NgaInputManager.genAiVoiceEditManager` (`Likp;`) stays `null` and `Likr;->run()` is a no-op; modeless SmartEdit targets `staging-gboard-imagen-pa.sandbox.googleapis.com` with empty `Lomz;->s` and `Lgzv;->run()` supports `"en"` only. |
 | **Phase 6A — Writing Tools (Server v2)** | `Writing Tools` (`default = false`) | Flipped `enable_writing_tools_v2` (`Lodl;->m` -> `Lodl;->a`), isolated & locked `writing_helper`, `writing_tools`, `writing_tools_enable_stable_entrance`, `enable_writing_tools_for_minors` (bypasses GMS `GoogleAuth.API` minors gate), `enable_writing_tools_v2_on_toolbar`, set `writing_helper_supported_language_tags` to `"*"`, locked 6 backend/config flags (`writing_tools_v2_backend_type = 1` `GBOARD_SERVER`, `writing_tools_enable_hybrid = false`, etc.) routing directly to `GenAiGrpcClient` (`ImagenService`) | **Rewrite styles work live.** Toolbar overflow shows `Writing Tools`; `Rephrase` and `Professional` (`ImagenService/TextStylization`) return live rewrites in English and Turkish (`Use this` / `Undo`); server `ProofRead` returns `NOT_FOUND` and `JarvisPromptKeyboard` (`v3` embedded template) fails to parse open-prompt responses (`getInstructionClassesFromAiResponse():468`), both degrading cleanly with 0 crashes. |
 | **Phase 6B — On-device Proofread / AICore SAPI** | **NO-GO** (not shipped) | `Lipl;->a`/`n` | 100% dependent on external `com.google.android.aicore` (`versionCode >= 193575`); no local TFLite/MDD fallback. |
+
+## New in 18.8.4: flags that only gate local code
+
+A scan of the two builds finds 1,643 flags on 18.6.3 and 1,774 on 18.8.4. The candidates below were
+followed from declaration to every reader in the 18.8.4 dex, and passed the rule above: nothing on the
+path asks for a model, a download, an allowlist, an account or a server. Each is its own opt-in patch.
+**None has been tested on a device.**
+
+| Patch | Flag | What reads it |
+|---|---|---|
+| Spacebar Trackpad | `free_cursor` | Two module definitions, the space bar's layouts, and the settings row's visibility |
+| Compact Remove Suggestion Popup | `enable_remove_suggestion_v2` | `CandidateViewBuilder`, choosing between two popup layouts |
+| Revert Premature Long Press | `revert_premature_long_press` | The key-up handler |
+| Floating Keyboard Edge Resize | `enable_invisible_floating_resizing` | `FloatingModeController`, and the Resize button's visibility |
+| Plain Text Paste Chip | `enable_plain_text_chip_for_quick_paste` and `enable_system_clipboard_direct_paste_for_quick_paste` | `AutoPasteSuggestionHelper` |
+| Physical Keyboard Paste Chip | `enable_clipboard_pk_floating_chip` | The check for what may appear in the floating candidate view |
+
+Two of these show traps the earlier lists did not:
+
+- **A flag can be dead without a companion.** `enable_plain_text_chip_for_quick_paste` is read, but
+  only behind a method that says no to every clip until the direct-paste flag is on. Forcing it alone
+  rewrites its `<clinit>`, applies, passes `verify` and `emits`, and changes nothing. Reading the
+  *reader* is what finds this. Preflight pins the dependency, and that every forced flag here has a
+  reader at all.
+- **A flag can be declared twice.** The layouts and the settings screen declare `free_cursor` again
+  from the string resource `free_cursor=false`. Stock Gboard throws when two declarations disagree, so
+  this flag works only because `FlagLocking` settles it for the patched default.
+
+Traced and left alone, so nobody has to repeat it:
+
+| Flag | Why not |
+|---|---|
+| `free_cursor_del_swipe_delete` | Hands backspace swipes to the Trackpad, and drops the handler Swipe Left to Delete is built on from one layout. Locked off instead |
+| `writing_tools_v2_enable_smart_reply_panel` | Part of Writing Tools v2, whose open prompt responses already fail to parse |
+| `jetson_position_cursor_after_last_diff`, `decouple_auto_punctuation_from_capitalization` | Only reachable through Rambler and Smart Dictation |
+| `super_insert_enable_nesta_submenu` | Version checks on two Pixel system apps |
+| `enable_sign_in` | A Google account behind the original signature |
+| `enable_emoji2` | Swaps the emoji rendering library; no feature behind it |
 
 ## What this means in practice
 

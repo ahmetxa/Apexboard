@@ -370,6 +370,62 @@ AICore, server-backed Rewrite styles (such as Rephrase and Professional via
 Proofread currently returns `NOT_FOUND` and the Writing Tools v2 open prompt response format is
 currently incompatible and degrades cleanly without crashing. **Off by default.**
 
+## Spacebar Trackpad
+
+Turns on a mode Gboard ships finished and switched off, which its own settings call **Trackpad**.
+Swipe on the space bar and keep your finger down: the keyboard becomes a pad, and moving your finger
+moves the cursor in any direction, between lines as well as along them, with a magnifier over the
+text.
+
+It takes the place of the space bar's left-and-right glide and obeys the same switch, so **Glide
+cursor control** in Gboard's **Glide typing** settings has to be on, as it is by default. A second
+switch, **Long press spacebar for Trackpad**, appears in **Preferences** under **Shortcuts**. Gboard
+starts that one on unless you have opened the keyboard picker by long-pressing the space bar before,
+so if a long press now opens the Trackpad where you wanted the picker, turn it off there.
+
+A quick flick on the space bar moves the cursor one step instead. Apexboard's own swipes can start
+there too, so a flick that runs off the space bar may be read as one of those. The backspace key keeps
+Gboard's word delete; the part of this mode that would take over swipes there is held off.
+
+Everything it needs is in the app: no download, account or server. That was checked in Gboard's code,
+**not on a device**, so treat it as a preview. **Off by default.**
+
+## Compact Remove Suggestion Popup
+
+Long-pressing a suggestion shows a large round bin to drag it into. This swaps that for the compact
+popup Gboard has built to replace it, a small icon beside one line of text. What it does is the same.
+Not yet confirmed on a device. **Off by default.**
+
+## Revert Premature Long Press
+
+A long press is decided by a timer. When the phone is busy, the timer can run before Gboard has heard
+that you lifted your finger, and an ordinary tap types the key's long-press symbol. With this on,
+Gboard compares when the finger actually went down and up, and types the key you tapped if it was up
+in time. Not yet confirmed on a device. **Off by default.**
+
+## Floating Keyboard Edge Resize
+
+Resizing the floating keyboard normally means opening a resize mode, dragging, and closing it. This
+keeps the edges draggable for as long as the keyboard floats, without drawing handles on them. The
+**Resize** toolbar button is hidden meanwhile, because there is no mode left for it to open. Not yet
+confirmed on a device. **Off by default.**
+
+## Plain Text Paste Chip
+
+After you copy text, Gboard offers it as a chip. This adds a second one beside it: the first now
+pastes through Android's clipboard, which keeps the formatting, and the second pastes the same text
+as plain text. The second appears only for the text you copied last, and not in password fields.
+Neither applies while the phone is locked.
+
+It turns on two of Gboard's flags, because the one named after the chip does nothing without the
+other. Not yet confirmed on a device. **Off by default.**
+
+## Physical Keyboard Paste Chip
+
+With a physical keyboard connected, Gboard leaves the text you just copied out of the suggestions it
+floats beside your typing. This lets it in. It has no effect on the on-screen keyboard. Not yet
+confirmed on a device. **Off by default.**
+
 ## Enable Rambler
 
 Rambler is Gboard's agentic dictation option in **Voice** settings. Apexboard reveals the choice;
