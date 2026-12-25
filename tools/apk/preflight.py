@@ -58,7 +58,7 @@ ABSTRACT_HANDLER = ('Lcom/google/android/libraries/inputmethod/motioneventhandle
 KEYBOARD_VIEW = 'Lcom/google/android/libraries/inputmethod/widgets/SoftKeyboardView;'
 LATIN_IME = 'Lcom/google/android/apps/inputmethod/libs/latin5/LatinIme;'
 ABSTRACT_IME = 'Lcom/google/android/libraries/inputmethod/ime/AbstractIme;'
-LATIN_APP = 'Lmxa;'
+LATIN_APP = 'Lnfo;'
 PIXEL_BUNDLE_RECEIVER = 'Lcom/google/android/libraries/inputmethod/pixelbundle/PixelBundleBroadcastReceiver;'
 ACCESS_POINTS_BAR = ('Lcom/google/android/libraries/inputmethod/accesspoint/widget/'
                      'AccessPointsBar;')
@@ -71,61 +71,61 @@ PACKED_INVOKE_REGISTER_LIMIT = 16
 RECOMMIT_RE = re.compile(
     r'^Lcom/google/android/libraries/inputmethod/ime/AbstractIme;->\w+\((L[\w/$;]+;)ZZ\)V$')
 
-# Gboard 18.6.3.1002251336-release-arm64-v8a.
+# Gboard 18.8.4.1022711984-release-arm64-v8a.
 BINDINGS = {
-    'store': 'Lqpn;',
-    'config': 'Lqcu;',
-    'delegate': 'Lqcq;',
-    'event': 'Loak;',
-    'scrub_state': 'Loto;',
-    'undo_slot': 'Loso;',
-    'committable': 'Loqn;',
-    'sigcheck': 'Lrzu;',
-    'sigcheck_runner': 'Lme;',
-    'toolbar_module': 'Lmpw;',
-    'bar_controller': 'Lmpq;',
-    'toolbar_module_base': 'Loaw;',
+    'store': 'Lqzo;',
+    'config': 'Lqms;',
+    'delegate': 'Lqmo;',
+    'event': 'Lojl;',
+    'scrub_state': 'Lpcp;',
+    'undo_slot': 'Lrri;',
+    'committable': 'Lozp;',
+    'sigcheck': 'Lslm;',
+    'sigcheck_runner': 'Lmi;',
+    'toolbar_module': 'Lmyn;',
+    'bar_controller': 'Lmyh;',
+    'toolbar_module_base': 'Lojx;',
     # The factory every boolean Phenotype flag is built through. Hidden Features finds each
     # flag's holder class by carrying the flag's name string rather than naming the class, so the
     # holders need no bindings -- Ljpf; had one and no longer does. Names move every build; the
     # strings inside are what R8 cannot move.
     # holds the stock defaults, and the runtime flag implementation + layer enum that FlagLocking
     # hooks to prevent Phenotype sync / flag_value reloads from overriding patched flags.
-    'flag_store': 'Lodl;',
-    'flag_impl': 'Lodo;',
-    'flag_layer': 'Loet;',
+    'flag_store': 'Lomm;',
+    'flag_impl': 'Lomp;',
+    'flag_layer': 'Lonr;',
     # Letters that used to sit inline in the check bodies below, where the module docstring's
     # "edit BINDINGS and the register counts; everything else is structural and should carry
     # over untouched" was a promise this file did not keep. They fail loudly rather than
     # silently, but a maintainer following the documented bump procedure would not have touched
     # any of them.
-    'start_key_holder': 'Lpva;',          # holds the start keycode the scrub engine compares
-    'key_selector': 'Lpuc;',              # the sget-object the start-key read goes through
-    'key_data': 'Lpva;',                  # key data; the scrub engine calls the same class start_key_holder
-    'key_data_arg': 'Lpuz;',              # its second ctor argument, passed null here
-    'ime_event': 'Loak;',                 # the IME event wrapper a key-data becomes
-    'flag_box': 'Lodi;',                  # boxed phenotype flag read by the scrub gate
-    'access_point_map': 'Lazo;',          # the map the toolbar register call writes into
-    'immutable_set': 'Lwim;',             # the allowed-set the order helper stores
-    'ime_base': 'Lad;',                   # expected in the settings-fragment superclass chain
-    'fragment_host': 'Lbav;',             # declares the z( TypedArray resource-id helper
-    'fragment_args': 'Lcej;',             # e(Bundle)V, the argument sink for the hosted screen
-    'emoji_picker_options_builder': 'Lnxm;',  # builder passed supported-emoji filter in Browse D()
+    'start_key_holder': 'Lqfb;',          # holds the start keycode the scrub engine compares
+    'key_selector': 'Lqec;',              # the sget-object the start-key read goes through
+    'key_data': 'Lqfb;',                  # key data; the scrub engine calls the same class start_key_holder
+    'key_data_arg': 'Lqfa;',              # its second ctor argument, passed null here
+    'ime_event': 'Lojl;',                 # the IME event wrapper a key-data becomes
+    'flag_box': 'Lomj;',                  # boxed phenotype flag read by the scrub gate
+    'access_point_map': 'Lbar;',          # the map the toolbar register call writes into
+    'immutable_set': 'Lxah;',             # the allowed-set the order helper stores
+    'ime_base': 'Lac;',                   # expected in the settings-fragment superclass chain
+    'fragment_host': 'Lbon;',             # declares the C( TypedArray resource-id helper
+    'fragment_args': 'Lcgn;',             # e(Bundle)V, the argument sink for the hosted screen
+    'emoji_picker_options_builder': 'Logj;',  # builder passed supported-emoji filter in Browse E()
 }
 
 EXPECTED = {
     'dispatcher_name': 'p',              # LatinIme's event dispatcher
-    'dispatcher_registers': 36,
-    'suppressed_field': 'b',             # Loto;->b:Z suppression flag
-    'store_singleton': 'I',              # Lqpn;->I(Context)Lqpn;
+    'dispatcher_registers': 40,
+    'suppressed_field': 'b',             # Lpcp;->b:Z suppression flag
+    'store_singleton': 'I',              # Lqzo;->I(Context)Lqzo;
     'handler_context_field': 'o',
-    'undo_slot_field': 'd',
-    'recommit': 'Lcom/google/android/libraries/inputmethod/ime/AbstractIme;->u(Loqn;ZZ)V',
+    'undo_slot_field': 'y',
+    'recommit': 'Lcom/google/android/libraries/inputmethod/ime/AbstractIme;->u(Lozp;ZZ)V',
     'recommit_window': 40,
-    'slot_field': 'Lcom/google/android/apps/inputmethod/libs/latin5/LatinIme;->d:Loso;',
-    'slot_available': 'Loso;->d()Z',
-    'slot_clear': 'Loso;->c()V',
-    'get_int': 'Lqpn;->b(Ljava/lang/String;I)I',
+    'slot_field': 'Lcom/google/android/apps/inputmethod/libs/latin5/LatinIme;->y:Lrri;',
+    'slot_available': 'Lrri;->c()Z',
+    'slot_clear': 'Lrri;->b()V',
+    'get_int': 'Lqzo;->b(Ljava/lang/String;I)I',
     # Toolbar capacity. Both immediates the Bigger Toolbar patch rewrites, pinned at their stock
     # values: if either has moved, the patch would either raise nothing or discard a capacity
     # Gboard now ships of its own.
@@ -141,7 +141,8 @@ EXPECTED = {
     # the isolating emission -- a constant scoped to the flag's own call -- and these pins assert
     # the shape that makes that necessary and safe. Each entry is (flag, register sharer).
     'hidden_feature_flags_shared': [
-        ('enable_close_proactive_suggestions_access_point', 'enable_auto_fill_pk_fallback_ui'),
+        ('enable_close_proactive_suggestions_access_point',
+         ['enable_auto_fill_pk_fallback_ui', 'enable_clipboard_pk_floating_chip']),
     ],
     'toolbar_capacity_flag': 'config_max_access_points',
     'toolbar_stock_flag_default': -1,
@@ -152,27 +153,27 @@ EXPECTED = {
     'apply_preferences_registers': 2,
     'apply_preferences_ins': 2,
     # Gboard preference ids and the keys they name. A key *is* the string resource's value --
-    # `Lqpn;` resolves an id through PreferenceKeyCache, which is Resources.getString behind a
+    # `Lqzo;` resolves an id through PreferenceKeyCache, which is Resources.getString behind a
     # cache -- so the extension writes these by calling getString(id) itself.
     #
     # These were pinned in Kotlin for several releases with nothing checking them: a renumbering
     # would have silently written a preference nobody meant, and the swipe gesture would have
     # stopped attaching with no diagnostic anywhere.
     'gboard_preference_keys': [
-        (0x7f140951, 'enable_scrub_delete'),
-        (0x7f140935, 'enable_gesture_input'),
-        (0x7f140931, 'pref_enable_flick_symbols'),
+        (0x7f140969, 'enable_scrub_delete'),
+        (0x7f140946, 'enable_gesture_input'),
+        (0x7f140942, 'pref_enable_flick_symbols'),
         # Used once to clean up the obsolete "0.6" value left by older Flexboard builds.
-        (0x7f1409e6, 'keyboard_slide_sensitivity_ratio'),
-        (0x7f140953, 'enable_secondary_digits'),
-        (0x7f1408eb, 'block_offensive_words'),
-        (0x7f140a77, 'show_suggestions'),
-        (0x7f140a76, 'show_suggestion_strip'),
-        (0x7f140937, 'pref_key_enable_grammar_checker'),
-        (0x7f14095a, 'enable_smart_reply'),
+        (0x7f1409fe, 'keyboard_slide_sensitivity_ratio'),
+        (0x7f14096b, 'enable_secondary_digits'),
+        (0x7f1408fc, 'block_offensive_words'),
+        (0x7f140a88, 'show_suggestions'),
+        (0x7f140a87, 'show_suggestion_strip'),
+        (0x7f140948, 'pref_key_enable_grammar_checker'),
+        (0x7f140972, 'enable_smart_reply'),
     ],
     'sigcheck_runner_registers': 15,
-    'undo_scratch': [4, 5, 6],
+    'undo_scratch': [5, 6, 7],
     'clamp_scratch': [5, 7, 9],
     'stock_start_keycode': 67,
     # ---- the native-registration path in ToolbarButtonsPatch
@@ -189,16 +190,16 @@ EXPECTED = {
     # array in res/values — its size is the cheap whole-content canary, and the <init> that
     # reads it exactly once into the allowed-id set is the dex seam the splice relies on.
     'native_allowed_array_size': 44,
-    # Lmku.<init>: getResources().getStringArray(id) -> Lvxe.o(array) -> iput allowed set.
-    # The 43-entry array's one construction site; a bump that moves the read elsewhere or reads
+    # Lmxs.<init>: getResources().getStringArray(id) -> Lxah.o(array) -> iput allowed set.
+    # The 44-entry array's one construction site; a bump that moves the read elsewhere or reads
     # it twice changes the fold/filter semantics the widening design depends on.
-    'order_helper_init': 'Lmpb;-><init>(Landroid/content/Context;Lnbt;)V',
+    'order_helper_init': 'Lmxs;-><init>(Landroid/content/Context;Lnkk;)V',
     'order_helper_init_registers': 9,
-    # The per-open refresh seam: the toolbar module's start-input method (fn — its obfuscated
+    # The per-open refresh seam: the toolbar module's start-input method (fH — its obfuscated
     # name is R8-moved every build; the descriptor is what it anchors on), its register count,
     # and the tail return placement the refresh insertion depends on.
     'toolbar_refresh_method':
-        'Lmpw;->fw(Loyq;Landroid/view/inputmethod/EditorInfo;ZLjava/util/Map;Loax;)Z',
+        'Lmyn;->fH(Lphr;Landroid/view/inputmethod/EditorInfo;ZLjava/util/Map;Lojy;)Z',
     'toolbar_refresh_registers': 8,
     # The hotkey default icons live by name now: the picker grid is the Flexboard vector pack
     # through getIdentifier, so the id table this used to pin has no consumer left and its
@@ -207,15 +208,15 @@ EXPECTED = {
     # The three resource ids Gboard's text-editing access-point seed uses together. The patch finds
     # the seed by them and then reads the builder's setters out of it by the value each is handed,
     # because five setters share the signature (I)V and naming one would be a bet on R8's letters.
-    'buttons_seed_literals': [0x7f08052e, 0x7f14068e, 0x7f14110a],
+    'buttons_seed_literals': [0x7f08052d, 0x7f14069c, 0x7f14115c],
     # Every button's label and icon, with the path signature the icon was found by. The labels are
     # Gboard's own strings, already translated; the icons are Material's, which Gboard bundles and
     # never draws -- its text editing panel spells all three out in words with no icon at all.
     # Neither has a dex anchor, so both need the resource table. Found with tools/apk/glyphs.py.
     'buttons_resources': [
-        ('Select all', 0x7f1404fb, 0x7f080202, 'M9,9h6v6L9,15L9,9z'),
-        ('Copy', 0x7f1404e5, 0x7f0801fe, 'M19,21L8,21L8,7h11v14z'),
-        ('Paste', 0x7f1404f5, 0x7f080201, 'M19,20L5,20L5,4h2v3h10L17,4h2v16z'),
+        ('Select all', 0x7f140504, 0x7f080202, 'M9,9h6v6L9,15L9,9z'),
+        ('Copy', 0x7f1404ee, 0x7f0801fe, 'M19,21L8,21L8,7h11v14z'),
+        ('Paste', 0x7f1404fe, 0x7f080201, 'M19,20L5,20L5,4h2v3h10L17,4h2v16z'),
     ],
     # The generated builder's own words for the properties it refuses to build without. These are
     # string literals in the dex, which is why they are worth anchoring on: R8 renames the class,
@@ -261,14 +262,13 @@ EXPECTED = {
     # onPreferenceTreeClick) and the preference manager it is reached through. Obfuscated
     # letters, moved by R8 every build — run() pins the *shapes* behind them, which is what
     # tells "renamed" apart from "removed" on a bump.
-    'native_settings_tree_listener': 'Lceo;',
-    'native_settings_manager': 'Lcet;',
-    # ---- vibration: two constant-return patches on obfuscated methods
-    # The mode method the settings fragment and the key-release dispatch both call, and the
-    # suppression gate on the vibrator path. Both are obfuscated; both pinned to this build.
-    'vibration_mode_class': 'Lpoi;',
-    'vibration_mode_method': 'b',
-    'vibration_mode_registers': 7,
+    'native_settings_tree_listener': 'Lcgs;',
+    'native_settings_manager': 'Lcgx;',
+    # ---- vibration: constant-return patch on obfuscated method
+    # The mode method the settings fragment and the key-release dispatch both call.
+    'vibration_mode_class': 'Lpxq;',
+    'vibration_mode_method': 'c',
+    'vibration_mode_registers': 8,
     'browse_display_registers': 30,
     'browse_scratch_register': 5,
     # ---- phenotype flag locking
@@ -290,7 +290,7 @@ EXPECTED = {
     # method is isVibrationEnabled, not a suppression gate, and blanking it turned the vibrator
     # off. Nothing reads these now, and a pin in front of no edit can only fail a build that
     # would have been fine.
-    'pixel_bundle_on_receive_registers': 10,
+    'pixel_bundle_on_receive_registers': 11,
     'pixel_bundle_min_sdk': 36,
     'custom_sticker_corpus_registers': 10,
     'custom_sticker_corpus_tries': 1,
@@ -384,7 +384,7 @@ def flag_layout(ins, flag):
                 if n_.startswith('const-string') and f"'{flag}'" in (a_ or '')), None)
     if idx is None:
         return None
-    factory = f"{BINDINGS['flag_store']}->a(Ljava/lang/String;Z)Lodi;"
+    factory = f"{BINDINGS['flag_store']}->a(Ljava/lang/String;Z)Lomj;"
     name_register = regs(ins[idx][2])[:1]
     call = next((j for j in range(idx + 1, min(idx + 6, len(ins)))
                  if ins[j][1].startswith('invoke-static') and
@@ -440,7 +440,7 @@ def string_flag_layout(ins, flag):
     if idx is None:
         return None
     flag_store = BINDINGS['flag_store']
-    factory = f'{flag_store}->e(Ljava/lang/String;Ljava/lang/String;)Lodi;'
+    factory = f'{flag_store}->e(Ljava/lang/String;Ljava/lang/String;)Lomj;'
     name_register = regs(ins[idx][2])[:1]
     if not name_register:
         return None
@@ -1300,8 +1300,8 @@ def run(dl, apk=None):
             bottom_pc = bottom_writes[0]
             loads = {
                 'config': (regs(ins[reads[0]][2])[1], f':{config}'),
-                'keyboard view': (regs(ins[width[0]][2])[0], f'{SCRUB}->d:'),
-                'rect': (rect_regs['bottom'][1], f'{SCRUB}->h:'),
+                'keyboard view': (regs(ins[width[0]][2])[0], f'{SCRUB}->c:'),
+                'rect': (rect_regs['bottom'][1], f'{SCRUB}->g:'),
             }
             for what, (reg, marker) in loads.items():
                 src = [pc for pc, n, a in ins
@@ -1354,15 +1354,15 @@ def run(dl, apk=None):
                 si = [i for i in range(ri[0] - 2, -1, -1)
                       if ins[i][1] == 'sget-object' and regs(ins[i][2])[0] == sel_reg]
                 check('startkey: its action selector is loaded in g()', bool(si))
-                # Two Lpuc; statics are read in g(); the walk must land on the one the gate uses.
+                # Two Lqec; statics are read in g(); the walk must land on the one the gate uses.
                 if si:
                     sels = [a for pc, n, a in ins if n == 'sget-object' and B['key_selector'] in a]
                     check('startkey: the selector is disambiguated, not guessed', len(sels) > 1,
                           f'only {len(sels)} candidate(s) — check is not discriminating')
         kc = [i for i, (pc, n, a) in enumerate(ins) if n == 'iget' and f"{B['start_key_holder']}->" in a]
-        check('startkey: one Lpva; field read in g()', len(kc) == 1, f'found {len(kc)}')
+        check('startkey: one key-data field read in g()', len(kc) == 1, f'found {len(kc)}')
 
-    c, ins = body(dl, f'{SCRUB}->q(Landroid/view/MotionEvent;Z)V')
+    c, ins = body(dl, f'{SCRUB}->p(Landroid/view/MotionEvent;Z)V')
     if check('tuning: r() exists', ins is not None):
         check('tuning: r() register count', c['registers'] == E['scrub_r_registers'],
               f'got {c["registers"]}')
@@ -1928,7 +1928,7 @@ def run(dl, apk=None):
     module_cls = B['toolbar_module']
     field_hits = []
     modules_with_field = []
-    fn_sig = '(Loyq;Landroid/view/inputmethod/EditorInfo;ZLjava/util/Map;Loax;)Z'
+    fn_sig = '(Lphr;Landroid/view/inputmethod/EditorInfo;ZLjava/util/Map;Lojy;)Z'
     for dex in dl:
         for typename, _af, cls_data in dex.classes():
             if not cls_data:
@@ -1936,18 +1936,18 @@ def run(dl, apk=None):
             if typename == module_cls:
                 field_hits.extend(fd for fd, _static in class_fields(dex, cls_data)
                                   if fd.endswith(f':{B["bar_controller"]}'))
-            declares_fn = any(mn.endswith(f'->fw{fn_sig}')
+            declares_fn = any(mn.endswith(f'->fH{fn_sig}')
                               for mn, _maf, _co in dex.class_methods(cls_data))
             if declares_fn and any(fd.endswith(f':{B["bar_controller"]}')
                                    for fd, _st in class_fields(dex, cls_data)):
                 modules_with_field.append(typename)
     check('native: module carries its bar-controller field', len(field_hits) == 1,
           f'found {len(field_hits)}: {field_hits}')
-    # The patch resolves the toolbar module by "declares fn(...)Z AND has a bar-controller
+    # The patch resolves the toolbar module by "declares fH(...)Z AND has a bar-controller
     # field" * because the bare signature is the module-wide base API (75 modules on 18.0.3).
-    check('native: the fn+controller-field selector uniquely resolves to the toolbar module',
+    check('native: the fH+controller-field selector uniquely resolves to the toolbar module',
           modules_with_field == [module_cls], str(modules_with_field))
-    getter = f"{B['toolbar_module_base']}->ad()Landroid/content/Context;"
+    getter = f"{B['toolbar_module_base']}->af()Landroid/content/Context;"
     c, ins = body(dl, getter)
     check('native: module Context getter exists', ins is not None, getter)
 
@@ -2034,8 +2034,8 @@ def run(dl, apk=None):
         check('settings: a public no-arg constructor',
               bool(ctors) and ctors[0] & 0x1 == 1,
               f'access={ctors and hex(ctors[0])}')
-        aa = [ (af, co) for m, af, co in methods if m == f'{host}->aA()I']
-        check('settings: aA()I exists, public and concrete',
+        aa = [ (af, co) for m, af, co in methods if m == f'{host}->aD()I']
+        check('settings: aD()I exists, public and concrete',
               bool(aa) and aa[0][0] & 0x1 == 1 and aa[0][0] & 0x410 == 0 and aa[0][1] != 0,
               f'access={aa and hex(aa[0][0])}')
 
@@ -2080,22 +2080,22 @@ def run(dl, apk=None):
              tree_listener in chain, str(chain)):
         d_tl, _sup_tl, cd_tl = find_class(dl, tree_listener)
         a_y = [(m, af, co) for m, af, co in d_tl.class_methods(cd_tl)
-               if m == f'{tree_listener}->ay({pref})Z']
-        check('settings: ay(Preference)Z on the tree listener, public and concrete',
+               if m == f'{tree_listener}->aB({pref})Z']
+        check('settings: aB(Preference)Z on the tree listener, public and concrete',
               bool(a_y) and a_y[0][1] & 0x1 == 1 and a_y[0][1] & 0x410 == 0
               and a_y[0][2] != 0,
               f'access={a_y and hex(a_y[0][1])}')
 
     # The click path itself, with no name of its own: performClick's port reads the hosted
-    # fragment off the manager and invokes ay through it. Every letter above could exist while
+    # fragment off the manager and invokes aB through it. Every letter above could exist while
     # this wiring moves, which would compile and then dispatch nothing anywhere. The row-context
     # field j is pinned alongside because the settings dialogs reflect on it by name — a rename
     # is a silent fallback to the no-dialog path, noticed only by a missing popup.
     c, ins = body(dl, f'{pref}->I()V')
     if check('settings: the ported performClick exists', ins is not None):
         calls = [a.split(', ')[-1] for _pc, mn, a in ins if mn.startswith('invoke')]
-        ay_calls = [a for a in calls if a.startswith(f'{tree_listener}->ay(')]
-        check('settings: performClick dispatches to ay exactly once',
+        ay_calls = [a for a in calls if a.startswith(f'{tree_listener}->aB(')]
+        check('settings: performClick dispatches to aB exactly once',
               len(ay_calls) == 1, str(ay_calls))
         reads = [a.rsplit(', ', 1)[-1] for _pc, mn, a in ins if mn.startswith('iget')]
         check('settings: performClick reads the manager, fragment and row-context fields',
@@ -2194,7 +2194,7 @@ def run(dl, apk=None):
     dlg = 'Landroidx/preference/DialogPreference;'
     c, ins = body(dl, f'{dlg}-><init>(Landroid/content/Context;Landroid/util/AttributeSet;II)V')
     if check('settings: the DialogPreference ctor exists', ins is not None):
-        z_calls = [a for _pc, _mn, a in ins if f"{B['fragment_host']}->z(" in a]
+        z_calls = [a for _pc, _mn, a in ins if f"{B['fragment_host']}->C(" in a]
         writes = [a for _pc, mn, a in ins
                   if mn == 'iput' and a.rsplit(', ', 1)[-1] == f'{dlg}->f:I']
         check('settings: the dialog layout id comes from the theme read and lands in f',
@@ -2206,7 +2206,7 @@ def run(dl, apk=None):
         check('settings: exactly one reader of the layout id', len(reads) == 1, str(reads))
 
     # ---- bypass only the self-check call; the exported debug provider must keep using the
-    # original verifier. Pin the bytecode seam, not the returns inside Lrzu; (no longer edited).
+    # original verifier. Pin the bytecode seam, not the returns inside Lslm; (no longer edited).
     sig_call = f'{B["sigcheck"]}->a({CONTEXT}Ljava/lang/String;)Z'
     c, ins = body(dl, f'{B["sigcheck_runner"]}->run()V')
     if check('bypass: own-startup runner exists', ins is not None):
@@ -2233,7 +2233,7 @@ def run(dl, apk=None):
     #
     # A flag may own its zero and still share it forward with later flags. Pin the patch's
     # `isolating` decision, not just the const-string/const/4/factory triple.
-    flag_factory = f"{B['flag_store']}->a(Ljava/lang/String;Z)Lodi;"
+    flag_factory = f"{B['flag_store']}->a(Ljava/lang/String;Z)Lomj;"
     hidden_src = os.path.join(os.path.dirname(__file__), '..', '..', 'patches', 'src', 'main',
                               'kotlin', 'dev', 'jz6', 'flexboard', 'patches', 'features',
                               'hiddenfeatures', 'HiddenFeaturesPatch.kt')
@@ -2343,7 +2343,9 @@ def run(dl, apk=None):
                 others = [ins_[j][2].split("'")[1] for j in range(0, len(ins_))
                           if ins_[j][1].startswith('const-string')
                           and j != i_ and "'" in (ins_[j][2] or '')]
-                check(f'flags: {flag} shares its default with {sharer}', others == [sharer],
+                expected_others = list(sharer) if isinstance(sharer, (list, tuple)) else [sharer]
+                check(f'flags: {flag} shares its default with {expected_others}',
+                      others == expected_others,
                       f'{desc_} now also declares {others}')
                 # The override is one instruction before the call and the restore one after, so
                 # both rely on the method running straight through. A branch landing on the call
@@ -2369,7 +2371,7 @@ def run(dl, apk=None):
         begins = [i for i, (_pc, n_, a_) in enumerate(ins_)
                   if n_.startswith('invoke') and 'Trace;->beginSection' in (a_ or '')]
         ends = [i for i, (_pc, n_, a_) in enumerate(ins_)
-                if n_.startswith('invoke') and f'{S_}->t(Landroid/view/MotionEvent;)Z' in (a_ or '')]
+                if n_.startswith('invoke') and f'{S_}->u(Landroid/view/MotionEvent;)Z' in (a_ or '')]
         check('undo-ac: it opens its trace section first, where the emission goes',
               begins[:1] == [1], str(begins))
         if check('undo-ac: it asks the end-of-pointer test exactly once, where skipped events go',
@@ -2386,39 +2388,39 @@ def run(dl, apk=None):
     # implementation, whose fields say who owns the gesture -- how the emission confirms it took.
     route = find_instance_field(dl, S_, 'p')
     check('undo-ac: the handler carries its route to the manager, typed as the interface',
-          route is not None and route.endswith(':Lqcq;'), str(route))
+          route is not None and route.endswith(':Lqmo;'), str(route))
     check('undo-ac: the manager\'s route implements that interface',
-          'Lqcq;' in (class_interfaces(dl, 'Lpgf;') or []), str(class_interfaces(dl, 'Lpgf;')))
-    check('undo-ac: the route knows its manager', find_instance_field(dl, 'Lpgf;', 'b') == 'Lpgf;->b:Lpgg;',
-          str(find_instance_field(dl, 'Lpgf;', 'b')))
-    # The patch widens Lpgf and b to public, but adding PUBLIC to an already-private/protected
+          'Lqmo;' in (class_interfaces(dl, 'Lppg;') or []), str(class_interfaces(dl, 'Lppg;')))
+    check('undo-ac: the route knows its manager', find_instance_field(dl, 'Lppg;', 'b') == 'Lppg;->b:Lpph;',
+          str(find_instance_field(dl, 'Lppg;', 'b')))
+    # The patch widens Lppg and b to public, but adding PUBLIC to an already-private/protected
     # member would make invalid DEX. The owning manager and its owner field stay stock and must
     # already be public for the scrub handler to read them across packages.
-    route_flags = class_access_flags(dl, 'Lpgf;')
-    field_flags = field_access_flags(dl, 'Lpgf;->b:Lpgg;')
+    route_flags = class_access_flags(dl, 'Lppg;')
+    field_flags = field_access_flags(dl, 'Lppg;->b:Lpph;')
     check('undo-ac: route can safely be widened', route_flags is not None and
           not route_flags & 0x6, f'flags={route_flags}')
     check('undo-ac: route field can safely be widened', field_flags is not None and
           not field_flags & 0x6, f'flags={field_flags}')
     check('undo-ac: the manager records the gesture owner',
-          find_instance_field(dl, 'Lpgg;', 'k') == 'Lpgg;->k:Lqcp;', str(find_instance_field(dl, 'Lpgg;', 'k')))
-    manager_flags = class_access_flags(dl, 'Lpgg;')
-    owner_flags = field_access_flags(dl, 'Lpgg;->k:Lqcp;')
+          find_instance_field(dl, 'Lpph;', 'k') == 'Lpph;->k:Lqmn;', str(find_instance_field(dl, 'Lpph;', 'k')))
+    manager_flags = class_access_flags(dl, 'Lpph;')
+    owner_flags = field_access_flags(dl, 'Lpph;->k:Lqmn;')
     check('undo-ac: the gesture manager is public', manager_flags is not None and
           bool(manager_flags & 0x1), f'flags={manager_flags}')
     check('undo-ac: its owner field is public', owner_flags is not None and
           bool(owner_flags & 0x1), f'flags={owner_flags}')
-    for desc in ('Lqcq;->n()V', 'Lqcq;->o(Loak;)V'):
+    for desc in ('Lqmo;->n()V', 'Lqmo;->o(Lojl;)V'):
         maf = method_access_flags(dl, desc)
         check(f'undo-ac: {desc} is a non-static interface method, as invoke-interface requires',
               maf is not None and not (maf & 0x8), f'flags={maf}')
 
     # Taking over only an unowned gesture is why the emission reads the owner back: a takeover that
     # silently did nothing must not be followed by an undo.
-    c_, ins_ = body(dl, 'Lpgf;->n()V')
+    c_, ins_ = body(dl, 'Lppg;->n()V')
     if check('undo-ac: the takeover exists', ins_ is not None):
-        reads = [a for _pc, n_, a in ins_ if n_.startswith('iget-object') and 'Lpgg;->k:' in (a or '')]
-        writes = [a for _pc, n_, a in ins_ if n_.startswith('iput-object') and 'Lpgg;->k:' in (a or '')]
+        reads = [a for _pc, n_, a in ins_ if n_.startswith('iget-object') and 'Lpph;->k:' in (a or '')]
+        writes = [a for _pc, n_, a in ins_ if n_.startswith('iput-object') and 'Lpph;->k:' in (a or '')]
         check('undo-ac: it checks for an existing owner before recording itself',
               len(reads) >= 1 and len(writes) == 1, f'reads={len(reads)} writes={len(writes)}')
 
@@ -2426,16 +2428,16 @@ def run(dl, apk=None):
     # later tap to the scrub handler and the keyboard would stop typing. The dispatcher prevents it:
     # after every event it calls o(), which clears the owner on UP and CANCEL, whatever the handler
     # did with the event. If a Gboard update moves that, this must fail before anything ships.
-    c_, ins_ = body(dl, 'Lpgg;->o(Landroid/view/MotionEvent;)V')
+    c_, ins_ = body(dl, 'Lpph;->o(Landroid/view/MotionEvent;)V')
     if check('undo-ac: the owner-release step exists', ins_ is not None):
         consts = {literal_of(a) for _pc, n_, a in ins_ if n_.startswith('const/4')}
         nulls = [i for i, (_pc, n_, a) in enumerate(ins_)
-                 if n_.startswith('iput-object') and 'Lpgg;->k:' in (a or '')]
+                 if n_.startswith('iput-object') and 'Lpph;->k:' in (a or '')]
         check('undo-ac: it clears the owner', len(nulls) == 1, str(len(nulls)))
         check('undo-ac: on UP (1) and CANCEL (3)', {1, 3} <= consts, str(sorted(c for c in consts if c is not None)))
-    c_, ins_ = body(dl, 'Lpgg;->a(Landroid/view/MotionEvent;)V')
+    c_, ins_ = body(dl, 'Lpph;->a(Landroid/view/MotionEvent;)V')
     if check('undo-ac: the dispatcher exists', ins_ is not None):
-        calls = [a for _pc, n_, a in ins_ if n_.startswith('invoke') and 'Lpgg;->o(Landroid/view/MotionEvent;)V' in (a or '')]
+        calls = [a for _pc, n_, a in ins_ if n_.startswith('invoke') and 'Lpph;->o(Landroid/view/MotionEvent;)V' in (a or '')]
         check('undo-ac: the dispatcher runs the owner-release step', len(calls) == 1, str(len(calls)))
 
     # The event the request builds. Existence is not the property the emission depends on: an invoke
@@ -2461,10 +2463,10 @@ def run(dl, apk=None):
     # nothing. RevertEmitter routes -10076 down delete-word's path and runs that block without the
     # fallback. These pin the block, the two seams, and the registers the copy may clobber.
     ime = 'Lcom/google/android/apps/inputmethod/libs/latin5/LatinIme;'
-    qd, qc, _qf = ddis.find(f'{ime}->p(Loak;)Z', dl)
+    qd, qc, _qf = ddis.find(f'{ime}->p(Lojl;)Z', dl)
     if check('revert: the IME dispatcher exists', qc is not None):
         check('revert: its frame is the one the emission was derived against',
-              (qc['registers'], qc['ins']) == (36, 2), f"{qc['registers']}/{qc['ins']}")
+              (qc['registers'], qc['ins']) == (40, 2), f"{qc['registers']}/{qc['ins']}")
         qi = ddis.disasm(qd, qc)
         q_switches = verify.switch_case_targets(qd, qc, qi)
         q_handlers = verify.catch_targets(qd, qc, qi)
@@ -2487,19 +2489,19 @@ def run(dl, apk=None):
         if check('revert: -10076 is loaded once, by the physical-keyboard revert', len(codes) == 1,
                  str([qi[i][0] for i in codes])):
             i = codes[0]
-            args = [f'{ime}->o:Z', f'{ime}->r:J', f'{ime}->q:I', f'{ime}->p:Z', f'{ime}->am:Lpwf;']
+            args = [f'{ime}->n:Z', f'{ime}->q:J', f'{ime}->p:I', f'{ime}->o:Z', f'{ime}->an:Lqgh;']
             shape = (i >= 8 and i + 16 < len(qi)
-                     and qi[i - 8][2].endswith(f'{ime}->z:Lfxy;')
-                     and qi[i - 7][2].endswith('Lfxy;->o:Z') and qi[i - 6][1] == 'if-nez'
+                     and qi[i - 8][2].endswith(f'{ime}->x:Lgco;')
+                     and qi[i - 7][2].endswith('Lgco;->o:Z') and qi[i - 6][1] == 'if-nez'
                      and all(qi[i - 5 + k][2].endswith(f) for k, f in enumerate(args))
                      and qi[i + 1][1] == 'move-object/from16'
                      and qi[i + 2][1] == 'invoke-static/range'
-                     and qi[i + 2][2].endswith('Lfyt;->d(Loak;IZJIZLpwf;)Lyrz;')
-                     and qi[i + 5][2].endswith(f'{ime}->C()Lfwo;')
-                     and qi[i + 7][2].endswith(f'{ime}->B()J')
-                     and qi[i + 10][2].endswith('Lfwo;->j(JLyrz;Z)Lyno;')
+                     and qi[i + 2][2].endswith('Lgdk;->d(Lojl;IZJIZLqgh;)Lzkb;')
+                     and qi[i + 5][2].endswith(f'{ime}->B()Lgbc;')
+                     and qi[i + 7][2].endswith(f'{ime}->A()J')
+                     and qi[i + 10][2].endswith('Lgbc;->j(JLzkb;Z)Lzfp;')
                      and qi[i + 13][2].endswith(f"{B['ime_event']}->j:J")
-                     and qi[i + 15][2].endswith(f'{ime}->F(ZJZ)V')
+                     and qi[i + 15][2].endswith(f'{ime}->E(ZJZ)V')
                      and qi[i + 16][1].startswith('goto'))
             if check('revert: the block guards, builds, decodes and applies as the emission copies it',
                      shape):
@@ -2539,11 +2541,11 @@ def run(dl, apk=None):
                     check('revert: nothing branches to the comparison', qi[k][0] not in targeted)
 
         # The route: -10076 joins the handled-key list where delete-word leaves it.
-        claims = [k for k, row in enumerate(qi) if row[2].endswith('Lsas;->k(I)Z')]
+        claims = [k for k, row in enumerate(qi) if row[2].endswith('Lsmm;->i(I)Z')]
         if check('revert: the handled-key list ends at one sub-handler query', len(claims) == 1,
                  str(len(claims))):
             s = claims[0] - 2
-            ok = (s >= 1 and qi[s][2].endswith(f'{ime}->E()Lsas;')
+            ok = (s >= 1 and qi[s][2].endswith(f'{ime}->D()Lsmm;')
                   and qi[s + 1][1] == 'move-result-object' and qi[s - 1][1] == 'if-eq')
             if check('revert: a key-code test, the sub-handler fetch, then the query', ok):
                 scratch = regs(qi[s + 1][2])[0]
@@ -2626,9 +2628,9 @@ def run(dl, apk=None):
 
     # ---- offline translate
     #
-    # OfflineTranslatePatch flips `offline_translate` (Lkfp;->B:Lodi;) on and locks both it and
+    # OfflineTranslatePatch flips `offline_translate` (Lkmd;->C:Lomj;) on and locks both it and
     # `config_translate`. Verify the flag declaration's unshared straight-line shape, the SDK_INT >= 31
-    # + Lkfp;->B gate in Lkfp;->fw, and SystemTranslateProvider's TranslationManager lookup.
+    # + Lkmd;->C gate in Lkmd;->fH, and SystemTranslateProvider's TranslationManager lookup.
     translate_src = os.path.join(
         repo, 'patches/src/main/kotlin/dev/jz6/flexboard/patches/features/translate',
         'OfflineTranslatePatch.kt')
@@ -2657,17 +2659,17 @@ def run(dl, apk=None):
         check('offline-translate: nothing is isolated that is not forced',
               t_isolated <= t_forced, str(t_isolated - t_forced))
 
-    c_, ins_ = body(dl, 'Lkfp;->fw(Loyq;Landroid/view/inputmethod/EditorInfo;ZLjava/util/Map;Loax;)Z')
-    if check('offline-translate: Lkfp;->fw reader method exists', ins_ is not None):
-        check('offline-translate: Lkfp;->fw checks SDK_INT >= 31',
+    c_, ins_ = body(dl, 'Lkmd;->fH(Lphr;Landroid/view/inputmethod/EditorInfo;ZLjava/util/Map;Lojy;)Z')
+    if check('offline-translate: Lkmd;->fH reader method exists', ins_ is not None):
+        check('offline-translate: Lkmd;->fH checks SDK_INT >= 31',
               any(n_.startswith('sget') and 'Build$VERSION;->SDK_INT' in (a_ or '') for _pc, n_, a_ in ins_) and
               any(n_.startswith('const') and literal_of(a_) == 31 for _pc, n_, a_ in ins_))
-        check('offline-translate: Lkfp;->fw reads Lkfp;->B:Lodi;',
-              any(n_.startswith('sget-object') and 'Lkfp;->B:Lodi;' in (a_ or '') for _pc, n_, a_ in ins_))
-        check('offline-translate: Lkfp;->fw instantiates SystemTranslateProvider and Lkeb;',
+        check('offline-translate: Lkmd;->fH reads Lkmd;->C:Lomj;',
+              any(n_.startswith('sget-object') and 'Lkmd;->C:Lomj;' in (a_ or '') for _pc, n_, a_ in ins_))
+        check('offline-translate: Lkmd;->fH instantiates SystemTranslateProvider and Lkkp;',
               any(n_ == 'new-instance' and 'Lcom/google/android/apps/inputmethod/libs/translate/SystemTranslateProvider;' in (a_ or '')
                   for _pc, n_, a_ in ins_) and
-              any(n_ == 'new-instance' and 'Lkeb;' in (a_ or '') for _pc, n_, a_ in ins_))
+              any(n_ == 'new-instance' and 'Lkkp;' in (a_ or '') for _pc, n_, a_ in ins_))
 
     c_, ins_ = body(dl, 'Lcom/google/android/apps/inputmethod/libs/translate/SystemTranslateProvider;-><init>(Landroid/content/Context;)V')
     if check('offline-translate: SystemTranslateProvider.<init> exists', ins_ is not None):
@@ -2681,7 +2683,7 @@ def run(dl, apk=None):
     #
     # EmojiKitchenBrowsePatch flips three shared boolean flags and two string language flags (one
     # shared, one unshared), locks `supported_languages_for_emoji_kitchen_browse` (`""` in Lqas),
-    # and skips Lnxm;->b(Lwim;)V in EmojiKitchenBrowseKeyboard;->D when the supported set is empty.
+    # and skips Logj;->b(Lxah;)V in EmojiKitchenBrowseKeyboard;->E when the supported set is empty.
     browse_src = os.path.join(
         repo, 'patches/src/main/kotlin/dev/jz6/flexboard/patches/features/emojikitchen',
         'EmojiKitchenBrowsePatch.kt')
@@ -2750,32 +2752,32 @@ def run(dl, apk=None):
     check('emoji-kitchen-browse: emoji picker builder class is public',
           builder_af is not None and bool(builder_af & 0x1), f'af={builder_af}')
     imm_chain = superclass_chain(dl, B['immutable_set'])
-    check('emoji-kitchen-browse: Lwim; superclass chain reaches AbstractCollection',
+    check('emoji-kitchen-browse: Lxah; superclass chain reaches AbstractCollection',
           'Ljava/util/AbstractCollection;' in imm_chain, str(imm_chain))
 
     set_emojis_desc = f"{builder_cls}->b({B['immutable_set']})V"
     finish_emojis_desc = f"{builder_cls}->c()V"
-    check('emoji-kitchen-browse: Lnxm;->b(Lwim;)V exists and is public',
+    check('emoji-kitchen-browse: Logj;->b(Lxah;)V exists and is public',
           (method_access_flags(dl, set_emojis_desc) or 0) & 0x1 == 0x1, set_emojis_desc)
-    check('emoji-kitchen-browse: Lnxm;->c()V exists and is public',
+    check('emoji-kitchen-browse: Logj;->c()V exists and is public',
           (method_access_flags(dl, finish_emojis_desc) or 0) & 0x1 == 0x1, finish_emojis_desc)
 
     browse_d_desc = (
         f"Lcom/google/android/apps/inputmethod/libs/search/emojikitchenbrowse/"
-        f"EmojiKitchenBrowseKeyboard;->D({B['immutable_set']}Ljava/lang/String;Loax;)V"
+        f"EmojiKitchenBrowseKeyboard;->E({B['immutable_set']}Ljava/lang/String;Lojy;)V"
     )
     d_browse, c_browse, _ = ddis.find(browse_d_desc, dl)
     ins_browse = ddis.disasm(d_browse, c_browse) if c_browse else None
-    if check('emoji-kitchen-browse: EmojiKitchenBrowseKeyboard;->D exists', ins_browse is not None):
-        check('emoji-kitchen-browse: D() register count matches pin',
+    if check('emoji-kitchen-browse: EmojiKitchenBrowseKeyboard;->E exists', ins_browse is not None):
+        check('emoji-kitchen-browse: E() register count matches pin',
               c_browse['registers'] == E['browse_display_registers'],
               f"got {c_browse['registers']}")
         b_calls = [i for i, (_pc, n_, a_) in enumerate(ins_browse)
                    if n_.startswith('invoke') and set_emojis_desc in (a_ or '')]
-        if check('emoji-kitchen-browse: D() calls Lnxm;->b(Lwim;)V exactly once',
+        if check('emoji-kitchen-browse: E() calls Logj;->b(Lxah;)V exactly once',
                  len(b_calls) == 1, str(len(b_calls))):
             bi = b_calls[0]
-            check('emoji-kitchen-browse: Lnxm;->c()V immediately follows Lnxm;->b',
+            check('emoji-kitchen-browse: Logj;->c()V immediately follows Logj;->b',
                   bi + 1 < len(ins_browse) and ins_browse[bi + 1][1].startswith('invoke')
                   and finish_emojis_desc in (ins_browse[bi + 1][2] or ''),
                   str(ins_browse[bi + 1] if bi + 1 < len(ins_browse) else None))
@@ -2785,62 +2787,67 @@ def run(dl, apk=None):
             sw_b = verify.switch_case_targets(d_browse, c_browse, ins_browse)
             ch_b = verify.catch_targets(d_browse, c_browse, ins_browse)
             free_b = live_free(ins_browse, c_browse['registers'], ins_browse[bi][0], sw_b, ch_b)
-            check('emoji-kitchen-browse: scratch register is CFG-dead at Lnxm;->b site',
+            check('emoji-kitchen-browse: scratch register is CFG-dead at Logj;->b site',
                   E['browse_scratch_register'] in free_b,
                   f"v{E['browse_scratch_register']} not in {free_b}")
 
-    c_, ins_ = body(dl, 'Ljap;->fw(Loyq;Landroid/view/inputmethod/EditorInfo;ZLjava/util/Map;Loax;)Z')
-    if check('emoji-kitchen-browse: Ljap;->fw exists', ins_ is not None):
-        check('emoji-kitchen-browse: Ljap;->fw checks Ljap;->q:Lqvc;',
-              any(n_ == 'iget-object' and 'Ljap;->q:Lqvc;' in (a_ or '') for _pc, n_, a_ in ins_))
+    c_, ins_ = body(dl, 'Ljhf;->fH(Lphr;Landroid/view/inputmethod/EditorInfo;ZLjava/util/Map;Lojy;)Z')
+    if check('emoji-kitchen-browse: Ljhf;->fH exists', ins_ is not None):
+        check('emoji-kitchen-browse: Ljhf;->fH checks Ljhf;->q:Lrfl;',
+              any(n_ == 'iget-object' and 'Ljhf;->q:Lrfl;' in (a_ or '') for _pc, n_, a_ in ins_))
 
-    c_, ins_ = body(dl, 'Lixy;->getModuleDef(Landroid/content/Context;)Lqaz;')
-    if check('emoji-kitchen-browse: Lixy;->getModuleDef exists', ins_ is not None):
-        check('emoji-kitchen-browse: Lixy registers IEmojiKitchenBrowseExtension with Ljba;->a',
+    c_, ins_ = body(dl, 'Ljgi;->getModuleDef(Landroid/content/Context;)Lqky;')
+    if check('emoji-kitchen-browse: Ljgi;->getModuleDef exists', ins_ is not None):
+        check('emoji-kitchen-browse: Ljgi registers IEmojiKitchenBrowseExtension with Lojr;->c',
               any('IEmojiKitchenBrowseExtension;' in (a_ or '') for _pc, _n, a_ in ins_) and
-              any('Ljba;->a:Lodi;' in (a_ or '') for _pc, _n, a_ in ins_))
+              any('Lojr;->c:Lomj;' in (a_ or '') for _pc, _n, a_ in ins_))
 
-    c_, ins_ = body(dl, 'Lhxf;-><clinit>()V')
-    if check('emoji-kitchen-browse: Lhxf;-><clinit> exists', ins_ is not None):
-        check('emoji-kitchen-browse: Lhxf;-><clinit> reads Loaq;->f:Lodi;',
-              any('Loaq;->f:Lodi;' in (a_ or '') for _pc, _n, a_ in ins_))
+    c_, ins_ = body(dl, 'Lidq;-><clinit>()V')
+    if check('emoji-kitchen-browse: Lidq;-><clinit> exists', ins_ is not None):
+        check('emoji-kitchen-browse: Lidq;-><clinit> reads Lojr;->e:Lomj;',
+              any('Lojr;->e:Lomj;' in (a_ or '') for _pc, _n, a_ in ins_))
 
-    c_, ins_ = body(dl, 'Lnkt;->d(Ljava/lang/String;)Loin;')
+    # Lntl; carries no log tag, so its Tenor collection is what says it is still the Tenor fetcher
+    # and not another implementation of the same interface.
+    check('emoji-kitchen-browse: Lntl; is still the Tenor content fetcher',
+          any("'emoji_kitchen_v5'" in (a_ or '')
+              for _pc, _n, a_ in body(dl, 'Lntl;-><clinit>()V')[1] or []))
+    c_, ins_ = body(dl, 'Lntl;->d(Ljava/lang/String;)Loro;')
     check('emoji-kitchen-browse: TenorContentFetcher;->d exists for live mixes', ins_ is not None)
-    c_, ins_ = body(dl, 'Lnkt;->f()Loin;')
+    c_, ins_ = body(dl, 'Lntl;->f()Loro;')
     if check('emoji-kitchen-browse: TenorContentFetcher;->f exists', ins_ is not None):
         check('emoji-kitchen-browse: TenorContentFetcher;->f still throws IllegalStateException',
               any(n_ == 'new-instance' and 'Ljava/lang/IllegalStateException;' in (a_ or '')
                   for _pc, n_, a_ in ins_))
 
-    # Browse entry gate Lniy;->g(Lnkj;Lnmw;)Loin;
-    entry_gate_desc = 'Lniy;->g(Lnkj;Lnmw;)Loin;'
+    # Browse entry gate Lnrr;->b(Lntd;Lnvq;)Loro;
+    entry_gate_desc = 'Lnrr;->b(Lntd;Lnvq;)Loro;'
     c_, ins_ = body(dl, entry_gate_desc)
-    if check('emoji-kitchen-browse: Lniy;->g entry gate exists', ins_ is not None):
-        check('emoji-kitchen-browse: Lniy;->g is public static',
+    if check('emoji-kitchen-browse: Lnrr;->b entry gate exists', ins_ is not None):
+        check('emoji-kitchen-browse: Lnrr;->b is public static',
               (method_access_flags(dl, entry_gate_desc) or 0) & 0x9 == 0x9, entry_gate_desc)
-        check('emoji-kitchen-browse: Lniy;->g register/ins count matches pin',
+        check('emoji-kitchen-browse: Lnrr;->b register/ins count matches pin',
               c_['registers'] == 4 and c_['ins'] == 2, f"{c_['registers']}/{c_['ins']}")
-        check('emoji-kitchen-browse: Lniy;->g opens with invoke-interface Lnkj;->i()Loin;',
+        check('emoji-kitchen-browse: Lnrr;->b opens with invoke-interface Lntd;->i()Loro;',
               bool(ins_) and ins_[0][1] == 'invoke-interface' and
-              'Lnkj;->i()Loin;' in (ins_[0][2] or ''),
+              'Lntd;->i()Loro;' in (ins_[0][2] or ''),
               str(ins_[0] if ins_ else None))
-    for pub_cls in ('Lnmw;', 'Lwbb;', 'Loin;'):
+    for pub_cls in ('Lnvq;', 'Lwsm;', 'Loro;'):
         af_ = class_access_flags(dl, pub_cls)
         check(f'emoji-kitchen-browse: {pub_cls} is public',
               af_ is not None and bool(af_ & 0x1), f'af={af_}')
-    check('emoji-kitchen-browse: Lnmw;->b:Lwbb; exists and is public',
-          (field_access_flags(dl, 'Lnmw;->b:Lwbb;') or 0) & 0x1 == 0x1)
-    check('emoji-kitchen-browse: Lwbb;->get() exists and is public',
-          (method_access_flags(dl, 'Lwbb;->get()Ljava/lang/Object;') or 0) & 0x1 == 0x1)
-    check('emoji-kitchen-browse: Loin;->k(Object) exists and is public static',
-          (method_access_flags(dl, 'Loin;->k(Ljava/lang/Object;)Loin;') or 0) & 0x9 == 0x9)
+    check('emoji-kitchen-browse: Lnvq;->b:Lwsm; exists and is public',
+          (field_access_flags(dl, 'Lnvq;->b:Lwsm;') or 0) & 0x1 == 0x1)
+    check('emoji-kitchen-browse: Lwsm;->get() exists and is public',
+          (method_access_flags(dl, 'Lwsm;->get()Ljava/lang/Object;') or 0) & 0x1 == 0x1)
+    check('emoji-kitchen-browse: Loro;->l(Object) exists and is public static',
+          (method_access_flags(dl, 'Loro;->l(Ljava/lang/Object;)Loro;') or 0) & 0x9 == 0x9)
 
     mdd_owner = find_string_holder(dl, 'emoji_kitchen_mdd_data_file_group')
     _c, mdd_hins = body(dl, f'{mdd_owner}-><clinit>()V') if mdd_owner else (None, None)
-    check('emoji-kitchen-browse: emoji_kitchen_mdd_data_file_group ships empty proto Ltkw;->a',
+    check('emoji-kitchen-browse: emoji_kitchen_mdd_data_file_group ships empty proto Ltwx;->a',
           mdd_hins is not None and
-          any('Ltkw;->a:Ltkw;' in (a_ or '') for _pc, _n, a_ in mdd_hins))
+          any('Ltwx;->a:Ltwx;' in (a_ or '') for _pc, _n, a_ in mdd_hins))
 
     # ---- pixel theme bundle
     #
@@ -2925,20 +2932,20 @@ def run(dl, apk=None):
                     'com.google.android.apps.pixel.bundle.action.THEME_REMOVED'):
             check(f'pixel-bundle: onReceive handles {act.rsplit(".", 1)[-1]}',
                   any(n_ == 'const-string' and f"'{act}'" in (a_ or '') for _pc, n_, a_ in ins_pb))
-        check('pixel-bundle: onReceive touches theme and backup prefs (0x7f1409e7 / 0x7f140abe)',
-              any(literal_of(a_) == 0x7f1409e7 for _pc, _n, a_ in ins_pb) and
-              any(literal_of(a_) == 0x7f140abe for _pc, _n, a_ in ins_pb))
-        check('pixel-bundle: onReceive calls Lpda;->a()V',
-              any('Lpda;->a()V' in (a_ or '') for _pc, _n, a_ in ins_pb))
-        check('pixel-bundle: onReceive calls Lmgw;->R(Lqpn;)Z',
-              any(f"Lmgw;->R({B['store']})Z" in (a_ or '') for _pc, _n, a_ in ins_pb))
+        check('pixel-bundle: onReceive touches theme and backup prefs (0x7f1409ff / 0x7f140acf)',
+              any(literal_of(a_) == 0x7f1409ff for _pc, _n, a_ in ins_pb) and
+              any(literal_of(a_) == 0x7f140acf for _pc, _n, a_ in ins_pb))
+        check('pixel-bundle: onReceive calls Lpmb;->a()V',
+              any('Lpmb;->a()V' in (a_ or '') for _pc, _n, a_ in ins_pb))
+        check('pixel-bundle: onReceive calls Lkwi;->ak(Lqzo;)Z',
+              any(f"Lkwi;->ak({B['store']})Z" in (a_ or '') for _pc, _n, a_ in ins_pb))
 
-    check('pixel-bundle: Lpda;->a()V reset notifier exists',
-          body(dl, 'Lpda;->a()V')[1] is not None)
-    check('pixel-bundle: Lmgw;->R(Lqpn;)Z theme check exists',
-          body(dl, f"Lmgw;->R({B['store']})Z")[1] is not None)
-    _c_env, ins_env = body(dl, 'Lryv;-><clinit>()V')
-    check('pixel-bundle: Lryv;-><clinit> still lists customizationbundle package',
+    check('pixel-bundle: Lpmb;->a()V reset notifier exists',
+          body(dl, 'Lpmb;->a()V')[1] is not None)
+    check('pixel-bundle: Lkwi;->ak(Lqzo;)Z theme check exists',
+          body(dl, f"Lkwi;->ak({B['store']})Z")[1] is not None)
+    _c_env, ins_env = body(dl, 'Lsko;-><clinit>()V')
+    check('pixel-bundle: Lsko;-><clinit> still lists customizationbundle package',
           ins_env is not None and
           any("'com.google.android.apps.pixel.customizationbundle'" in (a_ or '')
               for _pc, _n, a_ in ins_env))
@@ -2953,12 +2960,12 @@ def run(dl, apk=None):
             import axml
             with zipfile.ZipFile(apk) as zf:
                 table_pb = arsc.load(zf.read('resources.arsc'))
-                check('pixel-bundle: 0x7f1409e7 resolves to additional_keyboard_theme',
-                      str(table_pb.value(0x7f1409e7)) == 'additional_keyboard_theme',
-                      f'reads {table_pb.value(0x7f1409e7)!r}')
-                check('pixel-bundle: 0x7f140abe resolves to pixel_bundle_backup_theme',
-                      str(table_pb.value(0x7f140abe)) == 'pixel_bundle_backup_theme',
-                      f'reads {table_pb.value(0x7f140abe)!r}')
+                check('pixel-bundle: 0x7f1409ff resolves to additional_keyboard_theme',
+                      str(table_pb.value(0x7f1409ff)) == 'additional_keyboard_theme',
+                      f'reads {table_pb.value(0x7f1409ff)!r}')
+                check('pixel-bundle: 0x7f140acf resolves to pixel_bundle_backup_theme',
+                      str(table_pb.value(0x7f140acf)) == 'pixel_bundle_backup_theme',
+                      f'reads {table_pb.value(0x7f140acf)!r}')
                 manifest_events = list(axml.parse(zf.read('AndroidManifest.xml')))
             pb_perm = [at for _d, tag, at in manifest_events
                        if tag == 'permission' and
@@ -2979,10 +2986,10 @@ def run(dl, apk=None):
 
     # ---- custom sticker tab
     #
-    # CustomStickerTabPatch isolates enable_custom_sticker_tab (Livh;->b), enables custom_sticker in
-    # enabled_expression_keyboard_types (Lgux;->a), locks custom_sticker_tab_locales (Livh;->c),
-    # and bypasses hide_custom_sticker_tab + com.google.android.apps.pixel.creativeassistant gates
-    # inside Liwz;->a (CustomStickerCorpusItemViewModel.getExpressionCorpusItem).
+    # CustomStickerTabPatch isolates enable_custom_sticker_tab, enables custom_sticker in
+    # enabled_expression_keyboard_types, locks custom_sticker_tab_locales, and bypasses the
+    # hide_custom_sticker_tab + com.google.android.apps.pixel.creativeassistant gates inside
+    # Ljdo;->a (CustomStickerCorpusItemViewModel.getExpressionCorpusItem).
     cs_enable_owner = find_string_holder(dl, 'enable_custom_sticker_tab')
     _c_cs, cs_enable_ins = (body(dl, f'{cs_enable_owner}-><clinit>()V')
                             if cs_enable_owner else (None, None))
@@ -2994,7 +3001,7 @@ def run(dl, apk=None):
               cs_enable_layout['effective'] == 0, f"effective={cs_enable_layout['effective']}")
         check('custom-sticker: enable_custom_sticker_tab requires isolating (shares register with loading indicator)',
               cs_enable_layout['isolate'] is True, f"isolate={cs_enable_layout['isolate']}")
-        check('custom-sticker: Livh;->d (loading indicator) sits in same <clinit>',
+        check('custom-sticker: Ljbu;->d (loading indicator) sits in same <clinit>',
               any(n_.startswith('const-string') and
                   string_of(a_) == 'enable_custom_sticker_tab_loading_indicator'
                   for _pc, n_, a_ in cs_enable_ins))
@@ -3024,75 +3031,75 @@ def run(dl, apk=None):
         check('custom-sticker: enabled_expression_keyboard_types owns its string constant',
               cs_types_layout['isolate'] is False, f"isolate={cs_types_layout['isolate']}")
 
-    _c_iuz, ins_iuz = body(dl, f'Liuz;->getModuleDef({CONTEXT})Lqaz;')
-    if check('custom-sticker: Liuz;->getModuleDef exists', ins_iuz is not None):
-        iuz_af = method_access_flags(dl, f'Liuz;->getModuleDef({CONTEXT})Lqaz;') or 0
-        check('custom-sticker: Liuz;->getModuleDef is public non-static',
+    _c_iuz, ins_iuz = body(dl, f'Ljbm;->getModuleDef({CONTEXT})Lqky;')
+    if check('custom-sticker: Ljbm;->getModuleDef exists', ins_iuz is not None):
+        iuz_af = method_access_flags(dl, f'Ljbm;->getModuleDef({CONTEXT})Lqky;') or 0
+        check('custom-sticker: Ljbm;->getModuleDef is public non-static',
               (iuz_af & 0x1) == 0x1 and not (iuz_af & 0x8), f'af={hex(iuz_af)}')
-        check('custom-sticker: Liuz;->getModuleDef register count matches pin',
+        check('custom-sticker: Ljbm;->getModuleDef register count matches pin',
               _c_iuz['registers'] == E['custom_sticker_module_def_registers'],
               f"got {_c_iuz['registers']}")
-        check('custom-sticker: Liuz;->getModuleDef has no try blocks',
+        check('custom-sticker: Ljbm;->getModuleDef has no try blocks',
               _c_iuz['tries_size'] == 0, f"tries={_c_iuz['tries_size']}")
-        check('custom-sticker: Liuz reads Livh;->b, Livh;->c, Livg;->b, Lhxe;, and corpus provider',
-              any('Livh;->b:Lodi;' in (a_ or '') for _pc, _n, a_ in ins_iuz) and
-              any('Livh;->c:Lodi;' in (a_ or '') for _pc, _n, a_ in ins_iuz) and
-              any('Livg;->b:Lpwf;' in (a_ or '') for _pc, _n, a_ in ins_iuz) and
-              any('Lhxe;-><init>(I)V' in (a_ or '') for _pc, _n, a_ in ins_iuz) and
+        check('custom-sticker: Ljbm reads Ljbu;->b, Ljbu;->c, Ljbt;->b, Lidp;, and corpus provider',
+              any('Ljbu;->b:Lomj;' in (a_ or '') for _pc, _n, a_ in ins_iuz) and
+              any('Ljbu;->c:Lomj;' in (a_ or '') for _pc, _n, a_ in ins_iuz) and
+              any('Ljbt;->b:Lqgh;' in (a_ or '') for _pc, _n, a_ in ins_iuz) and
+              any('Lidp;-><init>(I)V' in (a_ or '') for _pc, _n, a_ in ins_iuz) and
               any(string_of(a_) == 'expression_corpus_selector_provider' for _pc, _n, a_ in ins_iuz))
         h_calls = [i for i, (_pc, n_, a_) in enumerate(ins_iuz)
-                   if n_.startswith('invoke') and 'Lqaq;->h([Lqfh;)V' in (a_ or '')]
-        if check('custom-sticker: Liuz calls Lqaq;->h([Lqfh;)V once', len(h_calls) == 1, str(h_calls)):
+                   if n_.startswith('invoke') and 'Lqkq;->h([Lqpf;)V' in (a_ or '')]
+        if check('custom-sticker: Ljbm calls Lqkq;->h([Lqpf;)V once', len(h_calls) == 1, str(h_calls)):
             hc_i = h_calls[0]
             unlocked_reads = [i for i in range(hc_i)
-                              if ins_iuz[i][1] == 'sget-object' and 'Lpdf;->b:Lqfh;' in (ins_iuz[i][2] or '')]
+                              if ins_iuz[i][1] == 'sget-object' and 'Lpmg;->b:Lqpf;' in (ins_iuz[i][2] or '')]
             adult_reads = [i for i in range(hc_i)
-                           if ins_iuz[i][1] == 'sget-object' and 'Lmtd;->d:Lqfh;' in (ins_iuz[i][2] or '')]
-            if check('custom-sticker: Liuz reads Lpdf;->b once before Lmtd;->d once',
+                           if ins_iuz[i][1] == 'sget-object' and 'Lnbt;->d:Lqpf;' in (ins_iuz[i][2] or '')]
+            if check('custom-sticker: Ljbm reads Lpmg;->b once before Lnbt;->d once',
                      len(unlocked_reads) == 1 and len(adult_reads) == 1 and
                      unlocked_reads[0] < adult_reads[0]):
                 ai = adult_reads[0]
-                check('custom-sticker: Liuz stores Lmtd;->d with aput-object',
+                check('custom-sticker: Ljbm stores Lnbt;->d with aput-object',
                       ai + 1 < hc_i and ins_iuz[ai + 1][1] == 'aput-object',
                       str(ins_iuz[ai + 1] if ai + 1 < len(ins_iuz) else None))
 
-    _c_qaq_h, ins_qaq_h = body(dl, 'Lqaq;->h([Lqfh;)V')
-    check('custom-sticker: Lqaq;->h deduplicates components via Lwim;->o',
+    _c_qaq_h, ins_qaq_h = body(dl, 'Lqkq;->h([Lqpf;)V')
+    check('custom-sticker: Lqkq;->h deduplicates components via Lxah;->o',
           ins_qaq_h is not None and
-          any('Lwim;->o([Ljava/lang/Object;)Lwim;' in (a_ or '') for _pc, _n, a_ in ins_qaq_h))
-    _c_mtd, ins_mtd = body(dl, 'Lmtd;-><clinit>()V')
-    check('custom-sticker: Lmtd;-><clinit> registers AdultAccount for Lmtd;->d',
+          any('Lxah;->o([Ljava/lang/Object;)Lxah;' in (a_ or '') for _pc, _n, a_ in ins_qaq_h))
+    _c_mtd, ins_mtd = body(dl, 'Lnbt;-><clinit>()V')
+    check('custom-sticker: Lnbt;-><clinit> registers AdultAccount for Lnbt;->d',
           ins_mtd is not None and
-          any('Lmtd;->d:Lqfh;' in (a_ or '') for _pc, _n, a_ in ins_mtd) and
+          any('Lnbt;->d:Lqpf;' in (a_ or '') for _pc, _n, a_ in ins_mtd) and
           any(string_of(a_) == 'AdultAccount' for _pc, _n, a_ in ins_mtd))
 
-    _c_hxe, ins_hxe = body(dl, 'Lhxe;->test(Ljava/lang/Object;)Z')
-    check('custom-sticker: Lhxe;->test delegates to Lmlb;->y(Lmjw;)Z',
+    _c_hxe, ins_hxe = body(dl, 'Lidp;->test(Ljava/lang/Object;)Z')
+    check('custom-sticker: Lidp;->test delegates to Lmts;->z(Lmsc;)Z',
           ins_hxe is not None and
-          any('Lmlb;->y(Lmjw;)Z' in (a_ or '') for _pc, _n, a_ in ins_hxe))
-    _c_mlb, ins_mlb = body(dl, 'Lmlb;->y(Lmjw;)Z')
-    check('custom-sticker: Lmlb;->y only excludes Lmjw;->f (VK_OVER_STYLUS)',
+          any('Lmts;->z(Lmsc;)Z' in (a_ or '') for _pc, _n, a_ in ins_hxe))
+    _c_mlb, ins_mlb = body(dl, 'Lmts;->z(Lmsc;)Z')
+    check('custom-sticker: Lmts;->z only excludes Lmsc;->f (VK_OVER_STYLUS)',
           ins_mlb is not None and
-          any('Lmjw;->f:Lmjw;' in (a_ or '') for _pc, _n, a_ in ins_mlb))
-    _c_gva, ins_gva = body(dl, 'Lgva;->a(Landroid/view/inputmethod/EditorInfo;Z)Lwhe;')
-    check('custom-sticker: ExpressionCorpusManager reads Lgux;->a',
+          any('Lmsc;->f:Lmsc;' in (a_ or '') for _pc, _n, a_ in ins_mlb))
+    _c_gva, ins_gva = body(dl, 'Lgzq;->a(Landroid/view/inputmethod/EditorInfo;Z)Lwyz;')
+    check('custom-sticker: ExpressionCorpusManager reads Lgzo;->a',
           ins_gva is not None and
-          any('Lgux;->a:Lodi;' in (a_ or '') for _pc, _n, a_ in ins_gva))
-    _c_ivb, ins_ivb = body(dl, f'Livb;->fP({CONTEXT}Lqaz;)V')
+          any('Lgzo;->a:Lomj;' in (a_ or '') for _pc, _n, a_ in ins_gva))
+    _c_ivb, ins_ivb = body(dl, f'Ljbo;->gb({CONTEXT}Lqky;)V')
     check('custom-sticker: CustomStickerTabDeprecationModule writes hide_custom_sticker_tab',
           ins_ivb is not None and
           any(string_of(a_) == 'hide_custom_sticker_tab' for _pc, _n, a_ in ins_ivb))
 
-    cs_item_desc = f"Liwz;->a({CONTEXT}Lpya;Landroid/view/inputmethod/EditorInfo;Z)Lwad;"
+    cs_item_desc = f"Ljdo;->a({CONTEXT}Lqhz;Landroid/view/inputmethod/EditorInfo;Z)Lwrn;"
     c_iwz, ins_iwz = body(dl, cs_item_desc)
-    if check('custom-sticker: Liwz;->a exists', ins_iwz is not None, cs_item_desc):
+    if check('custom-sticker: Ljdo;->a exists', ins_iwz is not None, cs_item_desc):
         iwz_af = method_access_flags(dl, cs_item_desc) or 0
-        check('custom-sticker: Liwz;->a is public non-static',
+        check('custom-sticker: Ljdo;->a is public non-static',
               (iwz_af & 0x1) == 0x1 and not (iwz_af & 0x8), f'af={hex(iwz_af)}')
-        check('custom-sticker: Liwz;->a register count matches pin',
+        check('custom-sticker: Ljdo;->a register count matches pin',
               c_iwz['registers'] == E['custom_sticker_corpus_registers'],
               f"got {c_iwz['registers']}")
-        check('custom-sticker: Liwz;->a try count matches pin',
+        check('custom-sticker: Ljdo;->a try count matches pin',
               c_iwz['tries_size'] == E['custom_sticker_corpus_tries'],
               f"tries={c_iwz['tries_size']}")
 
@@ -3107,22 +3114,22 @@ def run(dl, apk=None):
                     if n_ == 'const-string' and
                     string_of(a_) == 'Mythweaver is not available for custom stickers: %s']
         ok_strs = (
-            check('custom-sticker: one hide_custom_sticker_tab literal in Liwz;->a',
+            check('custom-sticker: one hide_custom_sticker_tab literal in Ljdo;->a',
                   len(hide_strs) == 1, str(len(hide_strs))) and
-            check('custom-sticker: one creativeassistant literal in Liwz;->a',
+            check('custom-sticker: one creativeassistant literal in Ljdo;->a',
                   len(pkg_strs) == 1, str(len(pkg_strs))) and
-            check('custom-sticker: one stub literal in Liwz;->a',
+            check('custom-sticker: one stub literal in Ljdo;->a',
                   len(stub_strs) == 1, str(len(stub_strs))) and
-            check('custom-sticker: one Mythweaver unavailable log in Liwz;->a',
+            check('custom-sticker: one Mythweaver unavailable log in Ljdo;->a',
                   len(log_strs) == 1, str(len(log_strs)))
         )
-        if ok_strs and check('custom-sticker: Liwz;->a gates appear in expected order',
+        if ok_strs and check('custom-sticker: Ljdo;->a gates appear in expected order',
                              hide_strs[0] < pkg_strs[0] < stub_strs[0]):
             hide_i, pkg_i, stub_i = hide_strs[0], pkg_strs[0], stub_strs[0]
             pref_read = f"{B['store']}->am(Ljava/lang/String;ZZ)Z"
             pref_calls = [i for i, (_pc, n_, a_) in enumerate(ins_iwz)
                           if n_.startswith('invoke') and pref_read in (a_ or '')]
-            if check('custom-sticker: one Lqpn;->am deprecation read in Liwz;->a',
+            if check('custom-sticker: one Lqzo;->am deprecation read in Ljdo;->a',
                      len(pref_calls) == 1 and hide_i < pref_calls[0] < pkg_i, str(pref_calls)):
                 hc = pref_calls[0]
                 if check('custom-sticker: deprecation call stores move-result in <16 register',
@@ -3147,7 +3154,7 @@ def run(dl, apk=None):
                             if ins_iwz[i][1].startswith('const') and
                             literal_of(ins_iwz[i][2]) == E['custom_sticker_available_status']]
             if check('custom-sticker: one available status const (#3) before stub check',
-                     len(avail_consts) == 1, str(avail_consts)):
+                     len(avail_consts) == 1, str(len(avail_consts))):
                 ac = avail_consts[0]
                 avail_reg = regs(ins_iwz[ac][2])[0]
                 if check('custom-sticker: absent versionName branch matches expected shape',
@@ -3166,8 +3173,8 @@ def run(dl, apk=None):
 
                     stub_calls = [i for i, (_pc, n_, a_) in enumerate(ins_iwz)
                                   if n_.startswith('invoke') and
-                                  'Lacao;->x(Ljava/lang/String;Ljava/lang/String;Z)Z' in (a_ or '')]
-                    if check('custom-sticker: one Lacao;->x stub check in Liwz;->a',
+                                  'Lacyr;->W(Ljava/lang/String;Ljava/lang/String;Z)Z' in (a_ or '')]
+                    if check('custom-sticker: one Lacyr;->W stub check in Ljdo;->a',
                              len(stub_calls) == 1 and status_idx is not None and
                              stub_i < stub_calls[0] + 4 < status_idx, str(stub_calls)):
                         sc = stub_calls[0]
@@ -3187,16 +3194,16 @@ def run(dl, apk=None):
                               ins_iwz[status_idx][1] == 'if-eq' and
                               set(regs(ins_iwz[status_idx][2])[:2]) == {status_reg, avail_reg})
 
-    _c_shg, ins_shg = body(dl, 'Lshg;->b(Ljava/lang/Object;)Ljava/lang/Object;')
-    check('custom-sticker: Lshg;->b keeps Livm -> Livo local sticker fallback',
+    _c_shg, ins_shg = body(dl, 'Lsth;->b(Ljava/lang/Object;)Ljava/lang/Object;')
+    check('custom-sticker: Lsth;->b keeps Ljbz -> Ljcb local sticker fallback',
           ins_shg is not None and
-          any('Livm;' in (a_ or '') for _pc, _n, a_ in ins_shg) and
-          any('Livo;' in (a_ or '') for _pc, _n, a_ in ins_shg))
-    _c_hlq, ins_hlq = body(dl, 'Lhlq;->onClick(Landroid/view/View;)V')
-    check('custom-sticker: Lhlq;->onClick routes ExternalStickerListActivity via Lpdw;->a',
+          any('Ljbz;' in (a_ or '') for _pc, _n, a_ in ins_shg) and
+          any('Ljcb;' in (a_ or '') for _pc, _n, a_ in ins_shg))
+    _c_hlq, ins_hlq = body(dl, 'Lhrd;->onClick(Landroid/view/View;)V')
+    check('custom-sticker: Lhrd;->onClick routes ExternalStickerListActivity via Lpmy;->a',
           ins_hlq is not None and
-          any('Livg;->c:Ljava/lang/String;' in (a_ or '') for _pc, _n, a_ in ins_hlq) and
-          any(f'Lpdw;->a({CONTEXT}Landroid/content/Intent;Landroid/os/Bundle;)Z' in (a_ or '')
+          any('Lpmy;->a(' in (a_ or '') for _pc, _n, a_ in ins_hlq) and
+          any(string_of(a_) == 'com.google.android.apps.pixel.creativeassistant'
               for _pc, _n, a_ in ins_hlq))
 
     if apk is None:
@@ -3208,20 +3215,20 @@ def run(dl, apk=None):
             import arsc
             with zipfile.ZipFile(apk) as zf:
                 table_cs = arsc.load(zf.read('resources.arsc'))
-                check('custom-sticker: 0x7f14026f resolves to Custom stickers',
-                      str(table_cs.value(0x7f14026f)) == 'Custom stickers',
+                check('custom-sticker: 0x7f140274 resolves to Custom stickers',
+                      str(table_cs.value(0x7f140274)) == 'Custom stickers',
+                      f'reads {table_cs.value(0x7f140274)!r}')
+                check('custom-sticker: 0x7f14026f resolves to Try creating images in Gemini',
+                      str(table_cs.value(0x7f14026f)) == 'Try creating images in Gemini',
                       f'reads {table_cs.value(0x7f14026f)!r}')
-                check('custom-sticker: 0x7f14026a resolves to Try creating images in Gemini',
-                      str(table_cs.value(0x7f14026a)) == 'Try creating images in Gemini',
-                      f'reads {table_cs.value(0x7f14026a)!r}')
-                check('custom-sticker: 0x7f1404fe resolves to Something went wrong',
-                      str(table_cs.value(0x7f1404fe)) == 'Something went wrong',
-                      f'reads {table_cs.value(0x7f1404fe)!r}')
+                check('custom-sticker: 0x7f140507 resolves to Something went wrong',
+                      str(table_cs.value(0x7f140507)) == 'Something went wrong',
+                      f'reads {table_cs.value(0x7f140507)!r}')
                 check('custom-sticker: 0x7f0400a4 keyboard theme attr exists in ARSC',
                       table_cs.name(0x7f0400a4) is not None,
                       f'name={table_cs.name(0x7f0400a4)!r}')
-                kbd_xml = str(table_cs.value(0x7f170035))
-                check('custom-sticker: 0x7f170035 resolves to bundled keyboard XML',
+                kbd_xml = str(table_cs.value(0x7f170036))
+                check('custom-sticker: 0x7f170036 resolves to bundled keyboard XML',
                       kbd_xml.endswith('.xml') and kbd_xml in zf.namelist(),
                       f'kbd_xml={kbd_xml!r}')
         except Exception as exc:
@@ -3231,9 +3238,10 @@ def run(dl, apk=None):
     # ---- smart dictation & speech enhancement
     #
     # SmartDictationPatch unlocks consolidated in-process Smart Dictation (NgaExtension + S3
-    # fallback, skipping the missing dictation_feature_split via Lsbr;->O) and removes the
-    # PIXEL_2025_EXPERIENCE device check from Lvbx;->e()Lsxh; while leaving com.google.android.tts
-    # and com.google.android.aicore version checks intact.
+    # fallback, with disable_advanced_features_in_smart_dictation skipping the missing
+    # dictation_feature_split) and removes the PIXEL_2025_EXPERIENCE device check from
+    # Lvoq;->f()Ltjj; while leaving com.google.android.tts and com.google.android.aicore version
+    # checks intact.
     sd_src = os.path.join(os.path.dirname(__file__), '..', '..', 'patches', 'src', 'main',
                           'kotlin', 'dev', 'jz6', 'flexboard', 'patches', 'features',
                           'smartdictation', 'SmartDictationPatch.kt')
@@ -3278,13 +3286,13 @@ def run(dl, apk=None):
                  pol_idx is not None and pol_idx >= 2 and pol_idx + 2 < len(lsbr_ins)):
             name_reg = regs(lsbr_ins[pol_idx][2])[:1]
             call_a = lsbr_ins[pol_idx + 2][2] or ''
-            long_factory = f"{B['flag_store']}->c(Ljava/lang/String;J)Lodi;"
-            check('smart-dictation: Luxo;->a.e precedes asr_enhancement_policy',
+            long_factory = f"{B['flag_store']}->c(Ljava/lang/String;J)Lomj;"
+            check('smart-dictation: Lvjz;->a.e precedes asr_enhancement_policy',
                   lsbr_ins[pol_idx - 2][1] == 'sget-object' and
-                  'Luxo;->a:Luxo;' in (lsbr_ins[pol_idx - 2][2] or '') and
+                  'Lvjz;->a:Lvjz;' in (lsbr_ins[pol_idx - 2][2] or '') and
                   lsbr_ins[pol_idx - 1][1] == 'iget' and
-                  'Luxo;->e:I' in (lsbr_ins[pol_idx - 1][2] or ''))
-            if check('smart-dictation: int-to-long feeds Lodl;->c at pol_idx + 2',
+                  'Lvjz;->e:I' in (lsbr_ins[pol_idx - 1][2] or ''))
+            if check('smart-dictation: int-to-long feeds Lomm;->c at pol_idx + 2',
                      lsbr_ins[pol_idx + 1][1] == 'unop81' and
                      lsbr_ins[pol_idx + 2][1].startswith('invoke-static') and
                      long_factory in call_a and
@@ -3313,25 +3321,25 @@ def run(dl, apk=None):
                 check('smart-dictation: asr_enhancement_policy long pair is not read before overwrite',
                       not later_r, str(later_r))
 
-    se_eval_desc = 'Lvbx;->e()Lsxh;'
+    se_eval_desc = 'Lvoq;->f()Ltjj;'
     c_vbx, ins_vbx = body(dl, se_eval_desc)
-    if check('smart-dictation: Lvbx;->e()Lsxh; exists', ins_vbx is not None, se_eval_desc):
+    if check('smart-dictation: Lvoq;->f()Ltjj; exists', ins_vbx is not None, se_eval_desc):
         vbx_af = method_access_flags(dl, se_eval_desc) or 0
-        check('smart-dictation: Lvbx;->e()Lsxh; is public non-static',
+        check('smart-dictation: Lvoq;->f()Ltjj; is public non-static',
               (vbx_af & 0x1) == 0x1 and not (vbx_af & 0x8), f'af={hex(vbx_af)}')
-        check('smart-dictation: Lvbx;->e()Lsxh; register count matches pin',
+        check('smart-dictation: Lvoq;->f()Ltjj; register count matches pin',
               c_vbx['registers'] == E['speech_enhancement_eval_registers'],
               f"got {c_vbx['registers']}")
-        check('smart-dictation: Lvbx;->e()Lsxh; has no try blocks',
+        check('smart-dictation: Lvoq;->f()Ltjj; has no try blocks',
               c_vbx['tries_size'] == 0, f"tries={c_vbx['tries_size']}")
-        if check('smart-dictation: Lvbx;->e() opens with Lvbx;->f via Lwbb;->get() and Boolean.booleanValue()',
+        if check('smart-dictation: Lvoq;->f() opens with Lvoq;->f via Lwsm;->get() and Boolean.booleanValue()',
                  len(ins_vbx) > 6 and
                  ins_vbx[0][1] == 'iget-object' and
-                 'Lvbx;->f:Ljava/lang/Object;' in (ins_vbx[0][2] or '')):
+                 'Lvoq;->f:Ljava/lang/Object;' in (ins_vbx[0][2] or '')):
             sup_calls = [i for i in range(6)
                          if ins_vbx[i][1].startswith('invoke') and
-                         'Lwbb;->get()Ljava/lang/Object;' in (ins_vbx[i][2] or '')]
-            if check('smart-dictation: one Lwbb;->get() in opening of Lvbx;->e()',
+                         'Lwsm;->get()Ljava/lang/Object;' in (ins_vbx[i][2] or '')]
+            if check('smart-dictation: one Lwsm;->get() in opening of Lvoq;->f()',
                      len(sup_calls) == 1, str(sup_calls)):
                 sc_i = sup_calls[0]
                 if check('smart-dictation: boolean unboxing sequence matches',
@@ -3354,55 +3362,55 @@ def run(dl, apk=None):
                         target_m = re.search(r'-> (\d+)$', ins_vbx[br_i][2] or '')
                         rej_pc = int(target_m.group(1)) if target_m else None
                         rej_i = next((i for i, (pc_, _n, _a) in enumerate(ins_vbx) if pc_ == rej_pc), None)
-                        check('smart-dictation: if-eqz target emits Lsxf;->c unsupported device reason',
+                        check('smart-dictation: if-eqz target emits Ltjh;->c unsupported device reason',
                               rej_i is not None and
                               any(string_of(a_) == 'Speech enhancement is disabled because device model is not supported [SD]'
                                   for _pc, _n, a_ in ins_vbx[rej_i:]) and
-                              any('Lsxf;->c:Lsxf;' in (a_ or '') for _pc, _n, a_ in ins_vbx[rej_i:]))
+                              any('Ltjh;->c:Ltjh;' in (a_ or '') for _pc, _n, a_ in ins_vbx[rej_i:]))
                     insert_pc = ins_vbx[mv_i + 1][0]
                     landing = [i for i, (_pc, n_, a_) in enumerate(ins_vbx)
                                if (n_.startswith('if-') or n_.startswith('goto')) and
                                re.search(rf'-> {insert_pc}$', a_ or '')]
                     check('smart-dictation: nothing branches immediately after PIXEL_2025_EXPERIENCE move-result',
                           not landing, str(landing))
-        check('smart-dictation: Lvbx;->e() preserves com.google.android.tts and com.google.android.aicore gates',
+        check('smart-dictation: Lvoq;->f() preserves com.google.android.tts and com.google.android.aicore gates',
               any(string_of(a_) == 'com.google.android.tts' for _pc, _n, a_ in ins_vbx) and
               any(string_of(a_) == 'com.google.android.aicore' for _pc, _n, a_ in ins_vbx))
 
-    _c_rhf, ins_rhf = body(dl, 'Lrhf;->get()Ljava/lang/Object;')
-    check('smart-dictation: Lrhf;->get() still evaluates PIXEL_2025_EXPERIENCE',
+    _c_rhf, ins_rhf = body(dl, 'Lrsf;->get()Ljava/lang/Object;')
+    check('smart-dictation: Lrsf;->get() still evaluates PIXEL_2025_EXPERIENCE',
           ins_rhf is not None and
           any(string_of(a_) == 'com.google.android.feature.PIXEL_2025_EXPERIENCE'
               for _pc, _n, a_ in ins_rhf))
-    _c_vbxi, ins_vbxi = body(dl, f'Lvbx;-><init>({CONTEXT}Lsxg;)V')
-    check('smart-dictation: Lvbx;-><init> wires Lrhf into Lvbx;->f',
+    _c_vbxi, ins_vbxi = body(dl, f'Lvoq;-><init>({CONTEXT}Ltji;)V')
+    check('smart-dictation: Lvoq;-><init> wires Lrsf into Lvoq;->f',
           ins_vbxi is not None and
-          any('Lrhf;-><init>' in (a_ or '') for _pc, _n, a_ in ins_vbxi) and
-          any('Lvbx;->f:Ljava/lang/Object;' in (a_ or '') for _pc, _n, a_ in ins_vbxi))
+          any('Lrsf;-><init>' in (a_ or '') for _pc, _n, a_ in ins_vbxi) and
+          any('Lvoq;->f:Ljava/lang/Object;' in (a_ or '') for _pc, _n, a_ in ins_vbxi))
 
-    _c_imv, ins_imv = body(dl, 'Limv;->a()Leqh;')
-    check('smart-dictation: Limv;->a propagates Lsbr;->O into Leqh;->H/I/J',
+    _c_imv, ins_imv = body(dl, 'Litg;->a()Lesx;')
+    check('smart-dictation: Litg;->a propagates Lsnm;->P into Lesx;->H/I/J',
           ins_imv is not None and
-          any('Lsbr;->O:Lodi;' in (a_ or '') for _pc, _n, a_ in ins_imv) and
-          any('Leqh;->H:Z' in (a_ or '') for _pc, _n, a_ in ins_imv) and
-          any('Leqh;->I:Z' in (a_ or '') for _pc, _n, a_ in ins_imv) and
-          any('Leqh;->J:Z' in (a_ or '') for _pc, _n, a_ in ins_imv))
-    _c_smzj, ins_smzj = body(dl, 'Lsmz;->j(Leqh;Labxm;)Ljava/lang/Object;')
-    check('smart-dictation: Lsmz;->j guards Lsmi;->a() with Leqh;->H:Z',
+          any('Lsnm;->P:Lomj;' in (a_ or '') for _pc, _n, a_ in ins_imv) and
+          any('Lesx;->H:Z' in (a_ or '') for _pc, _n, a_ in ins_imv) and
+          any('Lesx;->I:Z' in (a_ or '') for _pc, _n, a_ in ins_imv) and
+          any('Lesx;->J:Z' in (a_ or '') for _pc, _n, a_ in ins_imv))
+    _c_smzj, ins_smzj = body(dl, 'Lsyx;->j(Lesx;Lacwa;)Ljava/lang/Object;')
+    check('smart-dictation: Lsyx;->j guards Lsyg;->a() with Lesx;->H:Z',
           ins_smzj is not None and
-          any('Leqh;->H:Z' in (a_ or '') for _pc, _n, a_ in ins_smzj) and
-          any('Lsmi;->a()Z' in (a_ or '') for _pc, _n, a_ in ins_smzj))
-    _c_smzi, ins_smzi = body(dl, 'Lsmz;->i(Leqh;Ljava/util/Locale;ZLkql;Lksm;Labxm;)Ljava/lang/Object;')
-    check('smart-dictation: Lsmz;->i checks Lsbr;->M via Ltqb;->o(Z)I',
+          any('Lesx;->H:Z' in (a_ or '') for _pc, _n, a_ in ins_smzj) and
+          any('Lsyg;->a()Z' in (a_ or '') for _pc, _n, a_ in ins_smzj))
+    _c_smzi, ins_smzi = body(dl, 'Lsyx;->i(Lesx;Ljava/util/Locale;ZLkxk;Lkzk;Lacwa;)Ljava/lang/Object;')
+    check('smart-dictation: Lsyx;->i checks Lsnm;->M via Lucj;->B(Z)I',
           ins_smzi is not None and
-          any('Lsbr;->M:Lodi;' in (a_ or '') for _pc, _n, a_ in ins_smzi) and
-          any('Ltqb;->o(Z)I' in (a_ or '') for _pc, _n, a_ in ins_smzi))
-    _c_ezt, ins_ezt = body(dl, f'Lezt;->d({CONTEXT}Lqvk;)V')
-    check('smart-dictation: Lezt;->d gates AVT and auto-punctuation settings on Lsbr;->R',
+          any('Lsnm;->M:Lomj;' in (a_ or '') for _pc, _n, a_ in ins_smzi) and
+          any('Lucj;->B(Z)I' in (a_ or '') for _pc, _n, a_ in ins_smzi))
+    _c_ezt, ins_ezt = body(dl, f'Lfcq;->d({CONTEXT}Lrft;)V')
+    check('smart-dictation: Lfcq;->d gates AVT and auto-punctuation settings on Lsnm;->U',
           ins_ezt is not None and
-          any('Lsbr;->R:Lodi;' in (a_ or '') for _pc, _n, a_ in ins_ezt) and
-          any(literal_of(a_) == 0x7f14092b for _pc, n_, a_ in ins_ezt if n_.startswith('const')) and
-          any(literal_of(a_) == 0x7f14092c for _pc, n_, a_ in ins_ezt if n_.startswith('const')))
+          any('Lsnm;->U:Lomj;' in (a_ or '') for _pc, _n, a_ in ins_ezt) and
+          any(literal_of(a_) == 0x7f14093c for _pc, n_, a_ in ins_ezt if n_.startswith('const')) and
+          any(literal_of(a_) == 0x7f14093d for _pc, n_, a_ in ins_ezt if n_.startswith('const')))
 
     if apk is None:
         check.skip('smart-dictation: voice preference resource strings verified',
@@ -3414,10 +3422,10 @@ def run(dl, apk=None):
             with zipfile.ZipFile(apk) as zf:
                 table_sd = arsc.load(zf.read('resources.arsc'))
                 for rid, expected_val in (
-                    (0x7f14092b, 'enable_enhanced_voice_typing'),
-                    (0x7f14092c, 'enable_enhanced_voice_typing_auto_punctuation'),
-                    (0x7f14092e, 'enable_enhanced_voice_typing_speech_enhancement'),
-                    (0x7f140961, 'enable_voice_input'),
+                    (0x7f14093c, 'enable_enhanced_voice_typing'),
+                    (0x7f14093d, 'enable_enhanced_voice_typing_auto_punctuation'),
+                    (0x7f14093f, 'enable_enhanced_voice_typing_speech_enhancement'),
+                    (0x7f140979, 'enable_voice_input'),
                 ):
                     check(f'smart-dictation: {hex(rid)} resolves to {expected_val}',
                           str(table_sd.value(rid)) == expected_val,
@@ -3477,19 +3485,19 @@ def run(dl, apk=None):
             idx = next((i for i, (_pc, n_, a_) in enumerate(hins)
                         if n_.startswith('const-string') and string_of(a_) == flag), None)
             if check(f'writing-tools: {flag} literal appears in <clinit>', idx is not None):
-                rel_factory = f"{B['flag_store']}->m(Ljava/lang/String;Z)Lodi;"
+                rel_factory = f"{B['flag_store']}->m(Ljava/lang/String;Z)Lomj;"
                 name_reg = regs(hins[idx][2])[:1]
                 call_i = next((j for j in range(idx + 1, min(idx + 6, len(hins)))
                                if hins[j][1].startswith('invoke-static') and
                                rel_factory in (hins[j][2] or '') and
                                invoke_regs(hins[j][2])[:1] == name_reg), None)
-                if check(f'writing-tools: {flag} uses release-off factory Lodl;->m',
+                if check(f'writing-tools: {flag} uses release-off factory Lomm;->m',
                          call_i is not None):
                     bool_reg = invoke_regs(hins[call_i][2])[1]
                     const_i = next((j for j in range(call_i - 1, -1, -1)
                                     if not hins[j][1].startswith(READS_FIRST_OPERAND) and
                                     regs(hins[j][2])[:1] == [bool_reg]), None)
-                    check(f'writing-tools: {flag} passes allowOverride=1 to Lodl;->m',
+                    check(f'writing-tools: {flag} passes allowOverride=1 to Lomm;->m',
                           const_i is not None and
                           hins[const_i][1].startswith('const') and
                           not hins[const_i][1].startswith('const-wide') and
@@ -3531,12 +3539,12 @@ def run(dl, apk=None):
         b_idx = next((i for i, (_pc, n_, a_) in enumerate(wt_backend_ins)
                       if n_.startswith('const-string') and
                       string_of(a_) == 'writing_tools_v2_backend_type'), None)
-        long_factory = f"{B['flag_store']}->c(Ljava/lang/String;J)Lodi;"
+        long_factory = f"{B['flag_store']}->c(Ljava/lang/String;J)Lomj;"
         b_call = next((j for j in range((b_idx or 0) + 1, min((b_idx or 0) + 6, len(wt_backend_ins)))
                        if b_idx is not None and
                        wt_backend_ins[j][1].startswith('invoke-static') and
                        long_factory in (wt_backend_ins[j][2] or '')), None)
-        if check('writing-tools: writing_tools_v2_backend_type calls Lodl;->c', b_call is not None):
+        if check('writing-tools: writing_tools_v2_backend_type calls Lomm;->c', b_call is not None):
             low_reg = invoke_regs(wt_backend_ins[b_call][2])[1]
             pair = {low_reg, low_reg + 1}
             const_j = next((j for j in range(b_call - 1, -1, -1)
@@ -3562,11 +3570,11 @@ def run(dl, apk=None):
 
     # ---- modern keypress haptics
     #
-    # Gboard has both vibration paths compiled in and picks between them in Lpoj;->k. The primitive
+    # Gboard has both vibration paths compiled in and picks between them in Lpxr;->k. The primitive
     # arm is unreachable because a minimum-SDK flag ships as 1024, which is a disabled feature
     # written as a number. Pinned in full: the fake ceiling, the real floor beside it, and the
     # hardware check the patch deliberately leaves in place.
-    c_, ins_ = body(dl, 'Lpoj;->k(Landroid/os/Vibrator;)Z')
+    c_, ins_ = body(dl, 'Lpxr;->k(Landroid/os/Vibrator;)Z')
     if check('haptics: the primitive gate exists', ins_ is not None):
         sdk = [i for i, (_pc, n_, a_) in enumerate(ins_)
                if n_.startswith('sget') and 'Build$VERSION;->SDK_INT' in (a_ or '')]
@@ -3597,10 +3605,10 @@ def run(dl, apk=None):
                       literal_of(ins_[wide][2]) == 1024, str(literal_of(ins_[wide][2])))
 
     # Both arms of the vibrate call. If either disappears the patch is switching to something else.
-    c_, ins_ = body(dl, 'Lpoj;->f(I)V')
+    c_, ins_ = body(dl, 'Lpxr;->f(I)V')
     if check('haptics: the vibrate call exists', ins_ is not None):
         check('haptics: it still branches on the primitive gate',
-              any('Lpoj;->k(' in (a_ or '') for _pc, _n, a_ in ins_))
+              any('Lpxr;->k(' in (a_ or '') for _pc, _n, a_ in ins_))
         check('haptics: the strength is scaled for the primitive arm',
               any(n_.startswith('const') and literal_of(a_) == 0x3c23d70a for _pc, n_, a_ in ins_))
 
@@ -3612,7 +3620,7 @@ def run(dl, apk=None):
     # the surrounding shape instead. A literal is not self-identifying, and rewriting the wrong 8
     # would compile, verify and run.
     bar = 'Lcom/google/android/libraries/inputmethod/accesspoint/widget/AccessPointsBar;'
-    factory = f"{B['flag_store']}->d(Ljava/lang/String;JLjava/lang/String;)Lodi;"
+    factory = f"{B['flag_store']}->d(Ljava/lang/String;JLjava/lang/String;)Lomj;"
     accessor = f"{B['flag_box']}->g()Ljava/lang/Object;"
 
     c, ins = body(dl, f'{bar}-><clinit>()V')
@@ -3678,6 +3686,16 @@ def run(dl, apk=None):
         # silently overwrites the wrong instructions.
         check('vibration: mode method opens with sget-object',
               ins[0][1] == 'sget-object', ins[0][1])
+        sdk_gate_desc = f"{E['vibration_mode_class']}->d(Landroid/content/Context;)Z"
+        check('vibration: mode method calls extracted SDK gate',
+              any(n_.startswith('invoke') and sdk_gate_desc in (a_ or '') for _pc, n_, a_ in ins),
+              sdk_gate_desc)
+        _, gate_ins = body(dl, sdk_gate_desc)
+        check('vibration: extracted SDK gate reads SDK_INT once',
+              gate_ins is not None and
+              sum(1 for _pc, n_, a_ in gate_ins
+                  if n_ == 'sget' and 'Build$VERSION;->SDK_INT:I' in (a_ or '')) == 1,
+              sdk_gate_desc)
 
     # ---- phenotype flag locking
     flag_impl = B['flag_impl']
