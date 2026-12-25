@@ -26,9 +26,9 @@ import dev.jz6.flexboard.patches.shared.lockPhenotypeFlags
 
 private const val BROWSE_KEYBOARD =
     "Lcom/google/android/apps/inputmethod/libs/search/emojikitchenbrowse/EmojiKitchenBrowseKeyboard;"
-private const val IMMUTABLE_SET = "Lwim;"
-private const val ACTIVATION_SOURCE = "Loax;"
-private const val EMOJI_PICKER_OPTIONS_BUILDER = "Lnxm;"
+private const val IMMUTABLE_SET = "Lxah;"
+private const val ACTIVATION_SOURCE = "Lojy;"
+private const val EMOJI_PICKER_OPTIONS_BUILDER = "Logj;"
 private const val SET_SUPPORTED_EMOJIS = "$EMOJI_PICKER_OPTIONS_BUILDER->b($IMMUTABLE_SET)V"
 private const val FINISH_EMOJI_PICKER_OPTIONS = "$EMOJI_PICKER_OPTIONS_BUILDER->c()V"
 private const val ABSTRACT_COLLECTION = "Ljava/util/AbstractCollection;"
@@ -38,27 +38,27 @@ private const val BROWSE_DISPLAY_REGISTERS = 30
 private const val BROWSE_SCRATCH_REGISTER = 5
 private const val SKIP_EMPTY_FILTER_LABEL = "flexboard_skip_empty_emoji_filter"
 
-private const val BROWSE_ENTRY_GATE_CLASS = "Lniy;"
-private const val CONTENT_FETCHER_INTERFACE = "Lnkj;"
-private const val BROWSE_ENTRY_OPTIONS = "Lnmw;"
-private const val FLUENT_FUTURE = "Loin;"
-private const val SUPPLIER_INTERFACE = "Lwbb;"
+private const val BROWSE_ENTRY_GATE_CLASS = "Lnrr;"
+private const val CONTENT_FETCHER_INTERFACE = "Lntd;"
+private const val BROWSE_ENTRY_OPTIONS = "Lnvq;"
+private const val FLUENT_FUTURE = "Loro;"
+private const val SUPPLIER_INTERFACE = "Lwsm;"
 private const val CONTENT_FETCHER_IS_READY = "$CONTENT_FETCHER_INTERFACE->i()$FLUENT_FUTURE"
 private const val BROWSE_ENTRY_SUPPLIER_FIELD = "$BROWSE_ENTRY_OPTIONS->b:$SUPPLIER_INTERFACE"
 private const val SUPPLIER_GET = "$SUPPLIER_INTERFACE->get()Ljava/lang/Object;"
-private const val FLUENT_FUTURE_IMMEDIATE = "$FLUENT_FUTURE->k(Ljava/lang/Object;)$FLUENT_FUTURE"
+private const val FLUENT_FUTURE_IMMEDIATE = "$FLUENT_FUTURE->l(Ljava/lang/Object;)$FLUENT_FUTURE"
 private const val BROWSE_ENTRY_GATE_REGISTERS = 4
 
 private fun emojiKitchenBrowseDisplayFingerprint() = Fingerprint(
     definingClass = BROWSE_KEYBOARD,
-    name = "D",
+    name = "E",
     parameters = listOf(IMMUTABLE_SET, "Ljava/lang/String;", ACTIVATION_SOURCE),
     returnType = "V",
 )
 
 private fun browseEntryPointGateFingerprint() = Fingerprint(
     definingClass = BROWSE_ENTRY_GATE_CLASS,
-    name = "g",
+    name = "b",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
     parameters = listOf(CONTENT_FETCHER_INTERFACE, BROWSE_ENTRY_OPTIONS),
     returnType = FLUENT_FUTURE,

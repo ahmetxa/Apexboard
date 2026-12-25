@@ -29,23 +29,23 @@ import dev.jz6.flexboard.patches.shared.sole
 import dev.jz6.flexboard.patches.shared.stringOrNull
 import dev.jz6.flexboard.patches.shared.usesField
 
-private const val MODULE_PROVIDER_CLASS = "Liuz;"
-private const val MODULE_DEF_CLASS = "Lqaz;"
+private const val MODULE_PROVIDER_CLASS = "Ljbm;"
+private const val MODULE_DEF_CLASS = "Lqky;"
 private const val MODULE_DEF_METHOD = "$MODULE_PROVIDER_CLASS->getModuleDef($ANDROID_CONTEXT)$MODULE_DEF_CLASS"
-private const val COMPONENT_TAG_CLASS = "Lqfh;"
-private const val SET_REQUIRED_COMPONENTS = "Lqaq;->h([$COMPONENT_TAG_CLASS)V"
-private const val USER_UNLOCKED_COMPONENT = "Lpdf;->b:$COMPONENT_TAG_CLASS"
-private const val ADULT_ACCOUNT_COMPONENT = "Lmtd;->d:$COMPONENT_TAG_CLASS"
+private const val COMPONENT_TAG_CLASS = "Lqpf;"
+private const val SET_REQUIRED_COMPONENTS = "Lqkq;->h([$COMPONENT_TAG_CLASS)V"
+private const val USER_UNLOCKED_COMPONENT = "Lpmg;->b:$COMPONENT_TAG_CLASS"
+private const val ADULT_ACCOUNT_COMPONENT = "Lnbt;->d:$COMPONENT_TAG_CLASS"
 private const val MODULE_DEF_REGISTERS = 11
 
-private const val CORPUS_VIEW_MODEL_CLASS = "Liwz;"
-private const val METRICS_CLASS = "Lpya;"
-private const val OPTIONAL_CLASS = "Lwad;"
+private const val CORPUS_VIEW_MODEL_CLASS = "Ljdo;"
+private const val METRICS_CLASS = "Lqhz;"
+private const val OPTIONAL_CLASS = "Lwrn;"
 private const val CORPUS_ITEM_METHOD =
     "$CORPUS_VIEW_MODEL_CLASS->a(${ANDROID_CONTEXT}${METRICS_CLASS}Landroid/view/inputmethod/EditorInfo;Z)$OPTIONAL_CLASS"
 
-private const val PREF_READ_BOOLEAN = "Lqpn;->am(Ljava/lang/String;ZZ)Z"
-private const val STRING_CONTAINS = "Lacao;->x(Ljava/lang/String;Ljava/lang/String;Z)Z"
+private const val PREF_READ_BOOLEAN = "Lqzo;->am(Ljava/lang/String;ZZ)Z"
+private const val STRING_CONTAINS = "Lacyr;->W(Ljava/lang/String;Ljava/lang/String;Z)Z"
 
 private const val HIDE_PREF_KEY = "hide_custom_sticker_tab"
 private const val CREATIVE_ASSISTANT_PACKAGE = "com.google.android.apps.pixel.creativeassistant"

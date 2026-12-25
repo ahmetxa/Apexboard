@@ -37,7 +37,7 @@ private const val ACTION_THEME_ADDED = "com.google.android.apps.pixel.bundle.act
 private const val ACTION_THEME_REMOVED = "com.google.android.apps.pixel.bundle.action.THEME_REMOVED"
 private const val REJECTED_LOG = "Rejected the broadcast. action:%s"
 
-private const val ON_RECEIVE_REGISTERS = 10
+private const val ON_RECEIVE_REGISTERS = 11
 private const val REQUIRED_SDK_INT = 36
 private const val REQUIRED_MANUFACTURER = "Google"
 

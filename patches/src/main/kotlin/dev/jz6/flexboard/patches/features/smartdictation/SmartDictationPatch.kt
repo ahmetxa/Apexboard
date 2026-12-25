@@ -32,14 +32,14 @@ import dev.jz6.flexboard.patches.shared.stringOrNull
 import dev.jz6.flexboard.patches.shared.toDescriptor
 import dev.jz6.flexboard.patches.shared.usesField
 
-private const val SE_EVALUATOR_CLASS = "Lvbx;"
-private const val SE_RESULT_CLASS = "Lsxh;"
-private const val SE_REASON_CLASS = "Lsxf;"
-private const val SE_EVAL_METHOD = "$SE_EVALUATOR_CLASS->e()$SE_RESULT_CLASS"
+private const val SE_EVALUATOR_CLASS = "Lvoq;"
+private const val SE_RESULT_CLASS = "Ltjj;"
+private const val SE_REASON_CLASS = "Ltjh;"
+private const val SE_EVAL_METHOD = "$SE_EVALUATOR_CLASS->f()$SE_RESULT_CLASS"
 private const val SE_EVAL_REGISTERS = 7
 
 private const val PIXEL_2025_SUPPLIER_FIELD = "$SE_EVALUATOR_CLASS->f:Ljava/lang/Object;"
-private const val SUPPLIER_GET = "Lwbb;->get()Ljava/lang/Object;"
+private const val SUPPLIER_GET = "Lwsm;->get()Ljava/lang/Object;"
 private const val BOOLEAN_VALUE = "Ljava/lang/Boolean;->booleanValue()Z"
 private const val UNSUPPORTED_DEVICE_LOG =
     "Speech enhancement is disabled because device model is not supported [SD]"
@@ -48,13 +48,13 @@ private const val TTS_PACKAGE = "com.google.android.tts"
 private const val AICORE_PACKAGE = "com.google.android.aicore"
 
 private const val ASR_POLICY_FLAG = "asr_enhancement_policy"
-private const val POLICY_ENUM_CLASS = "Luxo;"
+private const val POLICY_ENUM_CLASS = "Lvjz;"
 private const val POLICY_DEFAULT_FIELD = "$POLICY_ENUM_CLASS->a:$POLICY_ENUM_CLASS"
 private const val POLICY_VALUE_FIELD = "$POLICY_ENUM_CLASS->e:I"
 
 private fun speechEnhancementEligibilityFingerprint() = Fingerprint(
     definingClass = SE_EVALUATOR_CLASS,
-    name = "e",
+    name = "f",
     parameters = emptyList(),
     returnType = SE_RESULT_CLASS,
 )
@@ -133,12 +133,12 @@ private fun MutableMethod.forceAsrEnhancementPolicy() {
         .index
 
     val callIndex = longFlagCallIndex(body, nameIndex)
-        ?: error("\"$ASR_POLICY_FLAG\" in $descriptor is no longer followed by Lodl;->c(Ljava/lang/String;J)Lodi;")
+        ?: error("\"$ASR_POLICY_FLAG\" in $descriptor is no longer followed by the Phenotype long flag factory")
     check(callIndex == nameIndex + 2) {
-        "\"$ASR_POLICY_FLAG\" in $descriptor changed spacing before Lodl;->c (callIndex=$callIndex, nameIndex=$nameIndex)"
+        "\"$ASR_POLICY_FLAG\" in $descriptor changed spacing before its factory (callIndex=$callIndex, nameIndex=$nameIndex)"
     }
     check(nameIndex >= 2) {
-        "\"$ASR_POLICY_FLAG\" in $descriptor is missing Luxo;->a.e setup"
+        "\"$ASR_POLICY_FLAG\" in $descriptor is missing its $POLICY_VALUE_FIELD setup"
     }
     check(body[nameIndex - 2].opcodeName() == "SGET_OBJECT" && body[nameIndex - 2].usesField(POLICY_DEFAULT_FIELD)) {
         "\"$ASR_POLICY_FLAG\" in $descriptor no longer reads $POLICY_DEFAULT_FIELD at index ${nameIndex - 2}"

@@ -32,7 +32,7 @@ private const val AGENTIC_ACTIVATION = 2L
 
 /** Ships as this. Asserted, so a build that already moved on fails loudly rather than being re-set. */
 private const val STOCK_ACTIVATION = 1L
-private const val LONG_FLAG_FACTORY = "Lodl;->c(Ljava/lang/String;J)Lodi;"
+private const val LONG_FLAG_FACTORY = "Lomm;->c(Ljava/lang/String;J)Lomj;"
 
 /**
  * Turns on Google Rambler — Gboard's agentic dictation, internally *jetson*.
